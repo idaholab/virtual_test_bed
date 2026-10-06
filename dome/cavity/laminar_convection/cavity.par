@@ -1,0 +1,36 @@
+userSections = CASEDATA
+
+[GENERAL]
+  polynomialOrder = 5
+  redirectOutputTo = "logfile"
+  scalars = temperature
+  #startFrom = "restart.fld"
+  dt = targetCFL=2.0 + initial=1e-6
+  stopAt = endTime
+  endTime = 1000
+  checkPointControl = simulationTime
+  checkPointInterval = 100
+
+[OCCA]
+  backend = CPU
+
+[PROBLEMTYPE]
+  equation = navierStokes
+
+[FLUID VELOCITY]
+  residualTol = 1e-08
+  rho = 1
+  mu = 1/1.1869e+04 
+  boundaryTypeMap = zeroxvalue/zeroNeumann, zeroDirichlet, zeroDirichlet, zeroDirichlet, zeroDirichletZ/zeroNeumann, zeroDirichletZ/zeroNeumann, zeroDirichlet
+
+[FLUID PRESSURE]
+  residualTol = 1e-06
+
+[SCALAR TEMPERATURE]
+  residualTol = 1e-08
+  transportcoeff = 1
+  diffusionCoeff = 1/8.4251e+03
+  boundaryTypeMap = zeroNeumann, udfDirichlet, zeroNeumann, zeroNeumann, zeroNeumann, zeroNeumann, udfNeumann            
+
+[CASEDATA]
+  T_cold = 0

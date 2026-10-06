@@ -1,0 +1,83 @@
+static dfloat T_cold;
+
+void UDF_Setup0(MPI_Comm comm, setupAide &options)
+{
+  platform->par->extract("casedata","T_cold",T_cold);
+}
+
+void UDF_LoadKernels(deviceKernelProperties& kernelInfo)
+{
+  kernelInfo.define("p_T_cold") = T_cold;
+}
+
+void userq(double time)
+{
+  auto mesh = nrs->fluid->mesh;
+  auto o_temp = nrs->scalar->o_solution("temperature");
+
+  buoyancy(mesh->Nlocal,
+           nrs->fluid->fieldOffset,
+           o_temp,
+           nrs->fluid->o_EXT);
+}
+
+void UDF_Setup()
+{
+  nrs->userSource = &userq;
+
+  auto mesh = nrs->meshV;
+  auto& fluid = nrs->fluid;
+  auto& scalar = nrs->scalar;
+
+  std::vector<dfloat> U(mesh->dim * fluid->fieldOffset, 0.0);
+  std::vector<dfloat> T(mesh->Nlocal, 0.0);
+
+  if (platform->options.getArgs("RESTART FILE NAME").empty()) 
+  {
+      for(int n = 0; n < mesh->Nlocal; n++) 
+      {
+        U[n + 0 * fluid->fieldOffset] = 0.0;
+        U[n + 1 * fluid->fieldOffset] = 0.0;
+        U[n + 2 * fluid->fieldOffset] = 0.0;
+        T[n] = T_cold; 
+      }
+      fluid->o_U.copyFrom(U.data(), U.size());
+      scalar->o_solution("temperature").copyFrom(T.data(), T.size());
+  }
+}
+
+void UDF_ExecuteStep(double time, int tstep)
+{
+}
+
+#ifdef __okl__
+
+void udfDirichlet(bcData *bc)
+{
+  if(isField("scalar temperature")) 
+  {
+    if(bc->id == 2) bc->sScalar = p_T_cold;            
+  }
+}
+
+void udfNeumann(bcData *bc)
+{
+  if(isField("scalar temperature")) 
+  {
+    if(bc->id == 7) bc->fluxScalar = 1/8.4251e+03;                  
+  }
+}
+
+@kernel void buoyancy(const dlong N,
+                      const dlong offset,
+                      @restrict const dfloat *S,
+                      @restrict dfloat *FU)
+{
+  for (dlong n = 0; n < N; ++n; @tile(p_blockSize, @outer, @inner))
+  {
+    if (n < N)
+      FU[n + 1 * offset] = S[n];
+  }
+}
+
+#endif
