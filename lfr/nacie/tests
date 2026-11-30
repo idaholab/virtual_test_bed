@@ -3,6 +3,7 @@
   [nacie_adp10_syntax]
     type = RunApp
     input = nacie_adp10.i
+    cli_args = '--app SamApp'
     check_input = true
     capabilities = samapp
     requirement = 'The system shall parse the coupled NACIE ADP10 SAM and SCM model with one SCM child application.'
@@ -20,7 +21,7 @@
   [regression]
     type = CSVDiff
     input = nacie_adp10.i
-    cli_args = 'Executioner/end_time=-8000'
+    cli_args = '--app SamApp Executioner/end_time=-8000'
     csvdiff = 'nacie_adp10_csv.csv nacie_adp10_out_sub_app0_csv.csv'
     capabilities = 'method=opt & samapp'
     requirement = 'The system shall simulate part of the startup of the coupled NACIE ADP10 SAM and SCM model with one SCM child application.'
