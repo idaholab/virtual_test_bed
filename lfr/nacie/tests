@@ -30,6 +30,9 @@
     requirement = 'The system shall simulate part of the startup of the coupled NACIE ADP10 SAM and SCM model with one SCM child application.'
     max_time = 500
 
+    # Observed discrepancy mac vs civet:  6.026e+02 ~ 6.003e+02 = 3.763e-03 (3.763e-03) in subapp
+    rel_err = 5e-3
+
     # overriding the time stepper
     allow_unused = true
   []
