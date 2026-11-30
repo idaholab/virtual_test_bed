@@ -259,3 +259,6 @@ scripts/config.yaml
 
 # images generated on-the-fly
 doc/content/media/htgr/open-xe100/iqs_vs_pke/*.png
+
+# resource tracking
+*.testharness_time
