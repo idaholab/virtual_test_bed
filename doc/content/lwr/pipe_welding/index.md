@@ -21,10 +21,39 @@
                    contact_emails=barau@anl.gov;chenghau.yang@anl.gov
                    vv_summary=Through-thickness axial residual stresses compared with the measurements and analysis of the R5 sample problem by Barua and Messner (2024), see [the welding page](pipe_welding_welding.md)
 
-This is a demonstration case of a 3D multi-pass welding and cooldown simulation with element
+## High Level Summary of Model
+
+Welding introduces residual stresses that affect the integrity of pressure-retaining components
+in light water reactors, including the primary piping and the welds connecting it to the reactor
+pressure vessel. Welding residual stresses result from strongly non-uniform heating and cooling
+during welding, in combination with temperature-dependent plasticity of the weld and base metal.
+They are a key input to integrity assessments of welded components.
+
+This demonstration case models a 3D multi-pass welding and cooldown simulation with element
 activation and restart. The residual stress field it computes can be used as the initial state of
 structural integrity assessments, such as the
 [reactor pressure vessel probabilistic fracture mechanics model](lwr/rpv_fracture/index.md).
+
+### Model Background
+
+The model is based on the eight-pass circumferential weld simulation of a Type 316H stainless
+steel cylindrical vessel with a 40 mm thick wall described by [!citet](barua2024assessment). The
+study adapted a sample problem from the R5 procedure and modeled progressive weld-metal
+deposition with a moving ellipsoidal heat source. The authors compared their predicted
+through-thickness axial residual-stress profiles with the experimental measurements and numerical
+results reported in R5.
+
+The VTB example implements the model in BlackBear in two stages:
+
+1. +Welding+: Eight weld passes are deposited one after another from t = 0 to 9625 s.
+2. [+Cooldown+](pipe_welding_cooldown.md): The analysis restarts from the final welding state,
+   releases the welding clamps, and cools the pipe to ambient temperature from t = 9625 to
+   720000 s.
+
+The welding stage is a coupled transient heat-conduction and quasi-static solid-mechanics
+analysis. The heat input of the welding torch is represented by a moving ellipsoidal heat source
+that follows the torch path, and the deposition of weld metal by progressively activating the
+elements of each weld pass as the torch passes over them.
 
 [Stage 1: 3D Multi-Pass Welding Model](pipe_welding_welding.md)
 

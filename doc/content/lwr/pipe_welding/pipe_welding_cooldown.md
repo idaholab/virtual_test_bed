@@ -21,23 +21,24 @@ The cooldown uses the same mesh, variables, kernels and materials as the welding
 (`common_objects_R5_plas.i`), without the auxiliary variables of the element activation (`phi`,
 `weld`, `a`, `tbegin`), and with three differences:
 
-1. **Restart.** The mesh and the complete solution state, including the stateful plastic
+1. +Restart.+ The mesh and the complete solution state, including the stateful plastic
    variables, are restored from the final welding checkpoint
    (`Problem/restart_file_base = ../welding/40mm/weld_cp/LATEST`).
-2. **Clamp release.** The clamp constraints of the welding stage are replaced by nodal forces equal
+2. +Clamp release.+ The clamp constraints of the welding stage are replaced by nodal forces equal
    to the clamp reactions at the end of welding (`rx`, `ry`, `rz`, restored from the checkpoint
    and not updated during the cooldown). These forces are reduced
    linearly to zero over `load_release_time` = 360 s, so the clamps are released smoothly.
-3. **Minimal support.** Rigid-body motion is prevented by two bottom nodes, held at their
+3. +Minimal support.+ Rigid-body motion is prevented by two bottom nodes, held at their
    displacements at the end of welding, and the symmetry condition on `yfix_bot`.
 
 ### Welding to cooldown transfer
 
 Two quantities are transferred from the welding stage, both without hard-coded values:
 
-- **State:** through the checkpoint restart (`weld_cp_dir` in `cooldown_config.i`).
-- **Bottom-node displacements:** `xzfix_bot_disp_x` and `xzfix_bot_disp_z` at (-75, 450, 0), and
-  `zfix_bot_disp_z` at (75, 450, 0). They are read from the welding CSV output (`weld_csv` in
+- +State:+ The state is transferred through the checkpoint restart (`weld_cp_dir` in
+  `cooldown_config.i`).
+- +Bottom-node displacements:+ The displacements `xzfix_bot_disp_x` and `xzfix_bot_disp_z` at
+  (-75, 450, 0), and `zfix_bot_disp_z` at (75, 450, 0), are read from the welding CSV output (`weld_csv` in
   `cooldown_config.i`) by `PiecewiseLinear` functions and imposed with `ADFunctionDirichletBC`.
   `PiecewiseLinear` does not extrapolate, so for all cooldown times it returns the value at the
   last welding output time, which is the time of the final welding checkpoint.
@@ -88,7 +89,7 @@ clamp nodes.
 
 ### `Executioner` and `Outputs`
 
-Same solver as the welding stage. The time step grows to at most 3600 s.
+The cooldown uses the same solver as the welding stage. The time step grows to at most 3600 s.
 
 !listing /lwr/pipe_welding/cooldown/common_objects_R5_plas.i block=Executioner
 
@@ -137,9 +138,9 @@ cooldown. The highest stresses are found in the weld region at mid-height.
       style=width:60%
       caption=Final von Mises residual stress on the outer surface of the pipe after cooldown, at t = 720000 s.
 
-- **Final residual stresses** (t = 720000 s, reference results): von Mises 141.3 MPa at the inner
-  surface point and 480 MPa at the outer surface point.
-- **Consistency check of the displacement transfer:** the bottom-node displacements imposed in the
+- +Final residual stresses+ (t = 720000 s, reference results): The von Mises stress is 141.3 MPa
+  at the inner-surface point and 480 MPa at the outer-surface point.
+- +Consistency check of the displacement transfer:+ The bottom-node displacements imposed in the
   cooldown are read from the welding CSV output (`PiecewiseLinear` functions applied with
   `ADFunctionDirichletBC`). To check the transfer, the values of `disp_x` and `disp_z` at these
   nodes in the cooldown solution were compared with the last row of the welding CSV. They differ

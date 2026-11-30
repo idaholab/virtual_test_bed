@@ -8,39 +8,11 @@
 
 *Model link: [Pipe Welding Model](https://github.com/idaholab/virtual_test_bed/tree/main/lwr/pipe_welding)*
 
-## High Level Summary of Model
-
-Welding introduces residual stresses that affect the integrity of pressure-retaining components
-in light water reactors, such as the primary piping and the welds connecting it to the reactor
-pressure vessel. Welding residual stresses result from the strongly non-uniform heating and
-cooling during welding, in combination with temperature-dependent plasticity of the
-weld and base metal. They are a key input to integrity assessments of welded components.
-
-### Model Background
-
-The model is based on the eight-pass circumferential weld simulation of a Type 316H stainless
-steel cylindrical vessel with a 40 mm thick wall described by [!citet](barua2024assessment). The
-study adapted a sample problem from the R5 procedure and modeled progressive weld metal
-deposition with a moving ellipsoidal heat source. The authors compared their predicted
-through-thickness axial residual stress profiles with the experimental measurements and numerical
-results reported in R5.
-
-The VTB example implements the model in BlackBear in two stages.
-
-1. **Welding** (this page): 8 weld passes deposited one after another, t = 0 to 9625 s.
-2. **[Cooldown](pipe_welding_cooldown.md)**: restart from the final welding state, release of the
-   welding clamps and cooling to ambient temperature, t = 9625 to 720000 s.
-
-The welding stage is a coupled transient heat conduction and quasi-static solid mechanics
-analysis. The heat input of the welding torch is represented by a moving ellipsoidal heat source
-that follows the torch path, and the deposition of weld metal by progressively activating the
-elements of each weld pass as the torch passes over them.
-
 ## Computational Model Description
 
 The model uses length in mm, time in s and temperature in K. The solid mechanics part uses force
-in N and stress in MPa (N/mm$^2$); the heat transfer part uses energy in J, power in W and mass in
-kg, so that density is in kg/mm$^3$, specific heat in J/(kg$\cdot$K), thermal conductivity in
+in N and stress in N/mm$^2$ (equivalent to MPa); the heat transfer part uses energy in J, power in
+W and mass in kg, so that density is in kg/mm$^3$, specific heat in J/(kg$\cdot$K), thermal conductivity in
 W/(mm$\cdot$K) and heat fluxes in W/mm$^2$. The two parts are coupled only through the temperature
 and the (dimensionless) thermal strain, so this combination is consistent. The pipe axis is the
 $y$ axis; the inner and outer radii are 75 mm and 115 mm.
@@ -127,8 +99,8 @@ model.
 
 ### `Physics/SolidMechanics/QuasiStatic`
 
-Small-strain, incremental quasi-static mechanics on the active blocks with a thermal
-eigenstrain. The displacement residuals of the stress divergence kernels are accumulated in the
+The model uses small-strain, incremental quasi-static mechanics on the active blocks with a
+thermal eigenstrain. The displacement residuals of the stress divergence kernels are accumulated in the
 `reaction` vector tag, and `TagVectorAux` kernels (in `weld_objects.i`) copy them into `rx`, `ry`
 and `rz` at the end of each time step. At the clamped nodes they are the reaction forces.
 
@@ -136,8 +108,8 @@ and `rz` at the end of each time step. At the clamped nodes they are the reactio
 
 ### `Kernels`
 
-Transient heat conduction (`ADHeatConductionTimeDerivative`, `ADHeatConduction`) and the
-volumetric heat of the welding torch (`ADMatHeatSource`).
+The kernels model transient heat conduction (`ADHeatConductionTimeDerivative`,
+`ADHeatConduction`) and the volumetric heat of the welding torch (`ADMatHeatSource`).
 
 !listing /lwr/pipe_welding/welding/common_objects_R5_plas.i block=Kernels
 
@@ -194,9 +166,9 @@ and convection from the inner and outer surfaces and from the moving weld surfac
 
 ### `Materials`
 
-Temperature-dependent thermal conductivity and Young's modulus and constant density and specific
-heat (`ADPiecewiseLinearInterpolationMaterial`), and temperature-dependent instantaneous thermal
-expansion. Following [!citet](barua2024assessment), the weld residual stresses mostly depend on
+The model uses temperature-dependent thermal conductivity and Young's modulus, constant density
+and specific heat (`ADPiecewiseLinearInterpolationMaterial`), and temperature-dependent
+instantaneous thermal expansion. Following [!citet](barua2024assessment), the weld residual stresses mostly depend on
 the room-temperature flow stress, so the plasticity model uses the room-temperature data of R5 at
 all temperatures: linear isotropic hardening from an elastic limit of 235 MPa to 480 MPa at 1%
 plastic strain (hardening function `isohard`), and perfect plasticity beyond. The total strain
@@ -207,10 +179,11 @@ during welding and cooldown is the sum of the thermal, elastic and plastic strai
 
 ### `Postprocessors`
 
-Peak temperature, applied heat rate (`total_heat`, W), and stresses, strains and temperatures at
-inner-surface (`_id`), mid-wall (`_mid`) and outer-surface (`_od`) points. The displacements of the two bottom
-nodes, `xzfix_bot_disp_x`, `xzfix_bot_disp_z` and `zfix_bot_disp_z`, are recorded as well; the
-cooldown stage uses their final values as boundary conditions.
+The model records the peak temperature, applied heat rate (`total_heat`, W), and stresses,
+strains, and temperatures at inner-surface (`_id`), mid-wall (`_mid`), and outer-surface (`_od`)
+points. It also records the displacements of the two bottom nodes, `xzfix_bot_disp_x`,
+`xzfix_bot_disp_z`, and `zfix_bot_disp_z`; the cooldown stage uses their final values as boundary
+conditions.
 
 !listing /lwr/pipe_welding/welding/common_objects_R5_plas.i block=Postprocessors
 
@@ -218,17 +191,18 @@ cooldown stage uses their final values as boundary conditions.
 
 ### `Executioner`
 
-Newton's method with a direct LU solver (SuperLU_DIST) and an iteration-adaptive time step
-limited to 2.5 s.
+The model uses Newton's method with a direct LU solver (SuperLU_DIST) and an iteration-adaptive
+time step limited to 2.5 s.
 
 !listing /lwr/pipe_welding/welding/common_objects_R5_plas.i block=Executioner
 
 ### `Times` and `Outputs`
 
-Exodus results (`40mm/out.e*`), CSV postprocessor history (`40mm/scl.csv`) and checkpoints
-(`40mm/weld_cp`), all used by the cooldown stage. Exodus and CSV write every time step;
-checkpoints are written every 25 time steps and at the `output_times`. The time stepper hits the
-sync times of all outputs: `output_times` (Exodus and checkpoint) and `pass_sync_times` (CSV).
+The welding stage writes Exodus results (`40mm/out.e*`), CSV postprocessor history
+(`40mm/scl.csv`), and checkpoints (`40mm/weld_cp`), all of which are used by the cooldown stage.
+The Exodus and CSV outputs are written at every time step. Checkpoints are written every 25 time
+steps and at the `output_times`. The time stepper hits the synchronization times of all outputs:
+`output_times` for Exodus and checkpoint output, and `pass_sync_times` for CSV output.
 
 !listing /lwr/pipe_welding/welding/common_objects_R5_plas.i block=Times Outputs
 
@@ -255,7 +229,7 @@ Resources below). The following output files are produced in `welding/40mm/`:
 The cooldown must be run with the same number of processors as the welding stage, because it
 restarts from the welding checkpoint. `run_pipeline.sh` takes care of this.
 
-!alert warning title=Required BlackBear version
+!alert warning title=Minimum BlackBear version
 The model uses the piecewise-linear `SpatioTemporalPath` and the `spatiotemporal_path` parameter
 of `ADMovingEllipsoidalHeatSource` introduced in BlackBear in November 2026 (BlackBear commit
 25cd931). It was developed and tested with a standalone BlackBear executable that includes these
@@ -267,7 +241,7 @@ Reference results of the full simulation are in `welding/gold/weld_full_scl.csv`
 
 | Resource | Value |
 | :- | :- |
-| Machine | Workstation (2 $\times$ Intel Xeon Gold 6346, 32 cores) |
+| Machine | Workstation (2 $\times$ Intel Xeon Gold 6346) |
 | Number of nodes | 1 |
 | Number of processes | 20 |
 | Number of threads per process | 1 |
