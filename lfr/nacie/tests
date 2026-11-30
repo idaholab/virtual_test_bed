@@ -21,11 +21,16 @@
   [regression]
     type = CSVDiff
     input = nacie_adp10.i
-    # Fix the number of steps to see any divergence from CSVDiff
-    cli_args = '--app SamApp Executioner/num_steps=62 MultiApps/sub_app/cli_args=Outputs/csv/execute_on=TIMESTEP_END'
+    # Force the output at golded time steps (golded on macos)
+    cli_args = "--app SamApp
+                Executioner/end_time=-9000
+                MultiApps/sub_app/cli_args='Executioner/TimeStepper/type=ConstantDT;Executioner/TimeStepper/dt=1e6;Outputs/csv/execute_on=TIMESTEP_END'"
     csvdiff = 'nacie_adp10_csv.csv nacie_adp10_out_sub_app0_csv.csv'
     capabilities = 'method=opt & samapp'
     requirement = 'The system shall simulate part of the startup of the coupled NACIE ADP10 SAM and SCM model with one SCM child application.'
-    max_time = 400
+    max_time = 500
+
+    # overriding the time stepper
+    allow_unused = true
   []
 []

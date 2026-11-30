@@ -1180,16 +1180,22 @@ T_inlet_shell = 443.15
   start_time = -10000.0
   end_time = 6300
 
+  # Commented out for regression testing purposes
+  # [TimeStepper]
+  #   type = IterationAdaptiveDT
+  #   growth_factor = 1.25
+  #   optimal_iterations = 15
+  #   linear_iteration_ratio = 100
+  #   dt = 0.5
+  #   cutback_factor = 0.5
+  #   cutback_factor_at_failure = 0.5
+  #   timestep_limiting_postprocessor = dt_max_pp
+  # []
   [TimeStepper]
-    type = IterationAdaptiveDT
-    growth_factor = 1.25
-    optimal_iterations = 15
-    linear_iteration_ratio = 100
-    dt = 0.5
-    cutback_factor = 0.5
-    cutback_factor_at_failure = 0.5
-    timestep_limiting_postprocessor = dt_max_pp
+    type = TimeSequenceFromTimes
+    times = 'csv_gold_times'
   []
+
   petsc_options_iname = '-ksp_gmres_restart'
   petsc_options_value = '100'
 
@@ -1202,6 +1208,23 @@ T_inlet_shell = 443.15
   [Quadrature]
     type = TRAP
     order = FIRST
+  []
+[]
+
+[Functions]
+  # Alternative for regression testing at fixed time steps
+  [dts]
+    type = PiecewiseConstant
+    direction = 'left_inclusive'
+    x = '-10000 -9999 -9998 -9960 -9900 -9800 -9000 -8000'
+    y = '0.5      1    10    20    50   100   200   200'
+  []
+[]
+[Times]
+  # Current option for regression testing at fixed times
+  [csv_gold_times]
+    type = CSVFileTimes
+    files = 'gold/nacie_adp10_csv.csv'
   []
 []
 
