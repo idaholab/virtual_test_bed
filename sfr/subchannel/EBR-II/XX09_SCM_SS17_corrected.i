@@ -76,7 +76,6 @@ unheated_length_exit = '${fparse 26.9*scale_factor}'
   T_tol = 1.0e-5
   implicit = true
   segregated = false
-  interpolation_scheme = 'upwind'
   verbose_subchannel = true
   pin_HTC_closure = 'gnielinski'
   duct_HTC_closure = 'gnielinski'
