@@ -1,0 +1,64 @@
+[Tests]
+  [generate_mesh]
+    type = CheckFiles
+    input = abr_7assemblies.i
+    check_files = abr_7assemblies_in.e
+    cli_args = '--mesh-only'
+    capabilities = 'subchannelapp | combinedapp'
+    requirement = 'The model shall generate the ABR-1000 seven-assembly heat-conduction mesh.'
+  []
+
+  [main_app_syntax]
+    type = RunApp
+    input = HC_master.i
+    check_input = true
+    prereq = generate_mesh
+    min_slots = 7
+    capabilities = combinedapp
+    requirement = 'The seven-assembly heat conduction main app and its SCM and mechanics subapps shall pass input validation.'
+  []
+
+  [center_scm_syntax]
+    type = RunApp
+    input = fuel_assembly_0.i
+    check_input = true
+    capabilities = 'subchannelapp | combinedapp'
+    requirement = 'The asymmetric center-assembly SCM input shall pass input validation.'
+  []
+
+  [peripheral_scm_syntax]
+    type = RunApp
+    input = fuel_assembly_1.i
+    check_input = true
+    capabilities = 'subchannelapp | combinedapp'
+    requirement = 'The uniform peripheral-assembly SCM input shall pass input validation.'
+  []
+
+  [visualization_syntax]
+    type = RunApp
+    input = 3d.i
+    check_input = true
+    capabilities = 'subchannelapp | combinedapp'
+    requirement = 'The detailed SCM visualization input shall pass input validation.'
+  []
+
+  [coupled_regression]
+    type = CSVDiff
+    input = HC_master.i
+    prereq = generate_mesh
+    csvdiff = 'HC_master_out.csv aclp_force_.csv tlp_force_.csv'
+    capabilities = 'combinedapp & method=opt'
+    # Match the rank count used to generate the reference outputs.
+    min_parallel = 4
+    max_parallel = 4
+    max_threads = 1
+    # The four-rank reference run reached about 3.5 GB on rank zero.
+    min_slots = 16
+    max_time = 1000
+    recover = false
+    valgrind = NONE
+    rel_err = 8e-3
+    abs_zero = 1e-5
+    requirement = 'The coupled seven-assembly model shall reproduce the duct heat rates and load pad contact forces.'
+  []
+[]
