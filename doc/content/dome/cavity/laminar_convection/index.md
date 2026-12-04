@@ -1,12 +1,13 @@
-# Laminar Natural Convection
+# Step 1: Laminar Natural Convection
 
 *Model link: [DOME shield air cavity (laminar natural convection)](https://github.com/idaholab/virtual_test_bed/tree/devel/dome/cavity/laminar_convection)*
 
-The DOME shield air cavity is represented using the two-dimensional geometry shown in [dome_computational_domain]. NekRS is used to solve the incompressible Navier--Stokes and energy equations, with buoyancy modeled using the Boussinesq approximation. Cardinal is used as a wrapper for postprocessing. More information about the NEAMS tool Cardinal can be found on [GitHub](https://github.com/neams-th-coe/cardinal) or on the [Cardinal website](https://cardinal.cels.anl.gov/).
 
-!media laminar_convection/dome_computational_domain.png
+This model represents the first step of the DOME shield air cavity modeling tutorial. In this step, only laminar natural convection is considered, with surface-to-surface thermal radiation neglected. The objective is to establish a baseline for the subsequent modeling steps, in which surface radiation is introduced and turbulent flow regimes are investigated. The DOME shield air cavity is represented using the two-dimensional geometry shown in [dome_computational_domain]. NekRS is used to solve the incompressible Navier--Stokes and energy equations, with buoyancy modeled using the Boussinesq approximation. Cardinal is used as a wrapper for postprocessing. More information about the NEAMS tool Cardinal can be found on [GitHub](https://github.com/neams-th-coe/cardinal) or on the [Cardinal website](https://cardinal.cels.anl.gov/).
+
+!media laminar_convection/dome_schematic.png
       style=width:40%;display:block;margin-left:auto;margin-right:auto;
-      id=dome_computational_domain
+      id=dome_schematic
       caption=DOME shield cavity computational domain
 
 ## Model Parameters
@@ -169,23 +170,21 @@ $ cd virtual_test_bed/dome/cavity/laminar_convection
 $ git lfs fetch cavity.re2
 ```
 
-The mesh is shown in [cavity_mesh]. The mesh consists of 4083 HEX8 elements.
+The mesh is shown in [dome_mesh]. 
 
-!media laminar_convection/cavity_mesh.png
+!media laminar_convection/mesh.png
        style=width:50%;display:block;margin-left:auto;margin-right:auto;
-       id=cavity_mesh
+       id=dome_mesh
        caption=DOME shield cavity mesh
 
-In this tutorial, we simulate a laminar natural-convection case at a Rayleigh number of $10^8$. The corresponding nondimensional parameters and dimensional scales are summarized in [simulation_parameters].
+In this tutorial, we simulate a laminar natural-convection case at a Rayleigh number of $10^8$. The corresponding nondimensional parameters are summarized in [simulation_parameters].
 
-!table id=simulation_parameters caption=Nondimensional parameters and reference scales.
+!table id=simulation_parameters caption=Nondimensional parameters.
 | Parameter | Value |
 | :- | :- |
 | $Ra$ | $1.00\times10^8$ |
 | $Re$ | $1.19\times10^4$ |
 | $Pe$ | $8.43\times10^3$ |
-| $\Delta T$ (K) | $1.14\times10^{-2}$ |
-| $U$ (m/s) | $4.13\times10^{-2}$ |
 
 The +.par+ file lists the necessary input parameters to nekRS simulations.
 
@@ -201,17 +200,12 @@ The +nek.i+ file contains the postprocessors and reference scales.
 
 ## Results
 
-!media laminar_convection/vel_x.png
+!media laminar_convection/velocity.png
        style=width:50%;display:block;margin-left:auto;margin-right:auto;
        id=vel_x
-       caption=Non dimensional horizontal velocity field
+       caption=Non dimensional velocity field
 
-!media laminar_convection/vel_y.png
-       style=width:50%;display:block;margin-left:auto;margin-right:auto;
-       id=vel_y
-       caption=Non dimensional vertical velocity field
-
-!media laminar_convection/temp.png
+!media laminar_convection/temperature.png
        style=width:50%;display:block;margin-left:auto;margin-right:auto;
        id=temp
        caption=Non dimensional temperature contours
