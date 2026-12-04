@@ -14,11 +14,10 @@ void userq(double time)
 {
   auto mesh = nrs->fluid->mesh;
   auto o_temp = nrs->scalar->o_solution("temperature");
-
   buoyancy(mesh->Nlocal,
            nrs->fluid->fieldOffset,
            o_temp,
-           nrs->fluid->o_EXT);
+           nrs->fluid->o_explicitTerms());
 }
 
 void UDF_Setup()
@@ -31,6 +30,7 @@ void UDF_Setup()
 
   std::vector<dfloat> U(mesh->dim * fluid->fieldOffset, 0.0);
   std::vector<dfloat> T(mesh->Nlocal, 0.0);
+
 
   if (platform->options.getArgs("RESTART FILE NAME").empty()) 
   {
@@ -56,6 +56,7 @@ void udfDirichlet(bcData *bc)
 {
   if(isField("scalar temperature")) 
   {
+    if(bc->id == 1) bc->sScalar = p_T_cold;
     if(bc->id == 2) bc->sScalar = p_T_cold;            
   }
 }
@@ -64,7 +65,7 @@ void udfNeumann(bcData *bc)
 {
   if(isField("scalar temperature")) 
   {
-    if(bc->id == 7) bc->fluxScalar = 1/8.4251e+03;                  
+    if(bc->id == 7) bc->fluxScalar = 1/8.4261e+03;                  
   }
 }
 
