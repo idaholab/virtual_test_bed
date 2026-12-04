@@ -1,0 +1,34 @@
+[Tests]
+  [main_app_syntax]
+    type = RunApp
+    input = 'abr_7assemblies.i HC_master.i'
+    # Write the mesh during input validation for the CSV regression to reload.
+    cli_args = 'Mesh/inactive=fmesh Mesh/delete_assemblies/output=true'
+    check_input = true
+    max_parallel = 1
+    min_slots = 7
+    capabilities = combinedapp
+    requirement = 'The seven-assembly heat conduction main app and its SCM and mechanics subapps shall pass input validation.'
+  []
+
+  [coupled_regression]
+    type = CSVDiff
+    input = HC_master.i
+    prereq = main_app_syntax
+    cli_args = 'Mesh/fmesh/file=delete_assemblies_in.e'
+    csvdiff = 'HC_master_out.csv aclp_force_.csv tlp_force_.csv'
+    capabilities = 'combinedapp & method=opt'
+    # Match the rank count used to generate the reference outputs.
+    min_parallel = 4
+    max_parallel = 4
+    max_threads = 1
+    # The four-rank reference run reached about 3.5 GB on rank zero.
+    min_slots = 16
+    max_time = 1000
+    recover = false
+    valgrind = NONE
+    rel_err = 8e-3
+    abs_zero = 1e-5
+    requirement = 'The coupled seven-assembly model shall reproduce the duct heat rates and load pad contact forces.'
+  []
+[]
