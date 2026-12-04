@@ -15,7 +15,7 @@
            institution:UIUC;INL
            sponsor:NRIC
 
-A key component of the DOME testbed is the reactor supplemental shielding (RSS), which encloses the microreactor and reduces radiation exposure outside the system. During operation, some of the heat not removed by the primary cooling system is transferred to the RSS. Predicting the peak shield temperature is therefore important for verifying that the shielding remains within its allowable thermal limits. This tutorial demonstrates the setup and simulation of coupled natural convection and surface-to-surface radiation within the DOME shield air cavity. The material is organized into four tutorials that progressively introduce additional physical complexity.
+A key component of the DOME testbed is the reactor supplemental shielding (RSS), which encloses the microreactor and reduces radiation exposure outside the system. During operation, some of the heat not removed by the primary cooling system is transferred to the RSS. Predicting the peak shield temperature is therefore important for verifying that the shielding remains within its allowable thermal limits. This tutorial demonstrates the setup and simulation of coupled natural convection and surface-to-surface radiation within the DOME shield air cavity. The material is organized into three tutorials that progressively introduce additional physical complexity.
 
 [Laminar Natural Convection](laminar_convection/index.md)
 
