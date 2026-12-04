@@ -16,7 +16,8 @@ Models can be browsed in different ways:
   - [Micro Reactors (MR)](microreactors/index.md) \\
   - [Seismic Analysis](seismic_analysis/index.md)  \\
   - [Research Reactors](research_reactors/index.md) \\
-  - [Fusion Devices](fusion/index.md)
+  - [Fusion Devices](fusion/index.md) \\
+  - [Demonstration of Microreactor Experiments (DOME)](dome/index.md)
 - [By code used](vtb_pages/models_by_codes_used.md)
 - [By simulation type](vtb_pages/models_by_simulation_type.md)
 - [By input file feature](vtb_pages/models_by_input_features.md)
