@@ -27,8 +27,8 @@
     csvdiff  = 'FFM-5B_out.csv'
     capabilities = 'method!=dbg & (combinedapp)'
     abs_zero = 1e-5
-    # difference between opt & devel
-    rel_err = 5e-5
+    # Linux (CIVET) and macOS results differ by up to ~2.5e-4
+    rel_err = 5e-4
     valgrind = NONE
     recover = false
     prereq = 'channel_syntax'

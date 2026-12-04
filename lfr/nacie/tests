@@ -17,6 +17,8 @@
     capabilities = 'method=opt & combinedapp'
     requirement = 'The system shall simulate part of the startup of the NACIE ADP10 SCM model.'
     max_time = 400
+    # Linux (CIVET) and macOS results differ by up to ~1.3e-5
+    rel_err = 3e-5
   []
   [regression]
     type = CSVDiff
