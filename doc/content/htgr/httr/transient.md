@@ -202,6 +202,8 @@ Momentum and fluid energy transport equations are created using a shorthand Phys
 
 In these equations, $\rho$ is the density, $\mu$ is the dynamic viscosity, $\epsilon$ is the porosity, $\mathbf{v}_D$ is the superficial velocity. $p$ is the pressure, $\mathbf{F}_g$ is the gravity term, and $\mathbf{F}_f$ is the friction term.
 
+The `consistent_scaling` value in the `Flow` block is a numerical conditioning parameter used to obtain convergence of the nonlinear flow solve; it is not a physical parameter. Because the porous-media formulation homogenizes the core, it does not quantitatively resolve the pressure gradients and associated losses at the transitions between the lower and upper plena and the core channels. Consequently, the pressure-drop results should be interpreted qualitatively, while the converged flow solution provides the thermal-hydraulic state needed by the coupled transient calculation.
+
 !listing htgr/httr/lofc_transient/case/C01_Pronghorn.i block=Physics/NavierStokes/Flow
 
 #### Fluid Heat Transfer
@@ -530,7 +532,7 @@ Vincent Labouré, Javier Ortensi, Nicolas Martin, Paolo Balestra, Derek Gaston, 
 Vincent M Laboure, Matilda A Lindell, Javier Ortensi, Gerhard Strydom and Paolo Balestra, "FY22 Status Report on the ART-GCR CMVB and CNWG International Collaborations." INL/RPT-22-68891-Rev000 Web. doi:10.2172/1893099.
 
 4.
-Yusuke Fujiwara, Minoru Goto, Kazuhiko Iigaki, Tatsuo Iyoku, Hai Quan Ho, Taiki Kawamoto, Makoto Kondo, Kazuhiko Kunitomi, Keisuke Morita, Satoru Nagasumi, Shigeaki Nakagawa, Tetsuo Nishihara, Naoki Nojiri, Masato Ono, Akio Saikusa, Nariaki Sakaba, Taiju Shibata, Yosuke Shimazaki, Atsushi Shimizu, Masayuki Shinozaki, Junya Sumita, Yukio Tachibana, Shoji Takada, Daisuke Tochio, Takahiro Uesaka, Shohei Ueta, "2 - Design of High Temperature Engineering Test Reactor (HTTR)", High Temperature Gas-Cooled Reactors, Volume 5, 2021, Pages 17-177, ISBN 978-0-12-821031-4, https://doi.org/10.1016/B978-0-12-821031-4.00002-6. (https://www.sciencedirect.com/science/article/pii/B9780128210314000026)
+See the [VTB citing page](../../vtb_pages/citing.md) for additional HTTR references.
 
 Documentation written by Ben Pillsbury.
 
