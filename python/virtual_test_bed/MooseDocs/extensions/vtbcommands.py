@@ -1,5 +1,8 @@
 import logging
+import os
 import re
+import urllib.error
+import urllib.request
 
 from MooseDocs.base import components, MarkdownReader
 from MooseDocs.tree import html, tokens
@@ -12,6 +15,17 @@ SEPARATOR = ";"
 
 # Page listing the models by code used, linked from the codes in the model summary
 CODES_PAGE = "models_by_codes_used.md"
+
+# Documentation site of the object pages of each code, used by "[!object_link](<code>,<path>)".
+# To support another code, add its entry here.
+OBJECT_URLS = {
+    "moose": "https://mooseframework.inl.gov/moose/source/",
+    "bison": "https://mooseframework.inl.gov/bison/source/",
+    "cardinal": "https://mooseframework.inl.gov/cardinal/source/",
+}
+# Set to a non-empty value to skip checking that object pages exist, e.g., when offline
+SKIP_URL_CHECK_ENV = "VTB_SKIP_URL_CHECK"
+URL_CHECK_TIMEOUT = 10
 
 # A plain <div> that holds the label and content of a box
 VtbContactBoxToken = tokens.newToken("VtbContactBoxToken")
@@ -142,6 +156,7 @@ class VtbCommandsExtension(command.CommandExtension):
         self.requires(command, core, autolink)
         self.addCommand(reader, VtbModelSummaryCommand())
         self.addCommand(reader, VtbModelNavCommand())
+        self.addCommand(reader, VtbObjectLinkCommand())
         renderer.add("VtbPageNavToken", RenderVtbPageNavToken())
         renderer.add("VtbContactBoxToken", RenderVtbContactBoxToken())
         renderer.add("VtbModelSummaryToken", RenderVtbModelSummaryToken())
@@ -156,6 +171,74 @@ def _split(value):
 def _page_names(block):
     """The page names in the block of a '!vtb_model_nav', one per line."""
     return [line.strip() for line in block.splitlines() if line.strip()]
+
+_URL_CACHE = {}
+
+
+def _url_exists(url):
+    """Whether the URL exists: True/False, or None if it could not be determined (e.g., offline)."""
+    if url not in _URL_CACHE:
+        result = None
+        for method in ("HEAD", "GET"):
+            try:
+                request = urllib.request.Request(url, method=method)
+                with urllib.request.urlopen(request, timeout=URL_CHECK_TIMEOUT):
+                    result = True
+                break
+            except urllib.error.HTTPError as err:
+                if err.code == 404:
+                    result = False
+                    break
+            except (urllib.error.URLError, OSError):
+                pass
+        _URL_CACHE[url] = result
+    return _URL_CACHE[url]
+
+
+# Command "[!object_link](code,syntax/ObjectName)" that links to the documentation page of an
+# object on the site of the code. Warns if the page does not exist.
+class VtbObjectLinkCommand(command.CommandComponent):
+    COMMAND = "object_link"
+    SUBCOMMAND = None
+
+    @staticmethod
+    def defaultSettings():
+        settings = command.CommandComponent.defaultSettings()
+        settings["text"] = (None, "Link text; defaults to the object name (last path part).")
+        return settings
+
+    def createToken(self, parent, info, page, settings):
+        code, _, path = (info["inline"] or "").partition(",")
+        code = code.strip().lower()
+        path = path.strip().strip("/")
+        if not path:
+            LOG.error(
+                "%s: '[!object_link]' requires the code and the object path in parentheses, "
+                "e.g., '[!object_link](moose,postprocessors/AverageElementSize)'.",
+                page.name,
+            )
+            return parent
+        if code not in OBJECT_URLS:
+            LOG.error(
+                "%s: unknown code '%s' in '[!object_link]'; available codes: %s.",
+                page.name,
+                code,
+                ", ".join(OBJECT_URLS),
+            )
+            return parent
+
+        url = OBJECT_URLS[code] + path + ".html"
+        if not os.environ.get(SKIP_URL_CHECK_ENV):
+            exists = _url_exists(url)
+            if exists is False:
+                LOG.warning("%s: the object page '%s' does not exist.", page.name, url)
+            elif exists is None:
+                LOG.warning("%s: unable to check that '%s' exists.", page.name, url)
+
+        link = core.Link(parent, url=url)
+        tokens.String(link, content=settings["text"] or path.split("/")[-1])
+        return parent
+
 
 # Command for the home page of a model with several pages. Renders the list of contents and
 # defines the order used for the navigation buttons that are added to each of the pages.
