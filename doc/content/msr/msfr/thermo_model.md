@@ -61,11 +61,11 @@ Next the `output_element_potentials` produces the chemical potentials of all ele
 
 Lastly, if a stable ideal_gas phase is not present, the `output_vapor_pressures` can also be selected which will determine the vapor pressures of elements in the liquid MSFL phase given there is a liquid-gas interface present.
 
-It should be noted that this block creates AuxVariables of these inputs and ouputs defined here and can be manipulated and exported to an exodus file for viewing.
+It should be noted that this block creates AuxVariables of these inputs and outputs defined here and can be manipulated and exported to an exodus file for viewing.
 
 #### Chemical Composition
 
-Next, the `ChemicalComposition` block is used to set up the Thermochimica calculation and is described in more detail [here](https://mooseframework.inl.gov/source/actions/ChemicalCompositionAction.html). First the modified MSTDB V2.0 with noble gas data file is specified, and the temperature, pressure, and mass unites as chosen.
+Next, the `ChemicalComposition` block is used to set up the Thermochimica calculation and is described in more detail [here](https://mooseframework.inl.gov/source/actions/ChemicalCompositionAction.html). First the modified MSTDB V2.0 with noble gas data file is specified, and the temperature, pressure, and mass units as chosen.
 
 !listing msr/msfr/thermochemistry/thermo.i block=ChemicalComposition
 
@@ -117,6 +117,6 @@ It should be noted that this is assuming the fuel salt is a homogenous well mixe
 
 #### Vector Postprocessors
 
-Lastly, the `Vector Postprocessors` block is used to read in the CSV file previously calculated by Griffin-depletion `run_dep_out_in-core_number_densities.csv`. This is executed with a `force_preic` since this "Vector Postprocessor" should be run even before initial coniditions are executed to correctly perform the summation and conversion of nuclide densities to element molar densities. The user could provide any CSV file generated from other micro depletion calculations here instead.
+Lastly, the `Vector Postprocessors` block is used to read in the CSV file previously calculated by Griffin-depletion `run_dep_out_in-core_number_densities.csv`. This is executed with a `force_preic` since this "Vector Postprocessor" should be run even before initial conditions are executed to correctly perform the summation and conversion of nuclide densities to element molar densities. The user could provide any CSV file generated from other micro depletion calculations here instead.
 
 !listing msr/msfr/thermochemistry/thermo.i block=VectorPostprocessors

@@ -144,7 +144,7 @@ calculations.
 
 ## Griffin Input Model
 
-This section decribes the input file for Griffin using the DFEM-$S_N$ solver with the CMFD acceleration.
+This section describes the input file for Griffin using the DFEM-$S_N$ solver with the CMFD acceleration.
 
 ### Input parameters style=font-size:125%
 
@@ -334,7 +334,7 @@ The +boundaryTypeMap+ is utilized to map boundary IDs to types of boundary condi
 
 !listing lfr/7pin_cardinal_demo/7pin.udf
 
-The +usr+ file is a legacy from Nek5000 code, and we still use to specify the boundary conditons together with the par file in NekRS calculations. The geometry is rescaled by 1.0807535 so the characteristic length scale is 1.0. In addition, +usr+ file also calls user subroutines from file +utilities.usr+ for the purpose of solution monitoring.
+The +usr+ file is a legacy from Nek5000 code, and we still use to specify the boundary conditions together with the par file in NekRS calculations. The geometry is rescaled by 1.0807535 so the characteristic length scale is 1.0. In addition, +usr+ file also calls user subroutines from file +utilities.usr+ for the purpose of solution monitoring.
 
 !listing lfr/7pin_cardinal_demo/7pin.usr  start=subroutine usrdat2 end=subroutine usrdat3 include-end=False
 

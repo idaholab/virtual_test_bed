@@ -15,7 +15,7 @@ Instead of using `GeneratedMeshGenerator`, we use the
 Note that we added ${cavity_height} as a real variable at the top of the input file. `CartesianMeshGenerator` is explained in detail [here](https://mooseframework.inl.gov/moose/source/meshgenerators/CartesianMeshGenerator.html). The main differences between `CartesianMeshGenerator` and `GeneratedMeshGenerator` are that
 `CartesianMeshGenerator` specifies the thickness of regions
 in the x, y, and z-direction instead of simply giving end point
-and number of elements and that it allows to assign `subdomain_id`
+and number of elements and that it allows one to assign `subdomain_id`
 for each of the "macro-regions" laid out by the `dx` and `dy` parameters.
 In our case, we have one entry in `dx` and two entries in `dy` so we have
 $1 \times 2$ entries in `subdomain_id`. The order of entries in

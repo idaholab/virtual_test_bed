@@ -19,7 +19,7 @@
                        sponsor:NEAMS
                        institution:ANL
 
-Computational Fluid Dynamics (CFD) plays an unique role in the research and development (R&D) of
+Computational Fluid Dynamics (CFD) plays a unique role in the research and development (R&D) of
 Molten Salt Fast Reactor (MSFR). As a great complement to experiments, it offers a cost effective
 way to study the complex thermal fluid physics expected in the MSFR system.
 For certain advanced nuclear reactor concepts (e.g., MSFR) where the related experimental data is
@@ -35,7 +35,7 @@ Nek5000 is an open source CFD code based on the spectral element method (SEM) wi
 a long history of application in reactor thermal-hydraulics
 research [!citep](Merzari2017).
 
-Though the various CFD modeling approaches and case studies, one primary motivation is to seek
+Through the various CFD modeling approaches and case studies, one primary motivation is to seek
 an in-depth understanding of how the internal velocity distribution can be influenced by
 the MSFR core cavity shape, the Reynolds number, turbulence modeling options and the inlet
 boundary conditions.
@@ -47,25 +47,25 @@ key results and discoveries.
 This documentation assumes that reader has basic knowledge of Nek5000, and is able to run
 the example cases provided in [Nek5000 tutorial](https://nek5000.github.io/NekDoc/index.html).
 The specific Nek5000 version used here is v19.0. Although Nek5000 input files are not tested regularly
-in the Moose CI test suite, Nek5000 does offer reliable backward compability.
-No foreseeable compability issues are expected. In rare situations where there is indeed a compability
+in the Moose CI test suite, Nek5000 does offer reliable backward compatibility.
+No foreseeable compatibility issues are expected. In rare situations where there is indeed a compatibility
 issue, please reach out to the Nek5000 developer team
 via [Nek5000 Google Group](https://groups.google.com/g/nek5000).
 
 
 ## CFD solver and turbulence modeling
 
-Nek5000 is based on the Spectrum Element Method (SEM), which combines the accuracy of
+Nek5000 is based on the Spectral Element Method (SEM), which combines the accuracy of
 spectral methods with the domain flexibility of the finite element method.
 In Nek5000 calculations, the domain is discretized into $E$ curvilinear hexahedral
 elements, in which the solution is represented as a tensor product of $N^{th}$-order
 Lagrange polynomials based on the Gauss-Lobatto-Legendre (GLL) nodal points,
 leading to a total number of grid points $n=EN^3$.
-Nek5000 was designed from the outset of distributed-memory platforms. It is highly
+Nek5000 was designed from the outset for distributed-memory platforms. It is highly
 parallel and has been previously applied to a wide range of problems to gain
 unprecedented insight into the physics of turbulence in complex flows.
 The time-stepping scheme of Nek5000 is semi-implicit: the diffusion terms of the
-Navier-Stocks equations are treated implicitly by using a $k^{th}$-order
+Navier-Stokes equations are treated implicitly by using a $k^{th}$-order
 backward difference formula ($BDFk$), while nonlinear terms are approximated
 by a $k^{th}$-order extrapolation ($EXTk$).
 Nek5000 was originally developed for simulating turbulent flows with very high
@@ -159,7 +159,6 @@ is selected as the reference geometry for our CFD simulations.
 !table id=msfr_conditions caption=Reference flow conditions and thermo-physical properties of fuel salt in the primary circuit.
 | Parameter | Value | Unit |
 | :- | :- | :- |
-| Parameter | Value | Unit |
 | Mass flow rate    | 18932.2 | $[kg/s]$  |
 | Mean core temperature    | 675 | $[^\circ C]$  |
 | Salt density (T=675$^\circ C$)    | 4147.29 | $[kg/m^3]$  |
@@ -176,7 +175,7 @@ is selected as the reference geometry for our CFD simulations.
 The meshes for this model are hosted on LFS. Please refer to [LFS instructions](vtb_pages/getting_started.md#lfs)
 
 A 2-D axisymmetric core model is first created for Nek5000 RANS simulations.
-The geometric model /and mesh are generated using the open-source meshing software, [GMSH](https://gmsh.info/).
+The geometric model and mesh are generated using the open-source meshing software, [GMSH](https://gmsh.info/).
 Note that the ex-core components in the primary loop, such as the pumps and heat exchangers, are not modeled in this work.
 Future work may consider modeling these components via porous medium models or coupling to a system level tool, such as SAM, especially for the primary heat exchanger.
 The entire model consists of the core cavity region and the inlet and outlet channels. Our scoping study shows that the curved cavity walls and the bent inlet/outlet elbows are essential in producing a relatively uniform velocity distribution inside the core cavity. Moreover, the inlet channel is extruded accordingly to have a more developed inflow condition when the molten salt enters the core, while the extrusion of outlet helps prevent the backflow issue.
@@ -191,7 +190,7 @@ A series of 2-D axisymmetric RANS cases are simulated at multiple Reynolds numbe
     id=2d_mesh
     caption=Computational mesh of the 2-D axisymmetric MSFR core model.
 
-In addition to the 2-D RANS models, significant efforts have been invested in generating a more representative 3-D full-core models to better predict the related thermal-fluid phenomena in the /MSFR core cavity (as shown in [3d_mesh]).
+In addition to the 2-D RANS models, significant efforts have been invested in generating a more representative 3-D full-core model to better predict the related thermal-fluid phenomena in the MSFR core cavity (as shown in [3d_mesh]).
 According to the proposed MSFR designs by the Euratom EVOL project, sixteen external loops are considered in the 3-D model around the MSFR core.
 The core height, diameter, inlet/outlet widths are all kept the same as those used in the 2-D axisymmetric model.
 Similar extrusion treatment is applied to the inlet and outlet faces to help the 3-D CFD model better converge.
@@ -205,7 +204,7 @@ As mentioned earlier, the 3-D full core model is simulated with the LES approach
 Due to the high computational costs associated with the full-core MSFR model, selected partial-core wedge models are also created accounting for 1/16 of the full core region. The related 3-D simulations are much less demanding computationally.
 As shown in [wedge_mesh], three types of wedge domains are studied to better understand how the CFD results can be influenced by the inflow boundary conditions. They are labeled as  WA, WB and WC, respectively.
 Geometry WA contains one set of inlet and outlet channels that match the  dimensions in the full core model. The side faces are assigned the symmetry boundary condition for the core region and the no-slip condition for the inlet/outlet.
-Geometry WB also includes one set of inlet and outlet channels, but they are adjusted to be a 3-D equivalent of the 2-D axisymmetic case setup. The symmetry boundary condition is applied to side faces of both core and inlet/outlet channel.
+Geometry WB also includes one set of inlet and outlet channels, but they are adjusted to be a 3-D equivalent of the 2-D axisymmetric case setup. The symmetry boundary condition is applied to side faces of both core and inlet/outlet channel.
 Lastly, geometry WC includes two half sets of inlet and outlet channels where the inlet/outlet mid-planes are aligned with core side faces. The symmetry boundary condition is specified to side faces as in geometry WB.
 
 !media msr/msfr/nek/wedge_meshes.png
@@ -218,7 +217,7 @@ Lastly, geometry WC includes two half sets of inlet and outlet channels where th
 
 In this section, we are going through the Nek5000 case setups for both RANS and LES cases. A more detailed [Nek5000 tutorial](https://nek5000.github.io/NekDoc/index.html) is available online. Readers are encouraged to read through the online tutorial first if new to Nek.
 
-### RANS Simultion style=font-size:125%
+### RANS Simulation style=font-size:125%
 
 For a typical Nek5000 case, the user file +*.usr+ is where users can customize the case settings, such as model selection, boundary and initial conditions, and post-processing. And the user file is arranged into individual code blocks.
 The 2-D axisymmetric and 3-D wedge cases are solved with the $k-\tau$ RANS model.
@@ -244,7 +243,7 @@ boundary condition tags are given to the model entities.
 
 !listing msr/msfr/core_cfd/2d_rans_Re1M/msfr.usr start=nx1*ny1*nz1*nelt end=return
 
-Due to the large size of mesh files used by 3-D cases, the online reporitory provides the original GMSH scripts
+Due to the large size of mesh files used by 3-D cases, the online repository provides the original GMSH scripts
 and links to the related mesh files on Github Large File System.
 The user can also generate the mesh file using GMSH, and then convert it into Nek supported format (+*.re2+)
 using the Nek utility +gmsh2nek+.
@@ -280,9 +279,9 @@ solving is as follows
 
 !listing msr/msfr/core_cfd/2d_rans_Re1M/msfr.par start=[VELOCITY] end=residualPROJ include-end=True
 
-### LES Simultion style=font-size:125%
+### LES Simulation style=font-size:125%
 
-The LES case setups are relatively simpler, and one only need to provide the filter settings in +par+ file.
+The LES case setups are relatively simpler, and one only needs to provide the filter settings in +par+ file.
 An example can be found below:
 
 !listing msr/msfr/core_cfd/3d_fullcore_les/msfr.par start=[GENERAL] end=targetCFL include-end=True
@@ -359,7 +358,7 @@ The presented LES simulation is likely a bit under-resolved due to the limited c
 In between the fast yet less accurate 2-D simulations and the accurate but computationally demanding 3-D full-core simulations, the CFD simulations of a wedge domain can potentially achieve a good balance of efficiency and accuracy.
 As shown in [wedge_mesh], three wedge domains are considered in this work. The corresponding RANS solutions are presented in [vel_wedge] for cases WA, WB and WC.
 Note that the inlet channel in both cases WA and WC is a rectangular duct which is the same as in the 3-D full-core model.
-Meanwhile, the case WB is a 3-D equivalent of the 2-D axisymetric domain through a $22.5^\circ$ circumferential rotation. The inlet channel of case WB is a partial ring (as illustrated in [wedge_mesh]).
+Meanwhile, the case WB is a 3-D equivalent of the 2-D axisymmetric domain through a $22.5^\circ$ circumferential rotation. The inlet channel of case WB is a partial ring (as illustrated in [wedge_mesh]).
 As shown in [compare_wedge], it is no surprise that the case WB almost reproduces the results of the corresponding 2-D axisymmetric case.
 Compared to case WB, both case WA and WC show higher velocity magnitude close to the core centerline. Additionally, both cases WA and WC capture the modest flow separation region close to the curved wall near the inlet.
 It indicates that a proper representation of the inlet duct is important for the prediction of internal flow distribution. In other words, the axisymmetric assumption may have negative impact on the overall prediction quality.

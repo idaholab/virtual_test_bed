@@ -232,7 +232,7 @@ back to the nominal level.
         caption=Average reflector temperature predicted by SAM in the load-following transient simulation.
 
 The average coolant temperature at the outlet is shown in [Tout_avg]. The
-overall trend of the outlet temperature matches the the trends of the fuel and
+overall trend of the outlet temperature matches the trends of the fuel and
 moderator temperatures. The coolant temperature increases as the flow rate is
 reduced. On the other hand, when the flow rate is held constant at 25% of its
 nominal value, the outlet temperature shows a small decrease of roughly 5 K over
@@ -248,7 +248,7 @@ the same value as the temperature at the start of the transient.
 Given that the SAM and Griffin/Pronghorn models are
 essentially two different approaches, some differences inevitably exist between
 the steady-state temperatures predicted by both models. Furthermore, these
-differences could be further exaggerated during transient. Hence,a direct comparison
+differences could be further exaggerated during transient. Hence, a direct comparison
 of temperatures between the two sets of results could be misleading. As a result,
 it is more insightful to compare the evolution of temperature of different regions
 in the reactor during transient. To achieve that, the temperature changes of the

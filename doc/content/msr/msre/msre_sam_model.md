@@ -48,7 +48,7 @@ of which the thermophysical properties are listed in [fuel_salt_properties]
 
 A conventional, cross-baffled, shell-and-tube type heat exchanger was used in MSRE.
 The fuel salt flows on the shell side while the coolant salt flows through the tube side.
-The coolant salt in the heat changer is LiF-BeF$_2$ (0.66-0.34) [!citep](Guymon1973), of which the major thermophysical properties are summarized in [coolant_salt_properties].
+The coolant salt in the heat exchanger is LiF-BeF$_2$ (0.66-0.34) [!citep](Guymon1973), of which the major thermophysical properties are summarized in [coolant_salt_properties].
 Due to the space limitation in the reactor cell, a U-tube configuration is adopted, which results in a heat exchanger of roughly 2.5 m in length.
 The shell diameter is 0.41 m while the tube has a diameter of 1.27 cm and a thickness of 1.07 mm. Given a triangular arrangement of the tubes, the hydraulic diameters are 2.09 cm (shell-side) and 1.06 cm (tube-side).
 The construction material of heat exchanger is Hastelloy® N alloy with the properties listed in [steel_properties].
@@ -91,13 +91,13 @@ This block contains the global parameters that are applied to all SAM components
 
 ### EOS
 
-EOS is short for Equation Of State. This block specifies the material properties, such as the thermophysical properties of the fuel salt and the coolant salt in the heat exchanger listed in the Section above. SAM supports both constants and user-defined functions for the specific parameters. The properties of common materials are implemented SAM repository, and can be readily used by simply refering to the material ids, such as the air, or molten salt FLiBe.
+EOS is short for Equation Of State. This block specifies the material properties, such as the thermophysical properties of the fuel salt and the coolant salt in the heat exchanger listed in the Section above. SAM supports both constants and user-defined functions for the specific parameters. The properties of common materials are implemented in the SAM repository, and can be readily used by simply referring to the material ids, such as the air, or molten salt FLiBe.
 
 !listing msr/msre/steady_state/msre_loop_1d.i block=EOS language=cpp
 
 ### Components
 
-This is the most important block that defines all the reactor components represented in the MSRE primary loop, such as the core, the heat exchanger, the pump, and all the connecting pipes. The Table below listed all the reactor components considered
+This is the most important block that defines all the reactor components represented in the MSRE primary loop, such as the core, the heat exchanger, the pump, and all the connecting pipes. The Table below lists all the reactor components considered
 
 !table id=msre_components caption=The reactor components represented in MSRE primary loop.
 |  | ID | Description  |
@@ -127,7 +127,7 @@ The Postprocessors block is used to monitor the SAM solutions during the simulat
 
 ### Preconditioning
 
-This block describes the preconditioner used by the solver.  New user can leave this block unchanged.
+This block describes the preconditioner used by the solver.  New users can leave this block unchanged.
 
 !listing msr/msre/steady_state/msre_loop_1d.i block=Preconditioning
 
@@ -158,7 +158,7 @@ There are three types of output files:
 [msre_sam] shows the steady state fuel salt temperature in the primary loop during the normal operating condition.
 The fuel salt enters the MSRE core at an average temperature of 908K, and through the nuclear reactions in the core region, leaves the core at an average temperature of 937K.
 The primary pump is located at the top-right corner, driving the fuel salt in the system.
-The U-tube primiary heat exchanger cools down the fuel salt, which returns to the core through the connecting pipes, downcomer and the core inlet plenum. The overall layout shown in [msre_sam] follows that of the original MSRE designs.
+The U-tube primary heat exchanger cools down the fuel salt, which returns to the core through the connecting pipes, downcomer and the core inlet plenum. The overall layout shown in [msre_sam] follows that of the original MSRE designs.
 
 !media msr/msre/SAM_MSRE_1D.png
        style=width:60%

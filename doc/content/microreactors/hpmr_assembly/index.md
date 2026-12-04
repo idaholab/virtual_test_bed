@@ -225,7 +225,7 @@ the lower temperature.
 7 heat pipes, both at the centerline and at the outer surface of the cladding.
 The heat pipe with index 3 corresponds to the central heat pipe, and as expected,
 has the lowest temperatures, since it is responsible for removing one third of
-the heat of the each of the surrounding 6 fuel pins (a total of 2 pins' heat),
+the heat of each of the surrounding 6 fuel pins (a total of 2 pins' heat),
 whereas each peripheral heat pipe is responsible for removing the heat of
 one third of each of 2 fuel pins, one half of each of 2 fuel pins, and two
 whole fuel pins, totaling the heat of 3 2/3 pins. The temperature drop over

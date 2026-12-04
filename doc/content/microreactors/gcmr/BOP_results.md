@@ -43,7 +43,7 @@ The primary pressures are shown in [startup_primary_P]: as expected, the pressur
       id=startup_primary_P
       caption= Startup transient - primary pressures
 
-The secondary pressures are shown in [startup_secondary_P]: a steady state in obtained after approximately 20,000 s. As expected, it dramatically increases during the steady state between the inlet and outlet of the compressor. From its outlet to the turbine inlet, it decreases slowly from 5.8 bar to 4.8 bar, due to the loss of pressure in the channels, and diminishes mainly in the turbine. In its outlet, the pressure value is 1.1 bar.
+The secondary pressures are shown in [startup_secondary_P]: a steady state is obtained after approximately 20,000 s. As expected, it dramatically increases during the steady state between the inlet and outlet of the compressor. From its outlet to the turbine inlet, it decreases slowly from 5.8 bar to 4.8 bar, due to the loss of pressure in the channels, and diminishes mainly in the turbine. In its outlet, the pressure value is 1.1 bar.
 
 !media media/gcmr/balance_of_plant/results_startup/startup_secondary_P.png
       style=display: block;margin-left:auto;margin-right:auto;width:50%;
@@ -103,7 +103,7 @@ The second power modulation reaches after the transient step the same state as t
       id=load_follow_seconday_m_dot
       caption= Load follow transient - secondary mass flow rate
 
-The primary pressures are shown in [load_follow_primary_P]: the input power is smaller. Thus, the fluid pressures are a bit lower. Therefore, because of the pressurizer, the pressure variations due to the first modulations are small, and the values stay close to 90 bar. The second power modulation gives after the transient step the same values than the initial ones.
+The primary pressures are shown in [load_follow_primary_P]: the input power is smaller. Thus, the fluid pressures are a bit lower. Therefore, because of the pressurizer, the pressure variations due to the first modulations are small, and the values stay close to 90 bar. The second power modulation gives after the transient step the same values as the initial ones.
 
 !media media/gcmr/balance_of_plant/results_load_follow/load_follow_primary_P.png
       style=display: block;margin-left:auto;margin-right:auto;width:50%;
@@ -118,8 +118,8 @@ The secondary pressures are shown in [load_follow_secondary_P]: the steady state
       caption= Load follow transient - secondary pressures
 
 The temperatures are shown in [load_follow_T]: once again, a new steady state with lower values is obtained after the first modulation. The helium flow is heated in the core from 815 K to 1100 K and releases this heat to the air flow of the secondary loop in the heat exchanger. Its temperature increases from 480 K to 1080 K.
-As expected, the inlet temperature on the secondary side of the heat exchanger is about the same. The only effect of the modulation on the air flow before the heat exchanger is in fact due to the compressor, which is on the same shaft than the turbine.
-The steady state after the second modulation presents as expected the same values than with the initial conditions.
+As expected, the inlet temperature on the secondary side of the heat exchanger is about the same. The only effect of the modulation on the air flow before the heat exchanger is in fact due to the compressor, which is on the same shaft as the turbine.
+The steady state after the second modulation presents as expected the same values as with the initial conditions.
 
 !media media/gcmr/balance_of_plant/results_load_follow/load_follow_T.png
       style=display: block;margin-left:auto;margin-right:auto;width:50%;
@@ -127,7 +127,7 @@ The steady state after the second modulation presents as expected the same value
       caption= Load follow transient - temperatures
 
 The extracted powers in [load_follow_power] are equal in the core and in the heat exchanger and reach a steady state at 12 MWth after the first modulation. The generator extracts approximately 1.9 MWe.
-After 100,000s, a new steady state is also reached with the same values than at the beginning of the simulation.
+After 100,000s, a new steady state is also reached with the same values as at the beginning of the simulation.
 
 !media media/gcmr/balance_of_plant/results_load_follow/load_follow_power.png
       style=display: block;margin-left:auto;margin-right:auto;width:50%;

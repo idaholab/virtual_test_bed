@@ -1,7 +1,7 @@
 # Hexagonal Duct IAEA Benchmarks
 
 !tag name=Hexagonal Duct IAEA Benchmarks
-    description=Thermomechanics simulation of a sodium fast reactor hexagonal assembly follow IAEA VP benchmarks
+    description=Thermomechanics simulation of a sodium fast reactor hexagonal assembly following IAEA VP benchmarks
     image=https://mooseframework.inl.gov/virtual_test_bed/media/hex_duct_bowing/vp3a_mesh.png
     pairs=reactor_type:SFR
           geometry:assembly_duct

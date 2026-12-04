@@ -6,8 +6,8 @@
 
 *Model link: [CNRS Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/cnrs)*
 
-CNRS molten salt reactor (MSR) benchmark is a coupled-phyisics numerical benchmark created to establish a verification
-problem for couple-physics (i.e. neutronics and thermal-hydraulics) simulation. It was originally
+CNRS molten salt reactor (MSR) benchmark is a coupled-physics numerical benchmark created to establish a verification
+problem for coupled-physics (i.e. neutronics and thermal-hydraulics) simulation. It was originally
 developed by French National Center for Scientific Research (CNRS) [!citep](aufiero2015serpent).
 The problem is a 2x2 lid-driven cavity filled with molten salt fuel with homogeneous composition at
 900 K with lid driven flow along the upper surface of the cavity as shown in the picture.

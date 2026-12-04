@@ -7,7 +7,7 @@ try to provide enough details here for a complete comprehension of this input.
 We first define in the header:
 
 - initial conditions for the temperatures. These may be specified directly in the AuxVariables block,
-  and will be overriden by the values provided by the thermal hydraulics solve.
+  and will be overridden by the values provided by the thermal hydraulics solve.
 
 - the core power.
 

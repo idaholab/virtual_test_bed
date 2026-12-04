@@ -18,7 +18,7 @@ which had a $k_{eff}$ of 1.32987 with an uncertainty of 4.3E-05. Therefore, the
 Griffin-calculated $k_{eff}$ was within the statistical uncertainty of the Serpent
 value, once SPH factors were computed and applied.
 
-The steady-state scalar and adjoint fluxes are show in [ss_flux_distributions].
+The steady-state scalar and adjoint fluxes are shown in [ss_flux_distributions].
 
 !media open-xe100/ss_flux_distributions.png
         style=width:70%

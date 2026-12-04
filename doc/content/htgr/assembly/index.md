@@ -143,7 +143,7 @@ universes:
 
 - A fuel pin plus surrounding matrix (`f`),
 - A coolant channel plus surrounding matrix (`c`),
-- A boron carbide poision pin plus surrounding matrix (`p`), and
+- A boron carbide poison pin plus surrounding matrix (`p`), and
 - A homogeneous graphite hexagonal pincell to fill
   the "boundaries" and centermost region (`g`).
 
@@ -282,7 +282,7 @@ auxiliary kernel.
 We use functions to define the thermal conductivities. The material
 properties for the [!ac](TRISO) compacts are taken as volume averages of the various constituent
 materials. We will evaluate the thermal conductivity for the boron carbide as a
-function of temperature by using `t` (which *usually* is interpeted as time) as
+function of temperature by using `t` (which *usually* is interpreted as time) as
 a variable to represent temperature. This is syntax supported
 by the [HeatConductionMaterials](https://mooseframework.inl.gov/source/materials/HeatConductionMaterial.html)
 used to apply these functions to the thermal conductivity.
@@ -314,7 +314,7 @@ this is equivalent in practice to using a [Steady](https://mooseframework.inl.go
 executioner, but allows you to potentially sub-cycle the MOOSE heat conduction solve
 relative to the OpenMC solve
 (such as if you wanted to converge the
-[!ac](CHT) fully inbetween data exchanges with OpenMC).
+[!ac](CHT) fully in between data exchanges with OpenMC).
 
 !listing /htgr/assembly/solid.i
   block=Executioner
@@ -589,7 +589,7 @@ When the simulation has completed, you will have created a number of different o
   at time step `<n>`
 - `openmc_out_pressure_avg_<n>`.csv, a CSV file with the layer-averaged pressure
   at time step `<n>`
-- `openmc_out_velocity_avg_<n>.csv`, a CSV file with the layer-average axial fluid
+- `openmc_out_velocity_avg_<n>.csv`, a CSV file with the layer-averaged axial fluid
   velocity at time step `<n>`
 
 Coupled convergence is defined at the point when 1) the $k$ eigenvalue
@@ -617,11 +617,11 @@ in iteration $i$:
 [power_convergence] shows the radially-averaged power from OpenMC as a function
 of iteration number. There is essentially no change in the axial distribution beyond
 6 fixed point iterations, which further confirms that we have obtained a converged solution.
-The remainder of the depicted results correpond to iteration 6.
+The remainder of the depicted results correspond to iteration 6.
 
 !media assembly_q_iteration.png
   id=power_convergence
-  caption=Radially-average fission power distribution as a function of iteration number $i$
+  caption=Radially-averaged fission power distribution as a function of iteration number $i$
   style=width:40%;margin-left:auto;margin-right:auto
 
 [power] shows the fission power distribution

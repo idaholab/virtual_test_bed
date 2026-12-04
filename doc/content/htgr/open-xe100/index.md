@@ -22,7 +22,7 @@
 
 This model is a 200 MW pebble bed reactor developed using Griffin [!citep](WANG2025110917);
 it uses a 2D axisymmetric representation of the reactor core.
-This model is discussed in detail in Stewart et. al. [!citep](Stewart2022).
+This model is discussed in detail in Stewart et al. [!citep](Stewart2022).
 The instantaneous core power density shown in [iqs_core_power_density] can differentiate
 the regions of the core, where the darkest blue regions are part of the reflector
 and fuel chute and the red-to-blue gradient represents the fuel region and cavity.

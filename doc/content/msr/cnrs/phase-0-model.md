@@ -13,7 +13,7 @@ of the input files.
 ## Step 0.1:
 
 The purpose of this exercise is to calculate the steady state velocity field given a
-fixed lid velocity of 5 m/s.
+fixed lid velocity of 0.5 m/s.
 This problem is solved using pronghorn software which uses the Navier-Stokes module
 in MOOSE.
 The conservation of mass principle is expressed as
@@ -89,7 +89,7 @@ The horizontal velocity component distribution along AA` and BB` are presented i
   caption=Horizontal velocity component distribution along AA` and BB`.
   id=step01-results-a
 
-The vertical velocity component distribution along AA` and BB` presented in [step01-results-b]
+The vertical velocity component distribution along AA` and BB` is presented in [step01-results-b]
 
 !media media/msr/cnrs/step01-results-b.png
   style=width:80%

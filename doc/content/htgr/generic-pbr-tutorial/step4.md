@@ -42,7 +42,7 @@ been shown above and second a postprocessor is used to integrate the heat source
 
 !listing htgr/generic-pbr-tutorial/step4.i block=heat_source_integral
 
-The heat source is block restricted to just the pebble bed block due to heat being generate only in that block. The postprocessor named `heat_source_integral`
+The heat source is block restricted to just the pebble bed block due to heat being generated only in that block. The postprocessor named `heat_source_integral`
 should return $2 \times 10^8$.
 
 Properties used by the kernels are provided in the `Materials` block as functors. In addition to the functors defined in Step 3, we add the effective bed conductivity,
@@ -66,7 +66,7 @@ in other objects.
 From the screen output we find that at steady-state, the `enthalpy_balance` matches the `heat_source_integral` indicating that Pronghorn conserves
 energy.
 
-The geometry/mesh, fluid temperature, solid temperature, and superficial velocity mangitude are shown in [step4mesh] to [step4Velocity].
+The geometry/mesh, fluid temperature, solid temperature, and superficial velocity magnitude are shown in [step4mesh] to [step4Velocity].
 A few remarks are in order:
 
 
@@ -84,12 +84,12 @@ A few remarks are in order:
 !media generic-pbr-tutorial/T_fluidP4.png
         style=width:20%
         id=step4T_fluid
-        caption= Tempurature of the fluid for Step 4.
+        caption= Temperature of the fluid for Step 4.
 
 !media generic-pbr-tutorial/T_solidP4.png
         style=width:20%
         id=step4T_solid
-        caption= Tempurature of the solid for Step 4. Note that the cavity is not shown in this figure.
+        caption= Temperature of the solid for Step 4. Note that the cavity is not shown in this figure.
 
 !media generic-pbr-tutorial/VelocityP4.png
         style=width:20%

@@ -52,13 +52,13 @@ To make it easier to see the space variations of the pressure, mass flow rate, t
 The core geometry is simplified to be able to use a 1D-2D representation. Only one coolant channel is used representing all the coolant channels in the core. It is coupled to a single heat structure representing the moderator and fuel as shown in [simplified_core].
 
 
-This structure is defined using a [HeatStructureCylindrical](https://mooseframework.inl.gov/source/components/HeatStructureCylindrical.html) component. The radius of the coolant channel is defined in the design description, and the graphite and fuel outer radii are defined to preserve to their total volume.
-The average quantity of graphite and of fuel per coolant channel is then computed and used to define the simplified geometry of the heat structure: a cylindrical heat structure, with a coolant cylinder in the middle of a hollow graphite cylinder, itself in a hollow fuel cylinder. This structure is replicated for each coolant channels using the `num_rods` parameter.
+This structure is defined using a [HeatStructureCylindrical](https://mooseframework.inl.gov/source/components/HeatStructureCylindrical.html) component. The radius of the coolant channel is defined in the design description, and the graphite and fuel outer radii are defined to preserve their total volume.
+The average quantity of graphite and of fuel per coolant channel is then computed and used to define the simplified geometry of the heat structure: a cylindrical heat structure, with a coolant cylinder in the middle of a hollow graphite cylinder, itself in a hollow fuel cylinder. This structure is replicated for each coolant channel using the `num_rods` parameter.
 
 
 The geometrical parameters of the coolant itself are adapted to represent all the coolant channels:
 
-- the channel section `A` is equal to the sum of all the sections of the real coolant channels, because it conducts the same mass flow rate than all the real coolant channels,
+- the channel section `A` is equal to the sum of all the sections of the real coolant channels, because it conducts the same mass flow rate as all the real coolant channels,
 
 - the channel heating perimeter `P_hf` is equal to the sum of the perimeters of all the real channels,
 
@@ -142,7 +142,7 @@ The compressor, the turbine, the generator, and the motor are on the same shaft.
 The compressor is defined using the [ShaftConnectedCompressor1Phase](https://mooseframework.inl.gov/source/components/ShaftConnectedCompressor1Phase.html) component type. The `A_ref` section is adapted to admit enough air in the cycle. The rated values (`omega_rated`, `mdot_rated`, `c0_rated`, `rho0_rated`, see [comp_turb]) are defined to match as close as possible to the operating values. The results are given, with those of the turbine, in the next table.
 
 
-These rated parameters are associated to the efficiency and pressure ratio functions of the compressor, defined in the [Functions](https://mooseframework.inl.gov/syntax/Functions/index.html) block and using data from `csv` files.
+These rated parameters are associated with the efficiency and pressure ratio functions of the compressor, defined in the [Functions](https://mooseframework.inl.gov/syntax/Functions/index.html) block and using data from `csv` files.
 
 !listing microreactors/gcmr/balance_of_plant/htgr_startup_transient.i block=Components/compressor
 
@@ -175,7 +175,7 @@ The shaft speed is smaller than the rated value. This difference is due to a mar
 
 #### Generator
 
-A generator is added on the same shaft as the turbine to produce electricity. The [ShaftConnectedMotor](https://mooseframework.inl.gov/source/components/ShaftConnectedMotor.html) component type is once again used. The generator torque is defined as follow:
+A generator is added on the same shaft as the turbine to produce electricity. The [ShaftConnectedMotor](https://mooseframework.inl.gov/source/components/ShaftConnectedMotor.html) component type is once again used. The generator torque is defined as follows:
 
 \begin{equation}
     \Gamma=C\omega
@@ -247,9 +247,9 @@ The model description above defines mainly the model used for the startup transi
 
 - the [Controls](https://mooseframework.inl.gov/syntax/Controls/index.html) that are associated: `PID_trip_status` and `time_PID`.
 
-The [AuxVariables](https://mooseframework.inl.gov/syntax/AuxVariables/index.html) defined to control the motor behavior are not disabled because the input file of the load follow transient needs to import data from the startup transient. To do so, some of the defined objects in the two input file, particularly the [AuxVariables](https://mooseframework.inl.gov/syntax/AuxVariables/index.html), need to be the same.
+The [AuxVariables](https://mooseframework.inl.gov/syntax/AuxVariables/index.html) defined to control the motor behavior are not disabled because the input file of the load follow transient needs to import data from the startup transient. To do so, some of the defined objects in the two input files, particularly the [AuxVariables](https://mooseframework.inl.gov/syntax/AuxVariables/index.html), need to be the same.
 
-Two [ChainControls](https://mooseframework.inl.gov/syntax/ChainControls/index.html) blocks are added to impose the core power during the load follow transient. A `power_fn_ctrl`, whose type is [GetFunctionValueChainControl](https://mooseframework.inl.gov/source/chaincontrols/GetFunctionValueChainControl.html), calls a `power_fn` function, which defines the power dependance on the time. It is then transferred to a `power_applied` sub block (of type [SetRealValueChainControl](https://mooseframework.inl.gov/source/chaincontrols/SetValueChainControl.html)) which indicates to attribute this behavior to the `total_power` component block.
+Two [ChainControls](https://mooseframework.inl.gov/syntax/ChainControls/index.html) blocks are added to impose the core power during the load follow transient. A `power_fn_ctrl`, whose type is [GetFunctionValueChainControl](https://mooseframework.inl.gov/source/chaincontrols/GetFunctionValueChainControl.html), calls a `power_fn` function, which defines the power dependence on the time. It is then transferred to a `power_applied` sub block (of type [SetRealValueChainControl](https://mooseframework.inl.gov/source/chaincontrols/SetValueChainControl.html)) which indicates to attribute this behavior to the `total_power` component block.
 
 !listing microreactors/gcmr/balance_of_plant/htgr_load_follow_transient.i block=ChainControls
 

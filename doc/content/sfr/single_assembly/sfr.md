@@ -38,9 +38,9 @@ The proposed VTB multiphysics SFR model captures the predominant feedback mechan
 
 2. A 2D axisymmetric BISON model of the fuel rod which predicts the thermal response given a power density, as well as the thermal expansion occurring in the fuel/clad materials. The predicted quantities (fuel temperature, axial expansion in the fuel) are then passed back to the neutronics model. One BISON input is instantiated per fuel assembly.
 
-3. A tensor mechanic input of the core support plate, predicting the stress-strain relationships given the inlet sodium temperature. The displacements are passed to the neutronics model to account for the radial displacements in the core geometry. Since the core support plate expansion is tied to the inlet temperature (fixed in this analysis), this model is only called once at the beginning of the simulation.
+3. A tensor mechanics input of the core support plate, predicting the stress-strain relationships given the inlet sodium temperature. The displacements are passed to the neutronics model to account for the radial displacements in the core geometry. Since the core support plate expansion is tied to the inlet temperature (fixed in this analysis), this model is only called once at the beginning of the simulation.
 
-4. A SAM 1D channel input, whose purpose is to compute the coolant channel temperature / density profile and pressure drop, given the orifice strategy selected which dictates the input mass flow rate and outlet pressure and the wall temperature coming from the BISON thermal model. The coolant density and heat transfer coefficient is passed back to BISON to be used in a convective heat flux boundary condition. The coolant density is also passed back to the neutronics model for updating the cross sections. One SAM input is instantiated per coolant channel. The coupling scheme with the variables exchanged between solvers is given in [sfr_scheme].
+4. A SAM 1D channel input, whose purpose is to compute the coolant channel temperature / density profile and pressure drop, given the orifice strategy selected which dictates the input mass flow rate and outlet pressure and the wall temperature coming from the BISON thermal model. The coolant density and heat transfer coefficient are passed back to BISON to be used in a convective heat flux boundary condition. The coolant density is also passed back to the neutronics model for updating the cross sections. One SAM input is instantiated per coolant channel. The coupling scheme with the variables exchanged between solvers is given in [sfr_scheme].
 
 !media sfr_scheme.png
        style=width:100%;margin-left:auto;margin-right:auto
@@ -54,7 +54,7 @@ Note: this model consists of one single assembly in 3D, with reflective boundary
 
 ### Griffin geometry
 
-The geometry used in this test case contains a single 3D assembly for the neutronics model, coupled with a single 2D RZ BISON model for the thermo-mechanical model, as well as a 1D thermal-hydraulic channel model. The dimensions are non proprietary and representative of past and current SFR designs. The fuel assembly pitch is 12 cm, with 217 pins. Axially, the fuel is composed of a bottom reflector, a fuel region, a plenum region to accommodate fission gas releases, and a top reflector. The reflector regions are assumed to be each one meter, and the fuel rod is 2 meters: one meter for the rodded part, and one meter for the plenum region, leading to a fuel assembly height of 4 meters. The assembly mesh is displayed in [griffin_mesh]. A 2D core support plate model is also provided with the corresponding dimensions.
+The geometry used in this test case contains a single 3D assembly for the neutronics model, coupled with a single 2D RZ BISON model for the thermo-mechanical model, as well as a 1D thermal-hydraulic channel model. The dimensions are non-proprietary and representative of past and current SFR designs. The fuel assembly pitch is 12 cm, with 217 pins. Axially, the fuel is composed of a bottom reflector, a fuel region, a plenum region to accommodate fission gas releases, and a top reflector. The reflector regions are assumed to be each one meter, and the fuel rod is 2 meters: one meter for the rodded part, and one meter for the plenum region, leading to a fuel assembly height of 4 meters. The assembly mesh is displayed in [griffin_mesh]. A 2D core support plate model is also provided with the corresponding dimensions.
 
 !media griffin_mesh.png
        style=width:40%;margin-left:auto;margin-right:auto
@@ -63,7 +63,7 @@ The geometry used in this test case contains a single 3D assembly for the neutro
 
 ### Griffin Cross Section Model for SFR
 
-Cross sections for Griffin are provided for the 4 material required for this model (bottom reflector, fuel, plenum, top reflector). The cross sections are functionalized as a function of the fuel temperature, and coolant temperature.
+Cross sections for Griffin are provided for the 4 materials required for this model (bottom reflector, fuel, plenum, top reflector). The cross sections are functionalized as a function of the fuel temperature, and coolant temperature.
 Note that material density changes, due to mesh displacements from the core support plate model and the BISON mechanical model are also captured by the neutronics cross sections and thus the results (Keff, flux).
 The cross section parametrization can be written using a functional formulation:
 \begin{equation}

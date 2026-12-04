@@ -15,7 +15,7 @@ Both the OpenMC and MCNP models are coded for k-eigenvalue problems as posted on
 
 ## Materials
 
-The summary of all materials used in the model are listed below. The complex materials table includes materials with percent compositions of elements that can vary based on the specifics of manufacturing. The materials in the simple table have defined integer chemical compositions.
+The summary of all materials used in the model is listed below. The complex materials table includes materials with percent compositions of elements that can vary based on the specifics of manufacturing. The materials in the simple table have defined integer chemical compositions.
 
 !table id=table1 caption=Complex STARTR Materials
 | Material | Element | wt%  | Density `[`g/cm^3^`]` |
@@ -46,8 +46,8 @@ The density of sodium is calculated as
 \rho\ [g/cm^3] = 0.9501 - 2.297t\times10^{-4} - 1.46t^2\times10^{-8} + 5.638t^3\times10^{-12}
 \end{equation}
 
-where $t$ is the temperature in degrees celsius [!citep](NaK1972). It is the only liquid material in the model, and thus experiences a density change significant enough to warrant inclusion of its temperature dependence.
+where $t$ is the temperature in degrees Celsius [!citep](NaK1972). It is the only liquid material in the model, and thus experiences a density change significant enough to warrant inclusion of its temperature dependence.
 
 Details of the geometry construction are too verbose to include here, the OpenMC and MCNP inputs are commented throughout with explanations of the geometry construction and references where applicable.
 
-There is one unresolved open item for the MCNP and OpenMC analysis of STARTR. There are significant and unexpected differences in the calculated control drum worths for MCNP compared to OpenMC for partially rotated control drum positions. Due to time and funding restraints, the models are being released with this open item unresolved and will be updated when additional analysis can be made to identify the source of the differences. 
+There is one unresolved open item for the MCNP and OpenMC analysis of STARTR. There are significant and unexpected differences in the calculated control drum worths for MCNP compared to OpenMC for partially rotated control drum positions. Due to time and funding constraints, the models are being released with this open item unresolved and will be updated when additional analysis can be made to identify the source of the differences. 

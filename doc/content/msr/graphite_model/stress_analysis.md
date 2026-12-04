@@ -1,6 +1,6 @@
 # 3D Stress Analysis
 
-This page discusses the model set-up for the stress analysis of a 3D MSRE graphite stringer subject to an user-defined infiltration amount, by using the reference solution file generated for this geometry.
+This page discusses the model set-up for the stress analysis of a 3D MSRE graphite stringer subject to a user-defined infiltration amount, by using the reference solution file generated for this geometry.
 
 ## Computational Model Description
 
@@ -18,7 +18,7 @@ Files used by this model include:
 - CSV file defining the variation of the coolant temperature and volumetric heat
 - Exodus reference solution file for initializing the infiltration amount
 
-This document reviews the inportant elements of the input file that were not covered in previous infiltration models ([creation of infiltration profiles](infiltration_profile.md) and [creation of a reference solution file](reference_solution_file.md)), listed in full here:
+This document reviews the important elements of the input file that were not covered in previous infiltration models ([creation of infiltration profiles](infiltration_profile.md) and [creation of a reference solution file](reference_solution_file.md)), listed in full here:
 
 !listing msr/graphite_model/infiltration/3_stress_analysis_3D/msre3D_100percent_INF.i
 
@@ -30,7 +30,7 @@ Two quantities, namely, the volumetric heat (`volumetric_heat`) and the coolant 
 
 ### `Initializing user-defined infiltration amount using the reference solution file`
 
-First, a `SolutionUserObject` is used to read the interpolated infiltration profile, specifically the `diffuse` variable, from the reference solution file named `CombinedExodus_AllResults_out.e`. This is done at the user-defined infiltration amount of 33%, as specfied by `volume_fraction = 0.33`.
+First, a `SolutionUserObject` is used to read the interpolated infiltration profile, specifically the `diffuse` variable, from the reference solution file named `CombinedExodus_AllResults_out.e`. This is done at the user-defined infiltration amount of 33%, as specified by `volume_fraction = 0.33`.
 
 !listing msr/graphite_model/infiltration/3_stress_analysis_3D/msre3D_100percent_INF.i block=UserObjects
 
@@ -44,7 +44,7 @@ The infiltration amount specifies the region where the volumetric heat needs to 
 
 ### Solid Mechanics Action
 
-This block defines a MOOSE Action that automates the process of setting up the solid mechanics kernel using small strain kinematics. It simplifies the set up by automatically adding displacement variables, handling eigenstrain inputs, and generating auxillary variables for key stress components. This method reduces manual setup by leveraging the [solid mechanics action](https://mooseframework.inl.gov/syntax/Physics/SolidMechanics/QuasiStatic/index.html).
+This block defines a MOOSE Action that automates the process of setting up the solid mechanics kernel using small strain kinematics. It simplifies the setup by automatically adding displacement variables, handling eigenstrain inputs, and generating auxiliary variables for key stress components. This method reduces manual setup by leveraging the [solid mechanics action](https://mooseframework.inl.gov/syntax/Physics/SolidMechanics/QuasiStatic/index.html).
 
 !listing msr/graphite_model/infiltration/3_stress_analysis_3D/msre3D_100percent_INF.i block=Physics
 

@@ -23,7 +23,7 @@ At the nominal power of ~2.07 MW, the Griffin-BISON-Sockeye model predicts the s
        id=hpmr_hp_limits
        caption=Operating limits of the heat pipe used in the HP-MR
 
-As illustrated in [hpmr_hp_limits], according to the operating limits predicted by the Sockeye code, the heat pipes adopted by the HP-MR operate with a major safety margin from any limits at the nominal power of the HP-MR. Therefore, a single heat pipe failure is expected to be localized and the neighboring heat pipes have abundance margins to remove this extraneous heat. To demonstrate the capability of the model to predict a heat pipe cascade failure event, steady state parameters of the HP-MR operating at an overpower of ~4.32 MW are also computed as follows in [hpmr_ss_over]. Running at overpower naturally leads to a higher operating temperature and reduced reactivity.
+As illustrated in [hpmr_hp_limits], according to the operating limits predicted by the Sockeye code, the heat pipes adopted by the HP-MR operate with a major safety margin from any limits at the nominal power of the HP-MR. Therefore, a single heat pipe failure is expected to be localized and the neighboring heat pipes have abundant margins to remove this extraneous heat. To demonstrate the capability of the model to predict a heat pipe cascade failure event, steady state parameters of the HP-MR operating at an overpower of ~4.32 MW are also computed as follows in [hpmr_ss_over]. Running at overpower naturally leads to a higher operating temperature and reduced reactivity.
 
 !table id=hpmr_ss_over caption=Key HP-MR operating parameters at steady state at an overpower level
 | Parameter | Unit | Value |
@@ -39,7 +39,7 @@ As illustrated in [hpmr_hp_limits], according to the operating limits predicted 
 
 ## Load Following Transient Results
 
-The loading following transient is initiated by a significant reduction in the heat removal capability of the secondary coolant loop. As a result, temperature of the heat pipe increases as the heat cannot be transferred to the secondary coolant loop effective, which eventually leads to the increase in core temperature (see [hpmr_lf_temp]). Through the negative temperature reactivity feedback, the power of the HP-MR drops subsequently as illustrated in [hpmr_lf_power].
+The load following transient is initiated by a significant reduction in the heat removal capability of the secondary coolant loop. As a result, temperature of the heat pipe increases as the heat cannot be transferred to the secondary coolant loop effectively, which eventually leads to the increase in core temperature (see [hpmr_lf_temp]). Through the negative temperature reactivity feedback, the power of the HP-MR drops subsequently as illustrated in [hpmr_lf_power].
 
 !media media/mrad/HPMR_LF_Temp.png
        style=display: block;margin-left:auto;margin-right:auto;width:60%;
@@ -77,7 +77,7 @@ Based on this simulation results, the single heat pipe failure event in an HP-MR
 
 ## Heat Pipe Cascade Failure Transient
 
-On the other hand, when the HP-MR is operating at an overpower level that push the heat pipes' capacity near their limit. The introduction of a single heat pipe failure is predicted by the model to initiate a cascade failure event. As shown in the snapshots in [hpmr_vhp_hp], six, twelve, twenty-four, and thirty heat pipes adjascent to the initial failed heat pipe are predicted to failed after 125, 250, 600 and 1,000 seconds since the first heat pipe fails. As a result, the innermost assembly lost the majority of its heat removal methods and suffers high temperature that exceeds 1,000 K. The HPMR power also drops prominently through reactivity feedback. Therefore, during HPMR design, the power needs to be wisely decided to make sure that the heat pipe has an abundant margin from its limit to prevent such cascade failure.
+On the other hand, when the HP-MR is operating at an overpower level that pushes the heat pipes' capacity near their limit. The introduction of a single heat pipe failure is predicted by the model to initiate a cascade failure event. As shown in the snapshots in [hpmr_vhp_hp], six, twelve, twenty-four, and thirty heat pipes adjacent to the initial failed heat pipe are predicted to fail after 125, 250, 600 and 1,000 seconds since the first heat pipe fails. As a result, the innermost assembly lost the majority of its heat removal methods and suffers high temperature that exceeds 1,000 K. The HPMR power also drops prominently through reactivity feedback. Therefore, during HPMR design, the power needs to be wisely decided to make sure that the heat pipe has an abundant margin from its limit to prevent such cascade failure.
 
 !media media/mrad/HPMR_VHP_HP_ANA.gif
        style=display: block;margin-left:auto;margin-right:auto;width:90%;

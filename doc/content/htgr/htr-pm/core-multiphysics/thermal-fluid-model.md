@@ -16,16 +16,16 @@ A depiction of the geometry and materials in the Pronghorn thermal-hydraulic mod
 !media htrpm_coremultiphysics/htr-pm-domain.png
   style=width:50%
   id=thermo-fluid-model
-  caption=Depiction of the geometry and masterials in the Pronghorn thermal-hydraulic model including the fluid flow path.
+  caption=Depiction of the geometry and materials in the Pronghorn thermal-hydraulic model including the fluid flow path.
 
-The boundary condition for the Pronghorn model of the HTR-PM include:
+The boundary conditions for the Pronghorn model of the HTR-PM include:
 * Inlet helium flow rate of 96.0 kg/s.
 * The inlet fluid temperature is set to 523.15 K.
 * The outlet fluid pressure is set to $7\times 10^{6}$ Pa.
 * Inlet velocity, outlet pressure, slip-wall, and symmetry boundary conditions are used for the fluid mass, momentum, and energy equations.
 * All walls are assumed to be adiabatic for the fluid energy equation, and conjugate heat transfer is treated as a volumetric phenomenon.
 * The solid energy equations have adiabatic boundary conditions except for the outside of the pressure vessel
-* Radiative and convective boundary conditions were applied between the pressure vessel and isothermal cylindrical reactor cavity cooling system (RCCS) panel with an inner diameter of 4 m, a temperature of $T_{\infty}=300$ K, a heat transfer coefficient of 5 W/m$^{2}$.K, and a surface emissivities are assumed to be 0.8.
+* Radiative and convective boundary conditions were applied between the pressure vessel and isothermal cylindrical reactor cavity cooling system (RCCS) panel with an inner diameter of 4 m, a temperature of $T_{\infty}=300$ K, a heat transfer coefficient of 5 W/m$^{2}$.K, and surface emissivities are assumed to be 0.8.
 
 The model input starts by defining geometric parameters for the problem.
 Then, global parameters are defined in ```[GlobalParams]``` and the mesh is defined in the ```[Mesh]``` block

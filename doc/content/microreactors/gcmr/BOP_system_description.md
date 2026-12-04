@@ -24,7 +24,7 @@ The simulated reactor is a HTGR (High Temperature Gas cooled Reactor). Its therm
 ## Primary loop
 
 The primary loop is constituted of a core, a heat exchanger, and a pump to compensate the pressure drop. The coolant is helium.
-The core design taken from [!citep](Duchnowski2022). It is composed of 55 hexagonal fuel assemblies. Their characteristics are given in [core_components_characteristics]. The core cross section is shown in [core_pattern].
+The core design is taken from [!citep](Duchnowski2022). It is composed of 55 hexagonal fuel assemblies. Their characteristics are given in [core_components_characteristics]. The core cross section is shown in [core_pattern].
 
 !table id=core_components_characteristics caption= Core components characteristics
 | Component           | Parameter                 | Value          |
@@ -59,7 +59,7 @@ An open-air recuperated Brayton cycle is used as secondary loop.
 
 Air enters the loop by a compressor. The pressure is increased from the atmospheric pressure to 5.8 bar. The air is then heated first by the exhaust gases in a recuperator and secondly in a heat exchanger. In this component, 15 MWth are transferred from the primary to the secondary loop and the air temperature increases from 495 K to 1175 K. The gases go through a turbine, spinning the generator that delivers 2 MWe. The turbine rotation also drives the compressor rotation. The exhaust gases transfer a part of their residual heat in the recuperator and are finally released outside.
 
-Before this steady state, a motor is used to launch the compressor and the turbine, which are on the same shaft. This shaft is initially at rest and reaches a rotation speed about 9500 rad/s during the steady sate. To do this, the motor torque increases quickly during the first few seconds and then decreases slowly to zero once the turbine is launched.
+Before this steady state, a motor is used to launch the compressor and the turbine, which are on the same shaft. This shaft is initially at rest and reaches a rotation speed about 9500 rad/s during the steady state. To do this, the motor torque increases quickly during the first few seconds and then decreases slowly to zero once the turbine is launched.
 
 The secondary loop pipes diameter is 35 cm. It has been chosen not to be too large and in the same time to be able to conduct a 20 kg/s mass flow rate. Consequently, it should not be too small to avoid velocities over the sound velocity associated with the pressure and temperature conditions.
 

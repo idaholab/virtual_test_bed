@@ -7,7 +7,7 @@
 The MOOSE stochastic tools module (STM) contains utilities and capabilities
 useful for stochastic simulation of MOOSE-based models [!citep](Slaughter2023). In this exposition, a
 sensitivity analysis is performed on the GPBR200 equilibrium core model using
-the STM. This is a analog to the sensitivity analysis performed in Section 3 of
+the STM. This is an analog to the sensitivity analysis performed in Section 3 of
 [!cite](prince2024Sensitivity). This analysis has four objectives:
 
 1. Identify design parameters and QoIs ([stm_base_sampling.i](gpbr200/sensitivity_analysis/stm_base_sampling.i))
@@ -48,16 +48,16 @@ at the parameters' nominal values.
 
 The fully-coupled GPBR200 equilibrium-core input is largely unchanged from that
 described in the [previous step](gpbr200/pebble_surrogate_modeling.md). The
-primary difference in the inclusion of postprocessors defining the QoIs and the
+primary difference is the inclusion of postprocessors defining the QoIs and the
 removal of `Outputs`.
 
 !listing gpbr200/sensitivity_analysis/gpbr200_ss_gfnk_reactor.i
     block=Postprocessors
 
 The other, more minor, modification is in the thermal hydraulics input, where
-`dt_min` and `error_on_dtmin` are specified. This insures that the stochastic
+`dt_min` and `error_on_dtmin` are specified. This ensures that the stochastic
 simulation doesn't stall on a difficult-to-converge configuration and simply
-marks the sample as "uncoverged".
+marks the sample as "unconverged".
 
 !listing gpbr200/sensitivity_analysis/gpbr200_ss_phth_reactor.i
     diff=gpbr200/pebble_surrogate_modeling/gpbr200_ss_phth_reactor.i
@@ -82,7 +82,7 @@ The STM utilizes the `MultiApps` system to perform the sampling, namely with
 with the sampler defining the parameter values of all the configurations to be
 sampled (this object will be defined in the next two sections). The `mode` and
 `min_procs_per_app` parameters specify the method in which the multiapps are
-distributed, i.e. only one app per four processors available are instantiated at
+distributed, i.e. only one app per four processors available are instantiated at a
 time; this minimizes the number of HPC nodes the execution needs to allocate.
 The `ignore_solve_not_converge` parameter allows the sampling to continue even
 if one of the sample's solve fails to converge.
@@ -155,13 +155,13 @@ discrete probability distributions for each QoI.
 
 ## Global Sensitivity Analysis
 
-The final aspect of this demonstrative model is to use the data from previous
+The final aspect of this demonstrative model is to use the data from the previous
 section and evaluate Sobol indices using a polynomial chaos expansion (PCE)
-methodology. PCE is a surrogate modeling technique that has convenient feature
+methodology. PCE is a surrogate modeling technique that has a convenient feature
 for computing Sobol indices, for more details see Section 3.4 in
 [!cite](prince2024Sensitivity). The first part of this input involves loading
 the CSV data from the sampling run; the parameter data is loaded into a
-`CSVSampler` and the rest is loading into a `CSVReaderVectorPostprocessor`. Note
+`CSVSampler` and the rest is loaded into a `CSVReaderVectorPostprocessor`. Note
 that this data was processed with the following python commands to remove
 unconverged samples.
 

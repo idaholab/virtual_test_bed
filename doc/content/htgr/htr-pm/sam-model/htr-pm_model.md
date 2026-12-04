@@ -7,7 +7,7 @@ This is a SAM [!citep](Hu2021) reference plant model for the 250 MWth HTR-PM rea
         id=htr-pm/ss-loop-schematic
         caption=Schematic of the SAM HTR-PM reference plant model.
 
-The schematic of the 2-D RZ core model is shown in [htr-pm/ss-core-schematic]. The pebble bed, top and bottom reflectors, and the top cavity are modeled as porous media with varying porosity while the side reflectors, graphite blocks, core barrel, reactor pressure vessel (RPV), and helium gaps are modeled as solid. The hot and cold plena are not meshed in the 2-D model. Instead, they are modeled as 0-D volume branches using the SAM component system in the primary loop. On the other hand, the riser and bypass channels are modeled using an approach that utilizes both the 2-D meshes and the 1-D component system. In the 2-D model, the bypass and riser channels are meshed. However, they are treated as solid components (rather than porous media) whose thermal physical properties are reduced by a factor of $1-porosity$. This means that in the 2-D mesh, there is no fluid flow in the riser and bypass channels. Instead, the fluid flow in these two channels are modeled as 1-D flow using `PBOneDFluidComponent` in the primary loop model. Conjugate heat transfer between these channels with the surrounding 2-D solid structures is also modeled. This combined approach avoids the need to mesh the two channels in the 2-D model while at the same time still captures the radial conduction of heat from the core to the surrounding reflectors.
+The schematic of the 2-D RZ core model is shown in [htr-pm/ss-core-schematic]. The pebble bed, top and bottom reflectors, and the top cavity are modeled as porous media with varying porosity while the side reflectors, graphite blocks, core barrel, reactor pressure vessel (RPV), and helium gaps are modeled as solid. The hot and cold plena are not meshed in the 2-D model. Instead, they are modeled as 0-D volume branches using the SAM component system in the primary loop. On the other hand, the riser and bypass channels are modeled using an approach that utilizes both the 2-D meshes and the 1-D component system. In the 2-D model, the bypass and riser channels are meshed. However, they are treated as solid components (rather than porous media) whose thermal physical properties are reduced by a factor of $1-porosity$. This means that in the 2-D mesh, there is no fluid flow in the riser and bypass channels. Instead, the fluid flow in these two channels is modeled as 1-D flow using `PBOneDFluidComponent` in the primary loop model. Conjugate heat transfer between these channels with the surrounding 2-D solid structures is also modeled. This combined approach avoids the need to mesh the two channels in the 2-D model while at the same time still capturing the radial conduction of heat from the core to the surrounding reflectors.
 
 !media htrpm_sam/htr_pm_schematics.png
         style=width:70%
@@ -34,7 +34,7 @@ The domain-overlapping approach [!citep](domain_overlap_huxford2023) is used to 
 
 ## Steady-state
 
-A steady-state normal operating condition is simulated with the SAM HTR-PM reference plant model. The operating conditions during steady-state are tabulated in [ss-condition]. The reactor has a power output of 250 MWth and operates at 7 MPa. It is helium cooled with a system mass flow rate of 96 kg/s where the helium enters and leaves the reactor at 523.15 K and 1023.15 K, respectively. The core contains about 420,000 fuel pebbles that are 6 cm in diameter with an average packing fraction of 0.61 [!citep](htrpm_jaradat2023). In this model, neutronics calculations are not performed. Instead, a power density distribution obtained from the work by Jaradat et. al. [!citep](htrpm_jaradat2023) is imposed to the 2-D core.
+A steady-state normal operating condition is simulated with the SAM HTR-PM reference plant model. The operating conditions during steady-state are tabulated in [ss-condition]. The reactor has a power output of 250 MWth and operates at 7 MPa. It is helium cooled with a system mass flow rate of 96 kg/s where the helium enters and leaves the reactor at 523.15 K and 1023.15 K, respectively. The core contains about 420,000 fuel pebbles that are 6 cm in diameter with an average packing fraction of 0.61 [!citep](htrpm_jaradat2023). In this model, neutronics calculations are not performed. Instead, a power density distribution obtained from the work by Jaradat et al. [!citep](htrpm_jaradat2023) is imposed to the 2-D core.
 
 !media htrpm_sam/ss-condition.png
         style=width:70%
@@ -45,7 +45,7 @@ A steady-state normal operating condition is simulated with the SAM HTR-PM refer
 
 The Pressurized Loss of Forced Cooling (PLOFC) transient is simulated. The sequence of events of the simulated PLOFC is shown in [PLOFC_sequence]. The model is first simulated until steady-state is achieved. At the start of the transient, the reactor is SCRAM and a decay heat curve is used to determine the reactor power level throughout the accident. At the same time, the helium flow rate is reduced linearly from the nominal value to zero over 13 seconds. During the accident, the pressure boundary is assumed to be intact where the system pressure is maintained at 7 MPa. Given the absence of forced flow, decay heat from the core is transferred first to the surrounding reflector, and then the graphite blocks, core barrel, and RPV. Heat is ultimately radiated from the outer surface of the RPV to the RCCS panel where it is ultimately removed by the water flow in the RCCS. Simultaneously, natural circulation is also established within the core due to density differences of helium at different elevations.
 
-It should be pointed out that for PLOFC, a reduced primay loop model is used. Given that the pump and heat exchanger are essentially unused during the transient, they are removed to reduce the complexity of the model. Instead, an inlet boundary condition specifying the helium flow velocity and temperature is prescribed at the inlet of the riser while a pressure boundary condition is specified at the outlet of the hot plenum.
+It should be pointed out that for PLOFC, a reduced primary loop model is used. Given that the pump and heat exchanger are essentially unused during the transient, they are removed to reduce the complexity of the model. Instead, an inlet boundary condition specifying the helium flow velocity and temperature is prescribed at the inlet of the riser while a pressure boundary condition is specified at the outlet of the hot plenum.
 
 !media htrpm_sam/PLOFC_sequence.png
         style=width:70%
@@ -54,7 +54,7 @@ It should be pointed out that for PLOFC, a reduced primay loop model is used. Gi
 
 # Input File Descriptions - Steady-state Normal Operating Condition
 
-SAM uses a block-structured input syntax. Each block begins with square brackets which contain the type of input and ends with empty square brackets. Each block may contain sub-blocks. The blocks in the input file are described in the order as they appear. In the subsequent sections, input file the 2-D porous medium core model is first described, followed by the 0-D/1-D primary loop model and the RCCS model.
+SAM uses a block-structured input syntax. Each block begins with square brackets which contain the type of input and ends with empty square brackets. Each block may contain sub-blocks. The blocks in the input file are described in the order as they appear. In the subsequent sections, the input file for the 2-D porous medium core model is first described, followed by the 0-D/1-D primary loop model and the RCCS model.
 
 ## 2-D Porous Medium Core Model
 
@@ -98,7 +98,7 @@ A `CompositeFunction` is used to combine multiple functions, as shown below:
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=Q_fn language=cpp
 
-A `ParsedFunction` allows operation to be performed to an variable. The variable can be postprocessor outputs or other variables. The example below shows how the average temperature is calculated using the inlet and outlet temperatures obtained from two postprocessors named `2Dreceiver_temperature_in` and `2Dreceiver_temperature_out`.
+A `ParsedFunction` allows operations to be performed on a variable. The variable can be postprocessor outputs or other variables. The example below shows how the average temperature is calculated using the inlet and outlet temperatures obtained from two postprocessors named `2Dreceiver_temperature_in` and `2Dreceiver_temperature_out`.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=T_reactor_in T_core_out language=cpp
 
@@ -214,7 +214,7 @@ The radiation heat transfer between the RPV outer surface and the RCCS panel in 
 
 ### Postprocessors
 
-In this block, postprocessors are set up to obtain simulation results from the model. Below are some examples of of postprocessors from the input file.
+In this block, postprocessors are set up to obtain simulation results from the model. Below are some examples of postprocessors from the input file.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=Postprocessors language=cpp
 
@@ -224,7 +224,7 @@ Furthermore, using `Receiver` type postprocessors, values of postprocessors from
 
 ### MultiApps
 
-THe MultiApp system is set up in this block. Two sub blocks are included here - one for each of the SubApps.  `TransientMultiApp` is used here as all of the models are set up to perform transient analyses. The `catch_up` parameter is set to `True` to allow failed solves to attempt to 'catch up' using smaller timesteps.
+The MultiApp system is set up in this block. Two sub blocks are included here - one for each of the SubApps.  `TransientMultiApp` is used here as all of the models are set up to perform transient analyses. The `catch_up` parameter is set to `True` to allow failed solves to attempt to 'catch up' using smaller timesteps.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=MultiApps language=cpp
 
@@ -330,7 +330,7 @@ The outlet of 'SG_outlet_pipe' is connected to the blower through a `PBVolumeBra
 
 !listing htgr/htr-pm/sam-htrpm/ss-primary-loop-full.i block=pump_inlet_plenum language=cpp
 
-Additionally, the reference pressure of the system is set using a `PBTDV` component that is connected to 'pump_inlet_plenum'. During steady-state, the system pressre is set to 7 MPa.
+Additionally, the reference pressure of the system is set using a `PBTDV` component that is connected to 'pump_inlet_plenum'. During steady-state, the system pressure is set to 7 MPa.
 
 !listing htgr/htr-pm/sam-htrpm/ss-primary-loop-full.i block=ref_pressure_pipe reference_pressure language=cpp
 
@@ -362,7 +362,7 @@ The cold plenum can be seen as the outlet of the primary loop. Similar to the ho
 
 !listing htgr/htr-pm/sam-htrpm/ss-primary-loop-full.i block=cold_plenum_outlet_pipe coupled_outlet_top language=cpp
 
-The wall separating the horizontal inlet and outlet pipes is modeled using a `PBCoupledHeatStructure`. The boundary conditions both sides of the wall are set to `Coupled` to model the heat transfer between the helium in the inlet and outlet pipe across the wall.
+The wall separating the horizontal inlet and outlet pipes is modeled using a `PBCoupledHeatStructure`. The boundary conditions on both sides of the wall are set to `Coupled` to model the heat transfer between the helium in the inlet and outlet pipe across the wall.
 
 !listing htgr/htr-pm/sam-htrpm/ss-primary-loop-full.i block=concentric-pipe-wall language=cpp
 
@@ -382,7 +382,7 @@ The scaling of the heat flux is performed through an `AuxKernel` of type `Parsed
 
 !listing htgr/htr-pm/sam-htrpm/ss-rccs-water.i block=AuxKernels language=cpp
 
-In return, the multi-D porous media model receives a layer-averaged wall temperature from the surface of the RCCS and imposes that as the $T_{\infty}$ of the radiative boundary condition imposed on the RPV outer surface. The layer-averaging is done through a `UserObjects` of type `LayeredSideAverage`. Note that the same of the `UserObject`, 'TRad_UO' must match the `user_object` name provided in the `[TRad_from_RCCS_sub]` block in the multi-D model.
+In return, the multi-D porous media model receives a layer-averaged wall temperature from the surface of the RCCS and imposes that as the $T_{\infty}$ of the radiative boundary condition imposed on the RPV outer surface. The layer-averaging is done through a `UserObjects` of type `LayeredSideAverage`. Note that the name of the `UserObject`, 'TRad_UO' must match the `user_object` name provided in the `[TRad_from_RCCS_sub]` block in the multi-D model.
 
 !listing htgr/htr-pm/sam-htrpm/ss-rccs-water.i block=UserObjects language=cpp
 
@@ -398,7 +398,7 @@ The outlet of the chimney is connected to a reservoir/pool that is modeled using
 
 !listing htgr/htr-pm/sam-htrpm/ss-rccs-water.i block=pool language=cpp
 
-A heat exchanger is used in the pool for decay heat removal. On the primary side, the inlet and outlet of the heat exchanger are connected to the pool while a time-dependent junction and volume are used at the inlet and outlet on the seconday side. Water enters the secondary side at 303 K. Note that a large inlet flow rate is set on the secondary side to ensure to provide sufficient cooling to the pool.
+A heat exchanger is used in the pool for decay heat removal. On the primary side, the inlet and outlet of the heat exchanger are connected to the pool while a time-dependent junction and volume are used at the inlet and outlet on the secondary side. Water enters the secondary side at 303 K. Note that a large inlet flow rate is set on the secondary side to ensure sufficient cooling to the pool.
 
 !listing htgr/htr-pm/sam-htrpm/ss-rccs-water.i block=IHX IHX-inlet-pipe IHX-outlet-pipe IHX-junc-out IHX-junc-in IHX2-in IHX2-out language=cpp
 

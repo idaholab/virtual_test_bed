@@ -1,4 +1,4 @@
-# 3D mesh of the mHGTR
+# 3D mesh of the mHTGR
 
 *Contact: Olin Calvin, olin.calvin.at.inl.gov*
 
@@ -20,6 +20,6 @@
             institution:INL
             simulation_type:mesh-only
 
-[3D-MHGTR 350MW Model Reactor Description](3D_mhtgr_reactor_description.md)
+[3D-MHTGR 350MW Model Reactor Description](3D_mhtgr_reactor_description.md)
 
-[3D-MHGTR 350MW Model Mesh](3D_mhtgr_mesh.md)
+[3D-MHTGR 350MW Model Mesh](3D_mhtgr_mesh.md)
