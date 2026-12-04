@@ -13,8 +13,34 @@
     capabilities = 'bluecrabapp | griffinapp'
     cli_args = "MultiApps/active='' Transfers/active='' Executioner/num_steps=2 Outputs/active=''"
   []
-  # Full LOFC regression runs require generated restart data and HPC resources;
-  # these remaining checks validate that each input parses successfully.
+  # The coupled tests below follow the production dependency chain. The
+  # steady-state test creates the checkpoint and Exodus files consumed by the
+  # transient test, but both runs are limited to two timesteps for CI.
+  [generate_compact_mesh]
+    type = RunApp
+    input = compact_mesh.i
+    working_directory = supporting_files
+    capabilities = 'bluecrabapp'
+    cli_args = '--mesh-only'
+  []
+  [run_A01b_Griffin_coupled]
+    type = RunApp
+    input = case/A01b_Griffin.i
+    capabilities = 'bluecrabapp | griffinapp | direwolfapp'
+    cli_args = 'Executioner/num_steps=2'
+    min_parallel = 6
+    prereq = 'generate_compact_mesh syntax_A01b_Griffin'
+  []
+  [run_A02b_Griffin_coupled]
+    type = RunApp
+    input = case/A02b_Griffin.i
+    capabilities = 'bluecrabapp | griffinapp | direwolfapp'
+    cli_args = 'Executioner/num_steps=2'
+    min_parallel = 6
+    prereq = 'run_A01b_Griffin_coupled syntax_A02b_Griffin'
+  []
+  # Lightweight input checks remain useful when the coupled restart tests are
+  # unavailable (for example, on systems without all child applications).
   [syntax_A01b_Griffin]
     type = RunApp
     input = case/A01b_Griffin.i

@@ -17,7 +17,7 @@
 # Gaussian fit derived from the 3D HTTR Griffin model in the VTB repo
 # ------------------------------------------------------------------------------
 # Idaho Falls, INL, March 1, 2024 10:15 AM
-# Author(s)(name alph): Dr. Robert F. Kile
+# Author(s)(name alph): Dr. David Reger, Dr. Jan I. C. Vermaak, Dr. Robert F. Kile
 # ==============================================================================
 # MODEL PARAMETERS
 # ==============================================================================
@@ -192,6 +192,9 @@ ring3Vol = ${fparse pi * (ring3Rad * ring3Rad - ring2Rad * ring2Rad) * block_hei
         gravity = '0 -9.81 0'
         porosity = porosity
         porosity_interface_pressure_treatment =BERNOULLI
+        # Numerical scaling required for nonlinear solver convergence. This value
+        # has no physical interpretation; the homogenized model does not
+        # quantitatively resolve pressure losses at plenum-to-core transitions.
         consistent_scaling = 500
         pressure_drop_sidesets ='CR_up CR_low CR_low2Bot CR_bot2seal ring1_upRefIn ring1_fuelIn ring1_fuelOut ring1_low2Bot ring1_lowRefOut ring2_upRefIn ring2_fuelIn
          ring2_fuelOut ring2_low2Bot ring2_lowRefOut ring3_plen2Shield ring3_upRefIn ring3_fuelIn ring3_fuelOut ring3_low2Bot ring3_lowRefOut ring4_up
