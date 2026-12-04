@@ -160,7 +160,9 @@
 
     heat_transfer_area_error_tolerance= 0.002
     f                                 = 0.02
-    initial_V_secondary               = -80
+    initial_P_secondary               = 5e5
+    initial_V_secondary               = -70
+    initial_T_secondary               = 700
     Hw                                = 350
     Hw_secondary                      = 1500
     wall_thickness                    = 2.1082E-03
@@ -187,6 +189,10 @@
     Dh                              = 3.0480E-03
     n_elems                         = 4
     eos                             = air_eos
+    # Initial state close to the steady state
+    initial_P                       = 6e5
+    initial_T                       = 300
+    initial_V                       = 24
   []
 
   [Branch8]
@@ -205,6 +211,10 @@
     Dh                              = 3.0480E-03
     n_elems                         = 8
     eos                             = air_eos
+    # Initial state close to the steady state
+    initial_P                       = 3.5e5
+    initial_T                       = 780
+    initial_V                       = 108
   []
 
   [Branch9]
@@ -248,7 +258,12 @@
 
     heat_transfer_area_error_tolerance= 0.002
     f                                 = 0.02
-    initial_V_secondary               = -10
+    initial_P                         = 3.4e5
+    initial_V                         = 0.6
+    initial_T                         = 450
+    initial_P_secondary               = 1e5
+    initial_V_secondary               = -0.1
+    initial_T_secondary               = 305
     Hw                                = 400
     Hw_secondary                      = 200
     wall_thickness                    = 0.0015
@@ -326,6 +341,8 @@
     Dh                              = 0.040894
     n_elems                         = 2
     eos                             = salt_eos
+    # Dead leg to the reference pressure, no flow at steady state
+    initial_V                       = 0
   []
 
   [Branch1]
