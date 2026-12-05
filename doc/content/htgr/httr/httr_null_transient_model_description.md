@@ -127,7 +127,7 @@ software and the computing power available to you.
 ### Idaho National Laboratory HPC
 
 In all cases (steady-state and null-transient - which should be executed in this order), run the Griffin input with Sabertooth.
-With at least level 1 access to Sabertooth, the `sabertooth` module can be loaded and from the `sabertooth-opt` executable can be used.
+With at least level 1 access to Sabertooth, the `sabertooth` module can be loaded and the `sabertooth-opt` executable can be used.
 If you have already run the steady state calculation, you can skip the second step below.
 
 ```language=CPP

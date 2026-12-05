@@ -11,7 +11,7 @@ Files used by this model include:
 - MOOSE input files: `pss.i` and `Baseline_Input.i`
 - Exodus reference solution file for initializing the infiltration amount
 - Mesh input file
-- A python code for postprocessing
+- A Python code for postprocessing
 - HPC job file to submit the simulation
 
 This document reviews the important elements of the input file (`pss.i`), listed in full here:
@@ -72,7 +72,7 @@ The following output files will be produced:
 
 - The JSON results file: `pss_out.json`
 
-This is analyzed using the following python file:
+This is analyzed using the following Python file:
 
 !listing msr/graphite_model/infiltration/4_failure_analysis_2D/PSSPlots_Histograms.py
 

@@ -36,7 +36,7 @@ On the secondary side, the model represents the complete Brayton cycle loop: amb
 
 The THM BOP model also incorporates the mechanical dynamics of the turbomachinery shaft system, including the coupled rotational inertia of the compressor, turbine, and generator. A motor provides the initial torque to spin up the shaft from rest during reactor startup. The motor torque is governed by a proportional-integral-derivative (PID) controller, which rapidly increases the shaft speed during the first few seconds of the startup transient and then gradually reduces the motor torque to zero once the turbine generates sufficient torque to sustain operation independently.
 
-The following section describes in detail the PID trip and shutdown logic implemented in the THM framework for the gas cooled microreactor, as illustrated in the two figures. The objective of this logic is to supervise the shaft torque balance and, when necessary, to transfer the system from normal PID controlled operation to a controlled motor shutdown.
+The following section describes in detail the PID trip and shutdown logic implemented in the THM framework for the gas-cooled microreactor, as illustrated in the two figures. The objective of this logic is to supervise the shaft torque balance and, when necessary, to transfer the system from normal PID controlled operation to a controlled motor shutdown.
 During normal operation the motor torque is regulated by a PID controller so that the shaft speed remains at its design value. In this regime the turbine torque is expected to remain lower than the motor torque, and the PID loop simply adjusts the motor torque set point to maintain speed. When the motor torque is lower than its designated shutdown value, the PID system is considered “tripped.”
 
 At that instant the logic performs two key actions:
@@ -67,7 +67,7 @@ Each application input is split between a common base in the `common/` directory
 
 ## Multiphysics Coupling
 
-The high fidelity Griffin and Bison model are coupled with THM and SAM in a three-level MultiApp hierarchy of the baseline model and augments the BISON level with two thermal-hydraulic sub-applications:
+The high fidelity Griffin and Bison models are coupled with THM and SAM in a three-level MultiApp hierarchy of the baseline model and augments the BISON level with two thermal-hydraulic sub-applications:
 
 !media media/gcmr/FCMP/coupling_domains.png
       id=coupling_domains
@@ -80,11 +80,11 @@ The high fidelity Griffin and Bison model are coupled with THM and SAM in a thre
       caption= Coupling hierarchy of the multiphysics model.
 
 - `htgr` — the THM BOP loop, which returns the plant-computed core boundary conditions (inlet temperature, outlet pressure, and inlet velocity).
-- `coolant_full_MA` — the detailed per-channel helium coolant model (SAM/THM), identical in role to the baseline coolant model, which returns the fluid temperature, and convective heat transfer coefficient for each channel.
+- `coolant_full_MA` — the detailed per-channel helium coolant model (SAM/THM), identical in role to the baseline coolant model, which returns the fluid temperature and convective heat transfer coefficient for each channel.
 
 !listing microreactors/gcmr/core/Multiphysics/bop_base/MP_BISON_bop_base.i block=MultiApps
 
-Griffin is the main application and drives the outer Picard iteration. It calculates the power density and transfers it to BISON while BISON feedback fuel and moderator temperature for further iteration. Volumetric heating density in coolant channel is calculated in BISON and transferred to THM to serve as the heat source for the BOP loop, which is used to calculate the plant-level boundary conditions such as core inlet velocity, temperature and core outlet pressure. These parameters need to be transferred to SAM for fluid temperature and convective heat transfer coefficient calculation. Instead of transferring them directly, they go through BISON just for data transfer purposes. The wall temperature is also transferred to SAM from BISON to make a closure for the coupling system.
+Griffin is the main application and drives the outer Picard iteration. It calculates the power density and transfers it to BISON while BISON feeds back fuel and moderator temperature for further iteration. Volumetric heating density in coolant channel is calculated in BISON and transferred to THM to serve as the heat source for the BOP loop, which is used to calculate the plant-level boundary conditions such as core inlet velocity, temperature and core outlet pressure. These parameters need to be transferred to SAM for fluid temperature and convective heat transfer coefficient calculation. Instead of transferring them directly, they go through BISON just for data transfer purposes. The wall temperature is also transferred to SAM from BISON to make a closure for the coupling system.
 
 !listing microreactors/gcmr/core/Multiphysics/bop_base/MP_BISON_bop_base.i block=Transfers
 
@@ -177,7 +177,7 @@ The reactor self-regulates to the new equilibrium without operator intervention,
 
 ## HPC Resources
 
-The resources required to run each model is listed below:
+The resources required to run each model are listed below:
 
 !table id=hpc_resources caption=HPC resources required
 | Resource | steady state | Transient |

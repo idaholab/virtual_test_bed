@@ -23,7 +23,7 @@
 
 *Model link: [Griffin-Pronghorn Steady-State Lotus Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/lotus/steady_state)*
 
-This multiphysics problem is solved using the MultiApp system to separate the neutronics, thermal hydraulics, and delayed neutron precursors group problems. The corresponding computational domains for the neutronics and thermal hydraulics with delayed neutron precursor group distributions can bee seen in [LMCR_pgh_geometry] and [LMCR_pgh_thermal_hydraulics] respectively. Notice, this is a multiphysics problem, but not a multiscale problem since we are solving the problems at the same geometrical and time resolution. The only difference between the meshes, is that the thermal-hydraulic domain has an extra mixing plate to distribute the flow within the core.
+This multiphysics problem is solved using the MultiApp system to separate the neutronics, thermal hydraulics, and delayed neutron precursors group problems. The corresponding computational domains for the neutronics and thermal hydraulics with delayed neutron precursor group distributions can be seen in [LMCR_pgh_geometry] and [LMCR_pgh_thermal_hydraulics] respectively. Notice, this is a multiphysics problem, but not a multiscale problem since we are solving the problems at the same geometrical and time resolution. The only difference between the meshes, is that the thermal-hydraulic domain has an extra mixing plate to distribute the flow within the core.
 
 !row!
 !media msr/lotus/MCR_geometry.jpg
@@ -155,7 +155,7 @@ Correspondingly, the `Transfers` block sets up the Auxiliary Variables that will
 
 !listing msr/lotus/steady_state/run_neutronics_9_group.i block=Transfers
 
-Here the `power_density`, and `fission_source`is transferred to the Navier-Stokes input file which operate as sources in the energy conservation and DNP advection equations respectively. Lastly, the DNP distributions for groups `c1` - `c6` and the temperature of the fuel `T` and the reflector `T_ref` are passed back to the neutronics solutution for multiphysics convergence.
+Here the `power_density`, and `fission_source` is transferred to the Navier-Stokes input file which operate as sources in the energy conservation and DNP advection equations respectively. Lastly, the DNP distributions for groups `c1` - `c6` and the temperature of the fuel `T` and the reflector `T_ref` are passed back to the neutronics solution for multiphysics convergence.
 
 
 
@@ -235,7 +235,7 @@ The fluid domain $\Omega_f$ comprises porous regions with $0< \gamma < 1$ and fr
 
 #### Finite Volume Interface Kernels
 
-In addition to the Kernels that operate on the variables in the bulk domain, Interface Kernels operate at an interface. In this case the `convection` Interface Kernel is selected to account for heat transfer from the fuel salt to the reflector thorugh the vessel boundary.
+In addition to the Kernels that operate on the variables in the bulk domain, Interface Kernels operate at an interface. In this case the `convection` Interface Kernel is selected to account for heat transfer from the fuel salt to the reflector through the vessel boundary.
 
 !listing msr/lotus/steady_state/run_ns_initial.i block=FVInterfaceKernels
 
@@ -259,7 +259,7 @@ Correspondingly, the `Auxiliary Kernels` operate on the `Auxiliary Variables`. I
 
 #### Functions
 
-Next, various functions are defined to be used throughout the input file. Here heat transfer coefficients, reynolds numbers, power-density functions, and cosine guesses can all be generated and used for initial conditions, kernels, etc.
+Next, various functions are defined to be used throughout the input file. Here heat transfer coefficients, Reynolds numbers, power-density functions, and cosine guesses can all be generated and used for initial conditions, kernels, etc.
 
 !listing msr/lotus/steady_state/run_ns_initial.i block=Functions
 
@@ -283,7 +283,7 @@ After computing the solution, the `Outputs` block defines how the user would lik
 
 #### Postprocessors
 
-The `Postprocessors` block is used to defined to calculate specific items of interest to the user. In this case, velocities, volumetric flow rate, temperatures, pressure drop, heat losses, and DNP concentrations can be calculated and printed in the `Outputs` CSV file.
+The `Postprocessors` block is used to calculate specific items of interest to the user. In this case, velocities, volumetric flow rate, temperatures, pressure drop, heat losses, and DNP concentrations can be calculated and printed in the `Outputs` CSV file.
 
 !listing msr/lotus/steady_state/run_ns_initial.i block=Postprocessors
 
@@ -297,7 +297,7 @@ Moving next to the `MultiApps` block, this block connects the present app with a
 
 Lastly, the `Transfers` block is specified to showcase how Auxiliary Variables should be shared between the current application and the sub-app. Here `power_density`, `fission_source`, and `superficial velocities`, are sent to the precursor transport sub-app, whereas `c1` - `c6` will be returned back to the current app after solving the DNP distributions.
 
-Then the neutronics application above calls for `c1`-`c6` from the current application in it's `Transfers` block and uses these values to solve the multiphysics coupled neutronics eigenvalue problem.
+Then the neutronics application above calls for `c1`-`c6` from the current application in its `Transfers` block and uses these values to solve the multiphysics coupled neutronics eigenvalue problem.
 
 !listing msr/lotus/steady_state/run_ns_initial.i block=Transfers
 
@@ -350,7 +350,7 @@ Correspondingly, the kernels are the functor or terms that manipulate the variab
 
 !listing msr/lotus/steady_state/run_prec_transport.i block=Kernels
 
-It should be noted that the `fission_source` variable used as the source term for generating the DNPs was transfered from the Neutronics -> Thermal Hydraulics -> this precursor advection sub-app.
+It should be noted that the `fission_source` variable used as the source term for generating the DNPs was transferred from the Neutronics -> Thermal Hydraulics -> this precursor advection sub-app.
 
 #### Finite Volume Boundary Conditions
 

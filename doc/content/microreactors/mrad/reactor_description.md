@@ -1,6 +1,6 @@
 # Heat-Pipe Micro Reactor (MR) Description
 
-The VTB MRAD model is based off of the Micro-Reactor design under analysis by the NEAMS Micro-Reactor Application Drivers area [!citep](Stauff2021). As a modeling exercise, a micro-reactor concept was designed at ANL to gather some of the most pressing modeling challenges faced by the micro-reactor industry: a) the use of heat pipe technologies to remove the nuclear heat; b) the use of TRi-structural ISOtropic (TRISO) fuel to enable operations at very high temperatures; c) the use of rotating control rod drums in the radial reflectors. More details about the design and modeling of this reactor can be found in [!citep](stauff2022multiphysics).
+The VTB MRAD model is based on the Micro-Reactor design under analysis by the NEAMS Micro-Reactor Application Drivers area [!citep](Stauff2021). As a modeling exercise, a micro-reactor concept was designed at ANL to gather some of the most pressing modeling challenges faced by the micro-reactor industry: a) the use of heat pipe technologies to remove the nuclear heat; b) the use of TRi-structural ISOtropic (TRISO) fuel to enable operations at very high temperatures; c) the use of rotating control rod drums in the radial reflectors. More details about the design and modeling of this reactor can be found in [!citep](stauff2022multiphysics).
 
 ## Core Description
 

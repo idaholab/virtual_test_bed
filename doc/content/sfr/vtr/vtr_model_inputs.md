@@ -3,7 +3,7 @@
 There are two VTR models stored on the virtual test bed; a standalone
 neutronics model and multi-physics model.
 There are additional sub-app input files that are called by the multi-physics model
-that can also be ran standalone with slight modification.
+that can also be run standalone with slight modification.
 In the preceding sections, we will walk through the input files for the
 Griffin standalone model and multi-physics model.
 
@@ -95,7 +95,7 @@ All of the mesh files are stored in the `mesh` directory.
 Equivalent cross sections are handled in the `[Equivalent]` block.
 Super homogenization (SPH) factors are generated from a Serpent solution to
 correct homogenization errors and preserve the reaction rates
-of the heterogenous solution.
+of the heterogeneous solution.
 For convenience, all of the equivalence files are stored in the
 `sph` directory.
 The equivalence library is first defined with
@@ -297,7 +297,7 @@ the computational run time.
 
 # How to run the model
 
-The model can be ran with Griffin in serial or parallel.
+The model can be run with Griffin in serial or parallel.
 In serial, the solve takes approximately 1 min 40 sec on a
 Xeon Platinum 8268 processor.
 In parallel, with 48 processors, the solve takes approximately 6 seconds.
@@ -364,8 +364,8 @@ This is done by setting [!style color=red](execute_on) = 'INITIAL'.
 
 ### Transfers id=griffin_transfers
 
-Variables are transfered internally to each app with MOOSE.
-We just need to specify which variables are transfered to each app and in which direction.
+Variables are transferred internally to each app with MOOSE.
+We just need to specify which variables are transferred to each app and in which direction.
 
 !listing sfr/vtr/griffin_multiphysics.i
          block=Transfers
@@ -394,7 +394,7 @@ For example, the power density transfer from Griffin to BISON is specified with 
 
 ### How to run the model
 
-The model can be ran by executing the BlueCrab app that consists of
+The model can be run by executing the BlueCrab app that consists of
 Griffin, BISON, and SAM.
 In parallel, with 48 processors, the solve takes approximately 52 seconds.
 
@@ -469,7 +469,7 @@ Detailed information about the ThermalContact module may be found in the MOOSE
 
 AuxVariables are variables that are derived from the solution variable (in this case, temperature).
 These can be quantities such as the fuel temperature, wall temperature, coolant temperature, etc.
-We also define the `power_density`, a variable transfered from the Griffin main-app.
+We also define the `power_density`, a variable transferred from the Griffin main-app.
 
 !listing sfr/vtr/bison_thermal_only.i
          block=AuxVariables
@@ -486,8 +486,8 @@ AuxKernels are also defined to obtain (and scale) the power density from Griffin
 ### Initial Conditions and Functions
 
 Users may specify custom functions in the `Functions` block.
-For example, we have defined the linear heat generation rate, heterogenous
-and homogenous power densities.
+For example, we have defined the linear heat generation rate, heterogeneous
+and homogeneous power densities.
 These functions would be used in a standalone BISON model if the power density is not
 provided by Griffin.
 
@@ -557,7 +557,7 @@ Some of the quantities that we may be interested in include the average, maximum
 !listing sfr/vtr/bison_thermal_only.i
          block=Postprocessors
 
-The outputs files are supressed but may be turned on if desired.
+The outputs files are suppressed but may be turned on if desired.
 
 !listing sfr/vtr/bison_thermal_only.i
          block=Outputs
@@ -627,7 +627,7 @@ The same preconditioner is used as previous BISON input. See [#bison_exec].
 
 Postprocessors are used to derive desired quantities from the solution variable(s).
 Some of the quantities that we may be interested in include the inlet and outlet temperatures,
-heat transfer coeficient, and temperature maximums and minimums.
+heat transfer coefficient, and temperature maximums and minimums.
 
 !listing sfr/vtr/sam_channel.i
          block=Postprocessors

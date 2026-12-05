@@ -23,7 +23,7 @@ Below are the design specifications for the gHPMR model.
 | Fuel Assembly Pitch                           | 17.368 cm                            |
 | Pin Pitch                                     | 2.782 cm                             |
 | Fuel Compact Hole Radius                      | 0.95 cm                              |
-| Heat Pipe Hold Radius                         | 1.07 cm                              |
+| Heat Pipe Hole Radius                         | 1.07 cm                              |
 | Number of Control Drums                       | 12                                   |
 | Control Drum Diameter                         | 28.1979 cm                           |
 | Control Drum B${_4}$C Layer Thickness         | 2.7984 cm                            |

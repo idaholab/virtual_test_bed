@@ -21,7 +21,7 @@ For heat conduction simulation, a finer mesh is needed to capture the heat flux 
       style=display: block;margin-left:auto;margin-right:auto;width:65%;
       caption=Hierarchy of the GCMR Multiphysics Model
 
-The two major differences in the mesh are illustrated in the following figures. [gcmr_mesh_cc] shows the mesh comparison around a coolant channel. Two additional layers of radial elements with biased mesh density are added to the reactor matrix adjacent to each coolant channel. [gcmr_mesh_ext] shows the mesh comparison near the top and bottom external surfaces of the reactor. Additional axial layers with biased mesh density are added. To generate a mesh using quadratic elements, users can simply assign `tri_type` and `quad_type` as `TRI6` and `QUAD8`. respectively, in the mesh generation input file shown beneath.
+The two major differences in the mesh are illustrated in the following figures. [gcmr_mesh_cc] shows the mesh comparison around a coolant channel. Two additional layers of radial elements with biased mesh density are added to the reactor matrix adjacent to each coolant channel. [gcmr_mesh_ext] shows the mesh comparison near the top and bottom external surfaces of the reactor. Additional axial layers with biased mesh density are added. To generate a mesh using quadratic elements, users can simply assign `tri_type` and `quad_type` as `TRI6` and `QUAD8`, respectively, in the mesh generation input file shown beneath.
 
 !listing microreactors/gcmr/core/MESH/BISON_mesh.i
 
@@ -52,7 +52,7 @@ The steady state model includes it and only specifies what is specific to the st
 
 The BISON-based heat conduction model is built upon using a similar approach as described in the [/GCMR_Assembly_Model_Description.md].  The GCMR core design is more complex than the single assembly. In particular, the full core contains three different types of assemblies in its different radial regions instead of a uniform assembly design. However, the key components of the GCMR, including fuel compacts, burnable poison rods, hydride moderator modules, coolant channels, reactor graphite matrix, as well as reflectors, are similar if not the same between the assembly and the full core designs. Therefore, the full core heat conduction model can be established by extending the assembly model to a full core scale using the same material properties.
 
-The coolant channels are designed to be the main heat removal mechanism of the GCMR. Therefore, the external surface of the core is assumed to be effective insulated from the environment. A convective boundary condition with a low heat transfer coefficient (HTC) values of 0.15 W/K$\cdot$m$^2$ and ambient environment temperature of 300 K.
+The coolant channels are designed to be the main heat removal mechanism of the GCMR. Therefore, the external surface of the core is assumed to be effectively insulated from the environment. A convective boundary condition with a low heat transfer coefficient (HTC) values of 0.15 W/K$\cdot$m$^2$ and ambient environment temperature of 300 K.
 
 The heat conduction input shared by all the full core multiphysics models is:
 
@@ -64,7 +64,7 @@ The steady state model includes it and only specifies what is specific to the st
 
 ## Coolant Channel Model
 
-The coolant channel model also follows a similar input structure to the model from [/GCMR_Assembly_Model_Description.md]. The model utilizes the MOOSE Thermal Hydraulics Module through SAM. With updates to the component type, additional parameters were specified. In the model with `FlowChannel1Phase` components, the wall heat transfer coefficient and the Darcy friction factors are computed using the Dittus-Boelter correlation and the Churchill correlation, respectively. The `HeatTransferFromExternalAppTemperature1Phase` component and a `LayeredAverage` user object were utilized to enable heat transfer at the solid-fluid interface of the model. The number of axial layers used for temperature transfer was set to a total of 40 layers. The component and user object are used collectively to calculate the temperature and heat transfer coefficients and transferring temperature information at every time step via MOOSE’s MultiApp transfer system.
+The coolant channel model also follows a similar input structure to the model from [/GCMR_Assembly_Model_Description.md]. The model utilizes the MOOSE Thermal Hydraulics Module through SAM. With updates to the component type, additional parameters were specified. In the model with `FlowChannel1Phase` components, the wall heat transfer coefficient and the Darcy friction factors are computed using the Dittus-Boelter correlation and the Churchill correlation, respectively. The `HeatTransferFromExternalAppTemperature1Phase` component and a `LayeredAverage` user object were utilized to enable heat transfer at the solid-fluid interface of the model. The number of axial layers used for temperature transfer was set to a total of 40 layers. The component and user object are used collectively to calculate the temperature and heat transfer coefficients and transfer temperature information at every time step via MOOSE’s MultiApp transfer system.
 
 The coolant channel input shared by all the full core multiphysics models is:
 

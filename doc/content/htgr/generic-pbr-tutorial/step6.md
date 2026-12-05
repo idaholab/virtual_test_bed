@@ -1,6 +1,6 @@
 ## Step 6
 
-We build upon for the previous step, by adding the upper/bottom plenum and the riser.  The inlet boundary has moved from the top of the cavity to the bottom of the riser and the outlet changed from the bottom of the bottom reflector to the right side of the bottom plenum.
+We build upon the previous step, by adding the upper/bottom plenum and the riser.  The inlet boundary has moved from the top of the cavity to the bottom of the riser and the outlet changed from the bottom of the bottom reflector to the right side of the bottom plenum.
 
 In contrast to Step 5, the coolant now turns three times on its way from the inlet to the outlet boundary. The fluid flow path starts from the inlet, goes up into the riser, then across the upper plenum and cavity. Next, the flow goes down through the pebble-bed followed by the bottom reflector and bottom plenum. Finally, the flow will go through the outlet.
 
@@ -43,7 +43,7 @@ We added `ADGenericFunctorMaterial` in the `riser`, `upper_plenum`, and `bottom_
 The difference to the already existing definition of `kappa_s` is the different
 value of $1-\epsilon$.
 
-The drag coefficients in the `cavity`, `upper_plenum` and `bottom_plenum` is set using the `c_drag` parameter that is used in `ADGenericVectorFunctorMaterial` objects:
+The drag coefficients in the `cavity`, `upper_plenum` and `bottom_plenum` are set using the `c_drag` parameter that is used in `ADGenericVectorFunctorMaterial` objects:
 
 !listing htgr/generic-pbr-tutorial/step6.i start=drag_cavity end=drag_bottom_reflector
 

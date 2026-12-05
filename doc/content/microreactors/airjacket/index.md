@@ -21,8 +21,8 @@
 
 ## High Level Summary of Model
 
-We have created a [!ac](CFD) model  of a
-a gas-cooled microreactor air jacket cooling system
+We have created a [!ac](CFD) model of a
+gas-cooled microreactor air jacket cooling system
 that passively removes decay heat. The complex geometry and
 natural circulation-driven flow may be challenging to capture
 with systems-level codes without calibration from experiments
@@ -317,7 +317,7 @@ where $\tilde{\nabla}\theta | _{wall}$ is the average non-dimensional temperatur
 Once the simulation has attained a fully developed state, it is possible to compare the pressure drop calculated from the CFD simulation, say $\Delta P$,
 and compare it to the expected pressure drop based on [eqn:dp_exp], that is, zero (as the external pressure is balanced by the internal pressure at steady state).
 If the two pressure drops do not match, it is possible to iterate on the value
-of the mass flow rate by adjusting characteristic velocityu $U_m$, or in other words, the Reynolds number ([eq:ins]) until we arrive at the expected
+of the mass flow rate by adjusting characteristic velocity $U_m$, or in other words, the Reynolds number ([eq:ins]) until we arrive at the expected
 pressure drop, using the procedure described in [fig_iteration].
 
 !media airjacket/iteration.png

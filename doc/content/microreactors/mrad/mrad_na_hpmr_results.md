@@ -1,6 +1,6 @@
 # Na-HPMR Multiphysics Results
 
-Multiphysics analysis was completed in the 1/6 core HP-MR model for the steady state operation of the Na-HPMR by coupling the Griffin high-fidelity neutronics with CFEM-SN(1,3) neutronics solver, the BISON heat conduction model, and the Sockeye heat-pipe performance model. In this section, the simulation results are discussed.
+Multiphysics analysis was completed in the 1/6 core HP-MR model for the steady state operation of the Na-HPMR by coupling the Griffin high-fidelity neutronics with DFEM-SN(1,3) neutronics solver, the BISON heat conduction model, and the Sockeye heat-pipe performance model. In this section, the simulation results are discussed.
 
 ## Steady State Results
 
@@ -44,7 +44,7 @@ The model predicts that an abrupt reduction in heat removal capability triggers 
        id=hpmr_temp_startup
        caption=Time evolution of the calculated average temperatures of different reactor components during the startup.
 
-As predicted by the multiphysics model, during HPMR startup, the thermal evolution of three representative HPMR components is shown in [hpmr_temp_startup]. Reactor temperatures initially rise rapidly while the heat pipes remain inactive. At approximately 2,000-2,500 seconds, the rate of increase slows, signaling full heat pipes activation. Temperatures subsequently approach asymptotic values several hours after the power ramping concludes at 3,600 seconds.
+As predicted by the multiphysics model, during HPMR startup, the thermal evolution of three representative HPMR components is shown in [hpmr_temp_startup]. Reactor temperatures initially rise rapidly while the heat pipes remain inactive. At approximately 2,000-2,500 seconds, the rate of increase slows, signaling full heat pipe activation. Temperatures subsequently approach asymptotic values several hours after the power ramping concludes at 3,600 seconds.
 
 !media media/mrad/nahpmr/hp_st_mass_flow_rate.png
        style=display: block;margin-left:auto;margin-right:auto;width:80%;

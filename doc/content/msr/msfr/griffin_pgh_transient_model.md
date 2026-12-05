@@ -51,7 +51,7 @@ several different methods for initializing one model with the result of another.
   system, and the resulting solution can then be transferred over to the main
   application.
 
-This example will use both the Exodus restart.
+This example will use both the Exodus restart and the MultiApp approach.
 The fluid dynamics app, in particular, will use the Exodus method. Note that the
 `[Mesh]` block references an output file created by the steady-state simulation.
 (An Exodus file might contain just a mesh, or it might contain a mesh and a set

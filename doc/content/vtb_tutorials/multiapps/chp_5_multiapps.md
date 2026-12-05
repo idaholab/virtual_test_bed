@@ -167,7 +167,7 @@ The list and location of each heat-pipe are provided in +hp_centers.txt+ as foll
 
  Other parameters are allowed only for specific MultiApps type. For example, `positions` is an optional parameter for FullSolveMultiApp and TransientMultiApp, but it is not a parameter for CentroidMultiApp. Generally, these optional parameters were developed to facilitate flexible multi-physics simulations.  The `no_restore` optional parameter is useful when doing steady-state Picard iterations where we want to use the solution of previous Picard iteration as the initial guess of the current Picard iteration.
 
- In addittion, if the user wants to pass additional command line argument to the sub apps this can be done using `cli_args`, or the file names that should be looked in for additional command line arguments to pass to the sub apps can be defined using `cli_args_files`.
+ In addition, if the user wants to pass additional command line argument to the sub apps this can be done using `cli_args`, or the file names that should be looked in for additional command line arguments to pass to the sub apps can be defined using `cli_args_files`.
 
 #### Mesh Displacement
 

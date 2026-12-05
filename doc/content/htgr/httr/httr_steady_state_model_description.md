@@ -84,7 +84,7 @@ The 'Mesh' block loads a homogenized mesh from an Exodus file.
 
 #### Boundary Conditions (BCs)
 
-The 'BCs' block imposes a boundary conditions that are all applied to the temperature variable.
+The 'BCs' block imposes boundary conditions that are all applied to the temperature variable.
 
 'RPV_in_BC' imposes a forced convective boundary condition on the inner side of the RPV.
 
@@ -303,7 +303,7 @@ The 'outlet' block imposes the pressure of helium as it exits the cooling channe
 
 The 'ht_int' block defines the BC on the interior radius of the cooling channel. It specifies a heat flux perimeter as a constant and has an initial wall temperature of 600K.
 
-The 'ht_ext_top' block defines the BC on the exterior radius, the 'ht_ext' block defines the BC on the interior radius, and the 'ht_ext_bottom' block defines the BC on the exterior radius of the cooling channel. Each block specifies in a heat flux perimeter as a constant and has an initial wall temperature of 500K.
+The 'ht_ext_top' block defines the BC on the exterior radius, the 'ht_ext' block defines the BC on the interior radius, and the 'ht_ext_bottom' block defines the BC on the exterior radius of the cooling channel. Each block specifies a heat flux perimeter as a constant and has an initial wall temperature of 500K.
 
 !listing httr/steady_state_and_null_transient/thermal_hydraulics_fuel_pins_steady.i block=Components/ht_int
 
@@ -325,7 +325,7 @@ The HTTR model released is a multiphysics model that combines 3-D full core supe
 #### Coupling Neutronics and Heat Conduction
 
 The homogeneous full core heat conduction solve is a child application of the neutronics application. This is selected because the neutronics
-solve is solved for steady state directly as an eigenvalue problem, while some of the downstream simulations are relaxation to steady-state transients.
+solve is solved for steady state directly as an eigenvalue problem, while some of the downstream simulations are relaxations to steady-state transients.
 
 !listing httr/steady_state_and_null_transient/neutronics_eigenvalue.i block=MultiApps
 
@@ -380,7 +380,7 @@ Inner wall temperatures and outer wall temperatures of the fuel cooling channels
 
 !listing httr/steady_state_and_null_transient/full_core_ht_steady.i block=Transfers/tmod_to_relap_topbottom
 
-Fluid temperature, homogenized outer wall heat transfer coefficient, outlet temperature, and enthalpy difference are then sent back from the RELAP7 Thermal-Hydraulics application. The heat transfer coefficients and fluid temperatures can be used to compute the heat flux to verify conservation. The temperatures fields are
+Fluid temperature, homogenized outer wall heat transfer coefficient, outlet temperature, and enthalpy difference are then sent back from the RELAP7 Thermal-Hydraulics application. The heat transfer coefficients and fluid temperatures can be used to compute the heat flux to verify conservation. The temperature fields are
 also gathered to the parent application for output of the fluid temperature on the core scale.
 
 
@@ -442,7 +442,7 @@ software and the computing power available to you.
 ### Idaho National Laboratory HPC
 
 Run the Griffin parent application input with Sabertooth.
-With at least level 1 access to Sabertooth, the `sabertooth` module can be loaded and from the `sabertooth-opt` executable can be used.
+With at least level 1 access to Sabertooth, the `sabertooth` module can be loaded and the `sabertooth-opt` executable can be used.
 The `neutronics_eigenvalue.i` input is the input for the steady state calculation. The null transient is considered on [this page](httr_null_transient_model_description.md).
 
 ```language=CPP

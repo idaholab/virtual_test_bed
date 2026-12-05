@@ -35,5 +35,5 @@ is vertically symmetric except for the pump and heat exchanger.
 Per [!citep](brovchenko2019), the composition of the fuel salt is 19.985%
 ThF$_4$, 2.515% U$^{233}$F$_4$, and 77.5% LiF (by mole). The nominal inlet and
 outlet salt temperatures are 650 and 750 $^\circ$C, respectively
-[!citep](brovchenko2019). A nickel alloy is assumed is assumed for the inner and
+[!citep](brovchenko2019). A nickel alloy is assumed for the inner and
 outer reflectors.

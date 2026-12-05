@@ -87,7 +87,7 @@ The following code is repeated for each transformation.
 
 !listing htgr/mhtgr/3D_mesh/3D_mhtgr_final.i start=[transform_reflector_assembly_1_2_3] end=[reflector_assembly_1_2_3]
 
-The entire process of adapting the reflector assembly and generating the 6 different variations is then repeated for the reflector assemblies with border fuel assemblies on only 2 sides.
+The entire process of adapting the reflector assembly and generating the 6 different variations is then repeated for the reflector assemblies that border fuel assemblies on only 2 sides.
 
 !media media/htgr/mhtgr/3D_mesh/reflector_assembly_0_1.png
     style=width:45%

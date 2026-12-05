@@ -111,7 +111,7 @@ Only for 2D IPyC cracking case, we need to use this userobject to model the crac
 
 ## XFEM Action
 
-We only need to add this Action for the 2D IPyC cracking case. The X-FEM `XFEM` action is needed to model a crack in the IPyC layer. The X-FEM quadrature rule is selected through the `qrule` parameter and the output the XFEM cut plane and volume fraction can be specicifed by `output_cut_plane` parameter.
+We only need to add this Action for the 2D IPyC cracking case. The X-FEM `XFEM` action is needed to model a crack in the IPyC layer. The X-FEM quadrature rule is selected through the `qrule` parameter and the output the XFEM cut plane and volume fraction can be specified by `output_cut_plane` parameter.
 
 ## Solid Mechanics Action
 

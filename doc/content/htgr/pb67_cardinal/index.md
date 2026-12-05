@@ -23,7 +23,7 @@
 In this tutorial we are going to set up and simulate a simple [!ac](CHT) case using a helium (Pr=0.71) cooled 67-pebble bed.
 This tutorial was developed from an example case provided with NekRS and couples to MOOSE's [!ac](CHT) module using Cardinal as a wrapper.
 More information about the NEAMS tool Cardinal can be found on [github](https://github.com/neams-th-coe/cardinal), or on the [Cardinal website](https://cardinal.cels.anl.gov/).
-In each time step MOOSE will solve the energy equation in the the solid subdomain and pass the solution to NekRS, which will in-turn solve both the Navier-Stokes and energy equations in the fluid subdomain.
+In each time step MOOSE will solve the energy equation in the solid subdomain and pass the solution to NekRS, which will in-turn solve both the Navier-Stokes and energy equations in the fluid subdomain.
 NekRS will then pass its temperature solution back to MOOSE in the next time step.
 This transfer of information occurs at the boundary between solid and fluid subdomains, which are the pebble surfaces in this case.
 
@@ -77,7 +77,7 @@ The ```cliptOKL``` kernel is used to limit extreme temperatures in the simulatio
 
 ### udf file style=font-size:125%
 
-The +.udf+ file utilizes the kernal functions we defined in +.oudf+, and provides the detailed configurations of the related nekRS simulations.
+The +.udf+ file utilizes the kernel functions we defined in +.oudf+, and provides the detailed configurations of the related nekRS simulations.
 
 !listing /htgr/pb67_cardinal/pb67.udf language=cpp
 
@@ -95,7 +95,7 @@ Next, the parameters in ```[PRESSURE]``` block are selected to have a short time
 
 ### usr file style=font-size:125%
 
-The +.usr+ is a legacy from Nek5000 code, and we still use to specify the boundary conditons in Nek CFD calculations.
+The +.usr+ is a legacy from Nek5000 code, and we still use to specify the boundary conditions in Nek CFD calculations.
 Here we prescribe every element a boundaryID for both velocity and temperature. We are able to check the type of element using ```cbc(ifc,iel,1).eq.'TOP'``` and assign boundary types based on that.
 In this case we have 5 types of elements: inlet, outlet, outer wall, pebble wall, and chamfer wall. Notice, for the chamfer we assign the wall condition for velocity, but the +E+ condition for temperature.
 This results in flow moving around the chamfered area without an additional heat flux. The chamfer is necessary to prevent a mesh singularity between touching pebbles.
@@ -135,7 +135,7 @@ For the bed used in this case, the file can be obtained [here](/htgr/pb67_cardin
 
 Notice in the ```[Mesh]``` block we are using a file to generate the solid mesh. Make sure to include the sphere.e file in your working directory. We use this single sphere of radius 1 and duplicate it using `CombinerGenerator` and all of the coordinates of the 67 pebbles given in +positions.txt+.
 From here we scale down the pebbles to ensure that they are not touching in the solid mesh. We then call the heat conduction module in the ```[Kernels]``` block ensuring MOOSE will solve the temperature in the solid mesh.
-Then we tell MOOSE to match the boundary conditions use in Nek in the ```[BCs]``` block. In the ```[Transfers]``` block we define what and how variables get transfered. We define a multi app and transfer the temperature from Nek to MOOSE and return the average flux and flux integral back to Nek. Built in post-processors are used to obtain these values. Finally, we define an aux kernel to model the avg flux. Notice in +nek.i+ the boundary from nek is 4 and in +moose.i+ the boundary of interest is 1. Be sure not to mix up the boundaries in the fluid and solid mesh.
+Then we tell MOOSE to match the boundary conditions use in Nek in the ```[BCs]``` block. In the ```[Transfers]``` block we define what and how variables get transferred. We define a multi app and transfer the temperature from Nek to MOOSE and return the average flux and flux integral back to Nek. Built in post-processors are used to obtain these values. Finally, we define an aux kernel to model the avg flux. Notice in +nek.i+ the boundary from nek is 4 and in +moose.i+ the boundary of interest is 1. Be sure not to mix up the boundaries in the fluid and solid mesh.
 
 ## Results
 
