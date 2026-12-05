@@ -192,7 +192,11 @@ Momentum and fluid energy transport equations are created using a shorthand Phys
 
 #### Flow
 
-'Flow' sets up the porous-media flow solve as weakly-compressible, and calls functors for density and viscosity. Initial velocity and pressure guesses are given, along with the gravity vector and blocks to be governed by the physics. Porosity is supplied through a functor, and the Bernoulli treatment governs how pressure behaves across porosity interfaces. Discrete pressure drops are applied at a list of sidesets, each paired with its own loss coefficient. Inlet, wall, and outlet boundaries are each assigned their type and associated value, fixed velocity at the inlet, slip or symmetry at the walls, and fixed pressure at the outlet. 'Symmetry' is the boundary assigned to the reactor center, and 'fluid_sym' is the set of blocks at the center. The friction is modeled using combined Darcy and Forchheimer terms, each governed by its own functor, with a correction enabled for consistency at porosity jumps. The interpolation schemes for pressure and advection are set, and hydraulic separator sidesets are listed to keep flow in different rings from mixing pressure across ring interfaces. To solve porous-media flow these equations are used:
+'Flow' sets up the porous-media solve as weakly compressible and calls functors for density and viscosity. Initial velocity and pressure guesses are provided, along with the gravity vector and the blocks governed by the physics. Porosity is supplied through a functor, and the Bernoulli treatment governs pressure across porosity interfaces.
+
+Discrete pressure drops are applied at a list of sidesets, each paired with a loss coefficient. Inlet, wall, and outlet boundaries are assigned their types and values: fixed velocity at the inlet, slip or symmetry at the walls, and fixed pressure at the outlet. 'Symmetry' is assigned at the reactor center, and 'fluid_sym' identifies the blocks at the center.
+
+Friction is modeled with combined Darcy and Forchheimer terms, each governed by its own functor, with a correction for consistency at porosity jumps. The pressure and advection interpolation schemes are set, and hydraulic separator sidesets keep flow in different rings from mixing pressure across ring interfaces. The porous-media flow equations are:
 
 !equation
 \epsilon\frac{\partial \rho}{\partial t} + \nabla \cdot \rho\vec{v}_D = 0
@@ -208,7 +212,9 @@ The `consistent_scaling` value in the `Flow` block is a numerical conditioning p
 
 #### Fluid Heat Transfer
 
-'FluidHeatTransfer' links itself to the flow physics to take the volume and pressure solution, then calls functors for thermal conductivity and specific heat. Fluid temperature is established as the item to be solved for, temperature of the inlet helium flow is set, and all walls are given a boundary condition and associated flux. The blocks causing ambient convection heat transfer are listed, the functor governing that exchange is defined, as is the advection scheme. To solve for flow in a porous medium, the solver uses the equation:
+'FluidHeatTransfer' links to the flow physics to use its volume and pressure solutions, then calls functors for thermal conductivity and specific heat. Fluid temperature is the solved variable, the inlet helium temperature is prescribed, and all walls receive a boundary condition and associated flux.
+
+The blocks participating in ambient convection are listed, the functor governing that exchange is defined, and the advection scheme is selected. The porous-medium fluid energy equation is:
 
 !equation
 \frac{\partial \epsilon \rho h}{\partial t} + \nabla \cdot (\rho h \mathbf{v}_D) - \nabla \cdot (k_f \nabla T_f) - Q + \alpha(T_f - T_{ambient}) = 0
@@ -532,7 +538,7 @@ Vincent Labouré, Javier Ortensi, Nicolas Martin, Paolo Balestra, Derek Gaston, 
 Vincent M Laboure, Matilda A Lindell, Javier Ortensi, Gerhard Strydom and Paolo Balestra, "FY22 Status Report on the ART-GCR CMVB and CNWG International Collaborations." INL/RPT-22-68891-Rev000 Web. doi:10.2172/1893099.
 
 4.
-See the [VTB citing page](../../vtb_pages/citing.md) for additional HTTR references.
+See the [VTB citing page](vtb_pages/citing.md) for additional HTTR references.
 
 Documentation written by Ben Pillsbury.
 
