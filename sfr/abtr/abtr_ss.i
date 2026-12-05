@@ -10,6 +10,8 @@
   global_init_T = 628.15
   Tsolid_sf = 1e-3
   scaling_factor_var = '1 1e-3 1e-6' # fluid model solver parameters
+  # spatial functions of the components are written in each component's local frame
+  use_legacy_reference_frame = true
 []
 
 [EOS]
