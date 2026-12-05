@@ -282,6 +282,7 @@ cond = 0.2309 # He at 523K, 2.8MPa
   [Tsolid_init_func] # initial guess for moderator/fluid temperature
     type = ParsedFunction
     expression = '${Tinlet} + (5.22 - x) * (${Toutlet} - ${Tinlet}) / 5.22'
+   []
   # Functions for the compact k and Cp (and rho) are obtained using the tpmain Fortran script with a packing fraction of 0.3, burnup = 0, fluence = 0
   [compact_k]
     type = ParsedFunction
