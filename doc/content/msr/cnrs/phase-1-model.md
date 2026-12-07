@@ -11,7 +11,7 @@ and delayed neutron source distribution is explored.
 This step comprises a neutronic and Navier-Stokes solves.
 The neutronics solve is performed as a diffusion problem as defined in step 0.2.
 The main input file contains instructions to perform a neutronic solution.
-The characteristics of the transport solve are defined ```TransportSystems```
+The characteristics of the transport solve are defined in the ```TransportSystems```
 block as follows
 
 !listing msr/cnrs/s11/cnrs_s11_griffin_neutronics.i block=TransportSystems
@@ -39,7 +39,7 @@ The characteristics of executing the calculations are provided in the
 !listing msr/cnrs/s11/cnrs_s11_griffin_neutronics.i block=Executioner
 
 To obtain the temperature and delayed neutron precursor distribution, pronghorn
-is used to performed these thermo-fluid calculations.
+is used to perform these thermo-fluid calculations.
 A ```MultiApps``` block is used to call the pronghorn solver as in the following
 block of code
 
@@ -122,8 +122,8 @@ solves are provided in the ```Transfers``` block as follows
 !listing msr/cnrs/s12/cnrs_s12_griffin_neutronics.i block=Transfers
 
 
-Te sequence of ```TransportSystems``` solve, ```ns_flow``` solve, and ```ns_temp```
-solve is performed till the convergence criteria is met.
+The sequence of ```TransportSystems``` solve, ```ns_flow``` solve, and ```ns_temp```
+solve is performed till the convergence criteria are met.
 These are specified in the main input file (i.e. Griffin solve), within the
 ```Executioner``` block as follows
 

@@ -106,7 +106,7 @@ and 'htr-10-full-1RI' respectively.
 | ARI  | 0.96145 | 74.1 | 0.2 | 0.51 | 0.09 | 0.16 |
 | 1RI  | 1.10622 | 119.4 | 0.2 | 0.54 | 0.1 | 0.22 |
 
-From [full_control_rods] above, it's clear that the SPH Correct Diffusion method
+From [full_control_rods] above, it's clear that the SPH Corrected Diffusion method
 makes all the difference when it comes to accuracy against Serpent.
 With the SPH Correction, Griffin can match the eigenvalue and the Absorption and
 Generation rates calculated by Serpent with maximum errors down to half a percent.
@@ -125,7 +125,7 @@ slice at z = 270 cm (core region) for 1RI, ARI, and ARO.
 The line plots represent the flux along the light green line shown on the 1RI 2D plot
 for each of the configurations.
 The ARO and ARI have symmetric solutions whereas the 1RI has the asymmetric solution
-due to only one region where the flux is depreciated due to the insertion of only one control rod.
+due to only one region where the flux is depressed due to the insertion of only one control rod.
 The thermal peak at the reflector interface is present for the ARO configuration and still slightly
 visible for the 1RI along the line out plot as well.
 

@@ -40,7 +40,7 @@ The SAM input file adopts a block-structured syntax, and each block contains the
 
 ### GlobalParams style=font-size:125%
 
-This block contains the global parameters that are applied to all SAM components, such as the initial pressure (`1.e5` Pa), initial velocity (`2.0` m/s), and global initial temperature (`773.15` K). This section also specifies variable scaling factors (`scaling_factor_var = '1 1e-2 1e-5'`), which is a crucial numerical setup in SAM (based on MOOSE's PJFNK solver). The simulation solves equations for mass, momentum and energy conservation that have drastically different magnitudes, scaling them improves matrix preconditioning and solver convergence.
+This block contains the global parameters that are applied to all SAM components, such as the initial pressure (`1.e5` Pa), initial velocity (`2.0` m/s), and global initial temperature (`773.15` K). The air and water secondary sides, whose steady-state pressure, temperature and velocity are far from these defaults, override them with initial values close to their steady state so that the first pseudo-transient time step converges. This section also specifies variable scaling factors (`scaling_factor_var = '1 1e-2 1e-5'`), which is a crucial numerical setup in SAM (based on MOOSE's PJFNK solver). The simulation solves equations for mass, momentum and energy conservation that have drastically different magnitudes, scaling them improves matrix preconditioning and solver convergence.
 
 !listing msr/sel/OnepinSS.i block=GlobalParams language=cpp
 

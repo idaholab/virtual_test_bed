@@ -28,7 +28,7 @@ Information on the THORS facility and experiments can be found in the following 
 
 ## Edge blockage of 14 channels in 19-pin sodium-cooled bundles
 
-THORS bundle 5B has the same fuel configuration as bundle 2B, except that 0.0711-cm-diam wire-wrap spacers are used to separate the peripheral pins from the duct wall. The half-size spacers are used to reduce the flow in the peripheral flow channels and to cause a flatter radial temperature profile across the bundle. It also means that the flat-to-flat distance is reduced appropiately. The pins have a heated length of $45.7 cm$. A 3175-cm-thick stainless steel blockage plate is located $10.2 cm$  above the start of the heated zone to block $14$ edge and internal channels along the duct wall. The test section layout is shown in Fig [fig:thors2]. The experimental parameters for the chosen case are presented in [parameters2]. SCM modeled the THORS bundle 5B blockage with a $90$% area reduction on the affected subchannels and a local form loss coefficient of $5$. $C_T$ was set to $2$ as in the previous case. The SCM model's geometry and subchannel/pin index notation is shown in [fig:hex_index].
+THORS bundle 5B has the same fuel configuration as bundle 2B, except that 0.0711-cm-diam wire-wrap spacers are used to separate the peripheral pins from the duct wall. The half-size spacers are used to reduce the flow in the peripheral flow channels and to cause a flatter radial temperature profile across the bundle. It also means that the flat-to-flat distance is reduced appropriately. The pins have a heated length of $45.7 cm$. A 3175-cm-thick stainless steel blockage plate is located $10.2 cm$  above the start of the heated zone to block $14$ edge and internal channels along the duct wall. The test section layout is shown in Fig [fig:thors2]. The experimental parameters for the chosen case are presented in [parameters2]. SCM modeled the THORS bundle 5B blockage with a $90$% area reduction on the affected subchannels and a local form loss coefficient of $5$. $C_T$ was set to $2$ as in the previous case. The SCM model's geometry and subchannel/pin index notation is shown in [fig:hex_index].
 
 !media subchannel/thors/thors2.png
     style=width:60%;margin-bottom:2%;margin:auto;
@@ -66,7 +66,7 @@ The case presented here is the high-flow case (FFM Series 6, Test 12, Run 101). 
 The second case presented here is the low flow case (FFM Series 6, Test 12, Run 109).
 The thermocouples are located at the middle of the exit region, same as before.
 SCM calculation along with the experimental measurements is shown in Figure [fig:FFM-5B_low].
-The code calculations exhibits good agreement with the experimental measurements with the
+The code calculations exhibit good agreement with the experimental measurements with the
 worst result being for the outer subchannels.
 
 !media subchannel/thors/FFM-5B_low.png

@@ -47,7 +47,7 @@ core radius is plotted in the following figure.
     style=width:60%
     caption=Velocity magnitude at the minimum core radius.
 
-The behavior of the velocity fields are similar between both codes. The
+The behavior of the velocity fields is similar between both codes. The
 momentum diffusion at the core of the reactor is relatively higher in Pronghorn.
 This comes as a result of the limitation in the zero-equation turbulence model,
 which assumes a constant mixing length in the bulk region.
@@ -91,7 +91,7 @@ of a parametric study focused on minimizing the error of the velocity field,
 specifically at the minimum core radius. The velocity magnitude at the minimum
 core radius is plotted in the following figure.
 
-The behavior of the velocity fields are similar between both codes. The
+The behavior of the velocity fields is similar between both codes. The
 momentum diffusion at the center of the reactor is slightly higher in Pronghorn.
 
 !media media/msr/msfr/Velocity_LinePlot_Re1M.png
@@ -160,7 +160,7 @@ the temperature limitations of the structural material.
 
  The main difference between the velocity fields of the previous section and
  this section is the augmented flow in the core of the reactor. This is
- a results of the buoyant force coupling.
+ a result of the buoyant force coupling.
 
 The Griffin-Pronghorn model also provides the steady-state distributions of the
 delayed neutron precursors. The distributions of 3 (of the 6) groups are shown

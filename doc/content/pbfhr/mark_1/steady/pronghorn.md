@@ -294,7 +294,7 @@ issues with advection at 0 velocity. Initializations are specified in the `Navie
 ```
 
 
-We initialize in the `[ICs]` block the power distribution, which will be overriden
+We initialize in the `[ICs]` block the power distribution, which will be overridden
 by the power distribution provided by Griffin, and the solid temperature. The solid temperature can take a long
 time to relax to its steady state value, so a closer reasonable flat guess can save computation time.
 

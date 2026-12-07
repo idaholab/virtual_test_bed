@@ -161,7 +161,7 @@ Samuel Walker, Olin Calvin, Mauricio E. Tano and Abdalla Abou Jaoude, Implementa
 Transition of the American Nuclear Society, 2022
 ```
 
-- Generic plant earhquake analysis with MASTODON
+- Generic plant earthquake analysis with MASTODON
 
 ```
 @techreport{inl-ext-20-59608,

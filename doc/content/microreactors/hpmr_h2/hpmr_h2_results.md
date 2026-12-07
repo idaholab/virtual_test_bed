@@ -5,7 +5,7 @@
 ## Neutronics Verification
 
 
-To verify the quality of the neutronics model, the Griffin and Serpent models are compared with a fixed temperature profiles ($T_f = T_m = 1000$K, $T_r = 800$K, and $c_H=1.8$). With  1 polar and 3 azimuthal angles per octant (24 angles total), the Griffin eigenvalue error is 259 pcm and the relative error in power distributions for each assembly is given in [table-floating ] below.
+To verify the quality of the neutronics model, the Griffin and Serpent models are compared with a fixed temperature profile ($T_f = T_m = 1000$K, $T_r = 800$K, and $c_H=1.8$). With  1 polar and 3 azimuthal angles per octant (24 angles total), the Griffin eigenvalue error is 259 pcm and the relative error in power distributions for each assembly is given in [table-floating ] below.
 
 
 !table id=table-floating     caption=Error of power computed from Griffin vs. reference Serpent calculations for 20 axial layers and assemblies.
@@ -45,7 +45,7 @@ In that table, Assembly 1 is any of the center fuel assembly and Assemblies 2 an
     id=hpmr_h2_results1
     style=width:80%; margin-left:auto; margin-right:auto
 
-[table-floating2] reports the average, minimum, and maximum value for fuel temperature, denoted as $T_f$, moderator temperature, $T_m$, and, stoichiometric ratio, $c_H$.
+[table-floating2] reports the average, minimum, and maximum value for fuel temperature, denoted as $T_f$, moderator temperature, $T_m$, and stoichiometric ratio, $c_H$.
 
 !table id=table-floating2 caption=Maximum, minimum, and average values for the fuel temperature, moderator temperature, and hydrogen stoichiometric ratio.
 | Variable | Average | Minimum | Maximum |

@@ -42,5 +42,5 @@ The list of tests that were performed is as follows:
 
     - Sodium density
 
-\*There is one unresolved open item for the MCNP and OpenMC analysis of STARTR. There are significant and unexpected differences in the calculated control drum worths for MCNP compared to OpenMC for partially rotated control drum positions. Due to time and funding restraints, the models are being released with this open item unresolved and will be updated when additional analysis can be made to identify the source of the differences. 
+\*There is one unresolved open item for the MCNP and OpenMC analysis of STARTR. There are significant and unexpected differences in the calculated control drum worths for MCNP compared to OpenMC for partially rotated control drum positions. Due to time and funding constraints, the models are being released with this open item unresolved and will be updated when additional analysis can be made to identify the source of the differences. 
 

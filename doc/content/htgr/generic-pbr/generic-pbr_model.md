@@ -29,7 +29,7 @@ heat from the pebbles, to the lower outlet plenum before leaving the core.
 The SAM model is developed with the so-called core channel approach where the
 pebble bed is modeled with a number of `PbCoreChannel` components while the
 reflectors and other solid structures are modeled with the `PbCoupledHeatStructure`
-component. Along with them are the `PbOneDFluidCompoenent` used for modeling the
+component. Along with them are the `PbOneDFluidComponent` used for modeling the
 flow channels. As shown in the above figure, the pebble bed is partitioned into
 five individual blocks radially where each block is a `PbCoreChannel` component.
 In this model, the number of `PbCoreChannel` components in the radial direction
@@ -52,7 +52,7 @@ with the `PbCoupledHeatStructure` components and are thermally coupled to the
 adjacent `PbOneDFluidComponents` when necessary. To ensure proper heat transfer
 between adjacent solid components, they are thermally coupled in both the radial
 and axial directions using the `SurfaceCoupling` component with an arbitrarily
-large heat transfer coefficient. Furthermore, similar approach is applied to
+large heat transfer coefficient. Furthermore, a similar approach is applied to
 thermally couple adjacent `PbCoreChannels` to model the core wide radial heat
 conduction in the pebble bed where the outermost `PbCoreChannel` is further
 coupled to the inner surface of the reflector. It is important that the core
@@ -90,7 +90,7 @@ to the heat structures.
         id=reactivity-coefficients
         caption=Distribution of local reactivity coefficients from Griffin/Pronghorn by Stewart et al. [!citep](Stewart2021).
 
-During steady-state, the one-dimensional fluid components of the model has an
+During steady-state, the one-dimensional fluid components of the model have an
 inlet velocity 7.17 m/s whose value is determined from the work by Stewart
 et al. [!citep](Stewart2021) and a pressure outlet boundary condition of 6 MPa.
 For the solid structures, the top and bottom surfaces are adiabatic while the
@@ -254,8 +254,8 @@ the number of layers can be set using the `n_heatstruct` option. The names, mate
 widths, numbers of elements in the radial direction, and power fractions can
 be provided as a string using the `name_of_hs`, `material_hs`, `width_of_hs`,
 `elem_number_of_hs`, and `power_fraction` options, respectively. Note that
-because heat is generated only in the fuel region, the power fraction of the
-this region is set to the desired value with those of the moderator and reflector
+because heat is generated only in the fuel region, the power fraction of
+this region is set to the desired value while those of the moderator and reflector
 regions are set to zero. The types of reactivity feedback of each region is
 specified with the `pke_material_type` option. The fuel (Doppler) reactivity
 coefficients are provided with the `fuel_doppler_coef` option while the

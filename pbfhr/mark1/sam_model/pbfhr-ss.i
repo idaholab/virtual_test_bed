@@ -14,6 +14,8 @@
 
   scaling_factor_var = '1 1e-2 1e-6' # fluid model solver parameters
   p_order = 2
+  # spatial functions of the components are written in each component's local frame
+  use_legacy_reference_frame = true
 []
 
 [EOS]

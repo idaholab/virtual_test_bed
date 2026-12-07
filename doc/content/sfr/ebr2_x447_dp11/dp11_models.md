@@ -1,7 +1,7 @@
 # Fuel Performance Models
 
 !alert note title=Acknowledgement
-The modeling approach introduced here was developed based on the baseline [!ac](SFR) metallic fuel performance models in BISON, which are described in details in [!citep](Matthews2023Metal).
+The modeling approach introduced here was developed based on the baseline [!ac](SFR) metallic fuel performance models in BISON, which are described in detail in [!citep](Matthews2023Metal).
 
 ## Geometry and Mesh
 
@@ -38,7 +38,7 @@ The following material and behavioral models for the +HT9 cladding+ were used in
 | [!ac](FCCI) | [`ADMetallicFuelWastage`](https://mooseframework.inl.gov/bison/source/materials/MetallicFuelWastage.html) | Calculates the [!ac](FCCI) wastage thickness that is used to reduce effective cladding thickness |
 | [!ac](CCCI) | [`ADMetallicFuelCoolantWastage`](https://mooseframework.inl.gov/bison/source/materials/MetallicFuelCoolantWastage.html) | Calculates the [!ac](CCCI) wastage thickness that is used to reduce effective cladding thickness |
 
-As briefly mentioned above, some advanced MOOSE features, such as [`Automatic Differentiation`](https://mooseframework.inl.gov/automatic_differentiation/index.html) and mortar contact model, are employed by this VTB model. The mortar contact method was implemented for contact between the inner radial surface of the cladding and outer radial surfaces of the fuel. Both normal and tangential mechanical contact are modeled, with tangential contact including considerations of friction between the contact surfaces, parameterized by a friction coefficient, $\mu$. A value of $\mu$=0.1 was determined to as it leads to axial fuel growth values consistent with [!ac](PIE) observation.
+As briefly mentioned above, some advanced MOOSE features, such as [`Automatic Differentiation`](https://mooseframework.inl.gov/automatic_differentiation/index.html) and mortar contact model, are employed by this VTB model. The mortar contact method was implemented for contact between the inner radial surface of the cladding and outer radial surfaces of the fuel. Both normal and tangential mechanical contact are modeled, with tangential contact including considerations of friction between the contact surfaces, parameterized by a friction coefficient, $\mu$. A value of $\mu$=0.1 was determined as it leads to axial fuel growth values consistent with [!ac](PIE) observation.
 
 Additionally, [`MetallicFuelWastageDegradationFunction`](https://mooseframework.inl.gov/bison/source/functions/MetallicFuelWastageDegradationFunction.html) is used to generate axial-dependent functions based on the [!ac](FCCI)/[!ac](CCCI) wastage thickness profiles recorded by corresponding `VectorPostprocessor`s. Such functions are directly used by cladding mechanical properties to artificially soften the cladding strength.
 

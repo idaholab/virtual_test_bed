@@ -7,7 +7,7 @@ the control rod is cooled during reactor operations.
 
 ## Modifying the Geometry
 
-A portion of the side reflector between the riser and pebble bed is replaced by the `control_rods` block (block 8). The modification that needs to be made in the `cartesian_mesh` object is simple. Some of the numbers that represents the side reflector are replaced by block number 8. We assume that the control rods are not inserted
+A portion of the side reflector between the riser and pebble bed is replaced by the `control_rods` block (block 8). The modification that needs to be made in the `cartesian_mesh` object is simple. Some of the numbers that represent the side reflector are replaced by block number 8. We assume that the control rods are not inserted
 in this model so the porous medium contains only flow volume and graphite. The geometry is depicted in [step7mesh].
 
 Note, the `control_rods` block defines both flow variables and
@@ -22,7 +22,7 @@ Note, the `control_rods` block defines both flow variables and
 
 The `thermal_mass_scaling` is reduced to obtain faster convergence
 to steady-state during the pseudo-transient. The hydraulic diameter of
-the control rods is set to `control_rod_Dh = 0.1` because we assume that the control is an empty channel with
+the control rods is set to `control_rod_Dh = 0.1` because we assume that the control rod is an empty channel with
 a diameter of $0.1$ m.
 
 !listing htgr/generic-pbr-tutorial/step7.i start=outlet_pressure end=Mesh

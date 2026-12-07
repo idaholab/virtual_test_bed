@@ -13,7 +13,7 @@ This section will cover the steady state results from the LMCR multiphysics mode
 !media msr/lotus/mcre_fluxes.png
        style=width:110%;margin-left:auto;margin-right:auto
        id=LMCR_pgh_fluxes
-       caption=Normalized steady-state fluxes in LMCR. Specifically, group 1 (second fastest), group 4(epithermal), and group 8 (thermal-most group) are presented from left to right [!citep](M3mcr2023).
+       caption=Normalized steady-state fluxes in LMCR. Specifically, group 1 (second fastest), group 4 (epithermal), and group 8 (thermal-most group) are presented from left to right [!citep](M3mcr2023).
 
 !media msr/lotus/mcre_power_density.png
        style=width:60%;margin-left:auto;margin-right:auto
@@ -34,7 +34,7 @@ The steady-state velocity field during reactor operation is depicted in [LMCR_pg
 !media msr/lotus/mcre_velocities.png
        style=width:110%;margin-left:auto;margin-right:auto
        id=LMCR_pgh_velocities
-       caption=Velocity fields during steady-state reactor operation for LMCR. (left) Velocity magnitutde, (center) velocity in vertical direction, (right) velocity in horizontal direction [!citep](M3mcr2023).
+       caption=Velocity fields during steady-state reactor operation for LMCR. (left) Velocity magnitude, (center) velocity in vertical direction, (right) velocity in horizontal direction [!citep](M3mcr2023).
 
 At the elbows, the flow follows the expected flow profile, characterized by centripetal flow acceleration. Specifically, the flow accelerates towards the closed edge of the elbow and then deflects towards the open edge downstream. Achieving this correct behavior was possible through the calibration of the turbulent mixing length in the turbulence model. It should be noted that using a suggested mixing length model of 7% of the hydraulic diameter of the pipe would result in over-diffusive and incorrect results.
 
