@@ -52,6 +52,12 @@ Please follow these guidelines:
 - Start from [this documentation template](template.md).
 - Follow the [MooseDocs style guide](https://mooseframework.inl.gov/python/MooseDocs/standards.html) for the documentation.
   For example, tabs and trailing whitespaces should not be present in either the documentation or input files.
+- Link to the documentation page of an object of another code with `[!object_link](<code>,<syntax>/<ObjectName>)`,
+  instead of writing the URL by hand. For example, `[!object_link](moose,kernels/ADTimeDerivative)` links to the
+  MOOSE page of [ADTimeDerivative](https://mooseframework.inl.gov/moose/source/kernels/ADTimeDerivative.html).
+  The supported codes are `moose`, `bison` and `cardinal`. The link text is the object name,
+  or the `text` setting, e.g., `[!object_link text=the kernel](moose,kernels/ADTimeDerivative)`.
+  The command does not check that the page exists.
 - Provide plot scripts where possible. See [vtb_pages/utilities.md#vtbplot] for a VTB plot class
   that can be used for line plots.
 - Make the plots in the documentation +on-the-fly+ when possible, instead of committing the images.
