@@ -79,7 +79,7 @@ def load_counts(path=CSV_PATH):
 # a new, uncategorized code makes print_stats() raise an error.
 MOOSE_CODES = {
     "BISON", "BlueCrab", "Cardinal", "DireWolf", "Griffin", "Grizzly",
-    "MASTODON", "Pronghorn", "RELAP-7", "SAM", "Sabertooth", "Sockeye", "TMAP8",
+    "MASTODON", "Pronghorn", "RELAP-7", "SAM", "Sabertooth", "Salamander", "Sockeye", "TMAP8",
 }
 MOOSE_MODULE_PREFIX = "MOOSE_"  # MOOSE modules, e.g. MOOSE_HeatTransfer
 NON_MOOSE_CODES = {"MCC3", "MCNP", "Nek5000", "NekRS", "OpenMC", "Serpent_2", "Shift"}
