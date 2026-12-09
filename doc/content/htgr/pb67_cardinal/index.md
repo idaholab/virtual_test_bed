@@ -126,7 +126,7 @@ form. If we wanted to instead transform the non-dimensional nekRS solution into 
 dimensional form (which would allow us to represent the solid heat conduction with dimensional units),
 we'd simply set `nondimensional = true` for `NekRSProblem` and then set the characteristic
 scales, `U_ref`, `T_ref`, `dT_ref`, `L_ref`, `rho_0`, and `Cp_0`. For more information, see
-the [NekRSProblem](https://cardinal.cels.anl.gov/source/problems/NekRSProblem.html) documentation.
+the [!object_link](cardinal,problems/NekRSProblem) documentation.
 
 To setup the MOOSE mesh, a text file containing the center points of each pebble is necessary.
 For the bed used in this case, the file can be obtained [here](/htgr/pb67_cardinal/positions.txt).
