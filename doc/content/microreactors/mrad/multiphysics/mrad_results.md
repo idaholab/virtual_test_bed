@@ -1,4 +1,4 @@
-# Multiphysics results
+# MRAD K-HPMR Multiphysics Results
 
 A systematic multiphysics analysis was completed in the 1/6 core HP-MR model for both steady state operation and two representative types of power transients by coupling the Griffin CFEM-SN(1,3) neutronics solver, the BISON thermal physics solver, and the Sockeye heat-pipe thermal performance solver. In this section, the simulation results are discussed.
 
