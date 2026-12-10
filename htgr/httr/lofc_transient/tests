@@ -13,6 +13,13 @@
     capabilities = 'bluecrabapp | griffinapp'
     cli_args = "MultiApps/active='' Transfers/active='' Executioner/num_steps=2 Outputs/active=''"
   []
+  [run_C01_pronghorn]
+    type = RunApp
+    input = case/C01_Pronghorn.i
+    capabilities = 'bluecrabapp | pronghornapp'
+    cli_args = "MultiApps/active='' Transfers/active='' Executioner/num_steps=2"
+    prereq = 'syntax_C01_Pronghorn'
+  []
   # The coupled tests below follow the production dependency chain. The
   # steady-state test creates the checkpoint and Exodus files consumed by the
   # transient test, but both runs are limited to two timesteps for CI.
@@ -83,7 +90,7 @@
     capabilities = 'pronghornapp | bluecrabapp'
     cli_args = "MultiApps/active='' Transfers/active=''"
     check_input = true
-    prereq = 'syntax_C01_Pronghorn'
+    prereq = 'syntax_C01_Pronghorn run_C01_pronghorn'
   []
   [syntax_D01_Bison]
     type = RunApp
