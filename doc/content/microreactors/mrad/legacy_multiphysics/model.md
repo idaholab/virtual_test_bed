@@ -1,8 +1,4 @@
-# Multiphysics Legacy Model
-
-*Contact: Nicholas Stauff, nstauff.at.anl.gov*
-
-*Model link: [HPMR Legacy Model](https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/mrad/legacy)*
+# MRAD HPMR Legacy Multiphysics Model Description
 
 ## Mesh File
 

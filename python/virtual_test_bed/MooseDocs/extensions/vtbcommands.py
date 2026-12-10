@@ -40,6 +40,8 @@ PAGE_ORDER_RE = re.compile(
     r"^!vtb_model_nav[^\n]*\n((?:[ \t]+\S[^\n]*(?:\n|\Z)|[ \t]*\n)*)", flags=re.MULTILINE
 )
 CODE_BLOCK_RE = re.compile(r"^```.*?^```", flags=re.MULTILINE | re.DOTALL)
+# A line of the block, "page.md" or "[link text](page.md)"
+PAGE_LINE_RE = re.compile(r"^\[(?P<text>.*)\]\((?P<name>[^()]+)\)$")
 TITLE_RE = re.compile(r"^#[ \t]+(.+?)[ \t]*$", flags=re.MULTILINE)
 
 
@@ -77,10 +79,12 @@ class VtbCommandsExtension(command.CommandExtension):
                 continue
 
             order = []
-            for name in _page_names(match.group(1)):
+            labels = dict()
+            for name, text in _page_names(match.group(1)):
                 page = self.translator.findPage(name, throw_on_zero=False, warn_on_zero=True)
                 if page is not None:
                     order.append(page)
+                    labels[page.local] = text
             for i, page in enumerate(order):
                 if page.local in self._nav:
                     LOG.error(
@@ -96,7 +100,8 @@ class VtbCommandsExtension(command.CommandExtension):
                     next=order[i + 1].local if i + 1 < len(order) else None,
                 )
             for page in [home] + order:
-                self._titles[page.local] = self._title(page)
+                # The text given in the list, if any, replaces the heading of the page
+                self._titles[page.local] = labels.get(page.local) or self._title(page)
 
     @staticmethod
     def _title(page):
@@ -163,8 +168,21 @@ def _split(value):
     return [item.strip() for item in value.split(SEPARATOR) if item.strip()]
 
 def _page_names(block):
-    """The page names in the block of a '!vtb_model_nav', one per line."""
-    return [line.strip() for line in block.splitlines() if line.strip()]
+    """The (page name, link text) of each line in the block of a '!vtb_model_nav'.
+
+    A line is either "page.md", with no link text (None), or "[link text](page.md)".
+    """
+    names = []
+    for line in block.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        match = PAGE_LINE_RE.match(line)
+        if match:
+            names.append((match.group("name").strip(), match.group("text").strip() or None))
+        else:
+            names.append((line, None))
+    return names
 
 # Command "[!object_link](code,syntax/ObjectName)" that links to the documentation page of an
 # object on the site of the code.
@@ -214,8 +232,8 @@ class VtbModelNavCommand(command.CommandComponent):
     PARSE_SETTINGS = False
 
     def createToken(self, parent, info, page, settings):
-        names = _page_names(settings)
-        if not names:
+        pages_ = _page_names(settings)
+        if not pages_:
             LOG.error(
                 "%s: '!vtb_model_nav' requires an indented list of pages, one per line.",
                 page.name,
@@ -223,8 +241,11 @@ class VtbModelNavCommand(command.CommandComponent):
             return parent
         core.Heading(parent, level=2, string="Contents")
         outline = core.UnorderedList(parent)
-        for name in names:
-            autolink.AutoLink(core.ListItem(outline), page=name)
+        for name, text in pages_:
+            link = autolink.AutoLink(core.ListItem(outline), page=name)
+            # Without text, the link is titled with the heading of the page
+            if text:
+                tokens.String(link, content=text)
         return parent
 
 # Command to render a "Model Summary" box from the tags of the page. The tag is looked up when

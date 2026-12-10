@@ -1,24 +1,4 @@
-# Multiphysics Model
-
-*Contact: Nicolas Stauff (nstauff.at.anl.gov), Yinbin Miao (ymiao.at.anl.gov)*
-
-*Model link: [HPMR Model](https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/mrad)*
-
-!tag name=MRAD Micro-Reactor Multiphysics model
-     description=A core multiphysics model with steady state and three accidental transient simulations
-     image=https://mooseframework.inl.gov/virtual_test_bed/media/mrad/hpmr_mesh_proc.png
-     pairs=reactor_type:microreactor
-           reactor:HPMR
-           geometry:core
-           simulation_type:multiphysics
-           V_and_V:demonstration
-           input_features:multiapps;reactor_meshing;mixed_restart
-           transient:steady_state;overpower;load_follow;ULOC
-           codes_used:BlueCrab;Griffin;BISON;Sockeye
-           computing_needs:HPC
-           fiscal_year:2023
-           sponsor:NEAMS
-           institution:ANL
+# MRAD K-HPMR Multiphysics Model
 
 !alert note title=Acknowledgement
 This HP-MR model was built upon earlier work performed under ARPA-E MEITNER project and reported in the journal paper [!citep](matthews2021coupled), and some parts of the inputs are coming from these original models.
@@ -38,7 +18,7 @@ While Sockeye uses its own simple implemented 2D axisymmetric heat pipe meshing 
 
 A 1/6 HP-MR core was generated using the input file shown above with steps illustrated in [hpmr_mesh_proc]. This mesh contains stainless steel envelopes for moderators and heat pipes, while the helium gaps are not meshed. The mesh density in radial direction is high, as multiple small features (fuel rods, moderators, heat pipes and control drums) are involved.
 
-Compared with the mesh used in the [legacy model](/legacy_mrad_model.md), which was created from Cubit:
+Compared with the mesh used in the [legacy model](mrad/legacy_multiphysics/model.md), which was created from Cubit:
 
 - An outer surface zone surrounding the reflectors was added to provide the appropriate convex boundary for neutronic calculation.
 - The mesh was adjusted to preserve the actual physical volume of each material region.

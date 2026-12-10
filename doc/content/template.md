@@ -54,7 +54,16 @@ pages of the model, one per line and indented, in the order in which they are to
 ```
 
 This creates a "Contents" section on the home page, with a link to each page, titled with the first
-heading of the page. It also adds navigation buttons to each of the listed pages:
+heading of the page. To use a different text for a page, in both the "Contents" section and the
+navigation buttons, write the page as a link, `[text](page.md)`. The two forms can be mixed:
+
+```
+!vtb_model_nav
+    [Model Description](<model_directory>/model_description.md)
+    <model_directory>/results.md
+```
+
+The command also adds navigation buttons to each of the listed pages:
 
 - below the title of the page, "Model Home" and "Previous", which links to the page before it in the list
   (not shown on the first page);
