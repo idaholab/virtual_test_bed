@@ -35,9 +35,9 @@ eps2 = 0.8
 cond = 0.2309 # He at 523K, 2.8MPa
 
 
- [Problem]
+[Problem]
   restart_file_base = './A01b_Griffin_restarts_cp/LATEST'
- []
+[]
 
 [Mesh]
   [fmg]
