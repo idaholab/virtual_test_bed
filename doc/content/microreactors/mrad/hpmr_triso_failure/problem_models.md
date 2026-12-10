@@ -1,10 +1,6 @@
-# Multiphysics Models
-
-*Point of Contact: Soon Lee (soon.lee.at.anl.gov)*
+# MRAD HPMR TRISO Failure Multiphysics Models
 
 *Primary Contributors: Nicholas Fassino, Soon Lee, Yinbin Miao, Kun Mo, Nicolas Stauff*
-
-*Model link: [HPMR TRISO failure Model](https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/mrad/triso_failure)*
 
 !alert note title=Acknowledgement
 This HP-MR model was built upon earlier work performed under ARPA-E MEITNER project and reported in the journal paper [!citep](matthews2021coupled), and some parts of the inputs are coming from these original models. The TRISO failure analysis BISON input files were adapted from inputs available in the BISON repository and reported in [!citep](bison_triso_model).
@@ -95,7 +91,7 @@ The TRISO particle input is largely repurposed from the work done in [!citep](bi
 
 where BAF is the [Bacon anisotropy factor](https://mooseframework.inl.gov/bison/source/materials/BaconAnisotropyFactor.html), which increases with fast fluence.
 
-The major difference between this particle input and the reference file at `bison/examples/TRISO/failure_probability_monte_carlo/triso_1d_function.i` is the definition of the thermo-mechanical boundary conditions, namely the fuel temperature, power density, and hydrostatic stress, which are retrieved from CSV datafiles produced by the unit-cell HP-MR multiphysics simulation. Each time a triso_particle.i simulation is executed, the appropriate data is selected due to the particle_number cli_arg defined in the MultiApps object that instantiates the simulation. The power density function is used in conjunction with an InternalVolume Postprocessor in a ParsedFunction to compute fission rate. Another key difference between this particle input and the reference file is the adoption of irradiation-induced deformation models in the SiC layer. The latest mechanical models are implemented to properly account for irradiation-induced swelling and creep deformation behaviors in the SiC layer with the MonolithicSiCVolumetricSwellingEigenstrain and the MonolithicSiCCreepUpdate objects. The core-average fast neutron flux value was acquired from the Serpent-2 analysis at the beginning-of-cycle to improve stress analysis in TRISO particles. 
+The major difference between this particle input and the reference file at `bison/examples/TRISO/failure_probability_monte_carlo/triso_1d_function.i` is the definition of the thermo-mechanical boundary conditions, namely the fuel temperature, power density, and hydrostatic stress, which are retrieved from CSV datafiles produced by the unit-cell HP-MR multiphysics simulation. Each time a triso_particle.i simulation is executed, the appropriate data is selected due to the particle_number cli_arg defined in the MultiApps object that instantiates the simulation. The power density function is used in conjunction with an InternalVolume Postprocessor in a ParsedFunction to compute fission rate. Another key difference between this particle input and the reference file is the adoption of irradiation-induced deformation models in the SiC layer. The latest mechanical models are implemented to properly account for irradiation-induced swelling and creep deformation behaviors in the SiC layer with the MonolithicSiCVolumetricSwellingEigenstrain and the MonolithicSiCCreepUpdate objects. The core-average fast neutron flux value was acquired from the Serpent-2 analysis at the beginning-of-cycle to improve stress analysis in TRISO particles.
 
 
 ```
@@ -154,7 +150,7 @@ The full triso_particle.i input is listed below.
 
 ## HP-MR Unit-Cell Multiphysics Simulation
 
-The HP-MR multiphysics modeling setup is similar to the [full-core model multiphysics setup](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/mrad_model.html).
+The HP-MR multiphysics modeling setup is similar to the [full-core model multiphysics setup](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/multiphysics/mrad_model.html).
 
 ### Griffin Model
 
@@ -184,7 +180,7 @@ An original BISON grandchild application is used to calculate the solid mechanic
 
 ### MultiApps Hierarchy
 
-The four MOOSE applications that govern different physics respectively are coupled together leveraging the MOOSE MultiApps system. Each code has its own mesh and corresponding space and time scales. The MOOSE MultiApp system is used to tightly couple the different codes via fixed point iterations as illustrated below in [hpmr_multiapps]. This method is largely unchanged from that reported in the [full-core model multiphysics setup](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/mrad_model.html), with the major addition being the BISON solid mechanics grandchild app.
+The four MOOSE applications that govern different physics respectively are coupled together leveraging the MOOSE MultiApps system. Each code has its own mesh and corresponding space and time scales. The MOOSE MultiApp system is used to tightly couple the different codes via fixed point iterations as illustrated below in [hpmr_multiapps]. This method is largely unchanged from that reported in the [full-core model multiphysics setup](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/multiphysics/mrad_model.html), with the major addition being the BISON solid mechanics grandchild app.
 
 At the top level, Griffin calculates the power density based on its neutronics results given the fuel and moderator temperatures taken from the BISON child application. The calculated power density is also provided to BISON to update the temperature calculation. On the other hand, for the surface of each heat pipe, the thermal-physics BISON sub-app calculates the layered average heat flux along the normal direction of the surface and transfers the 1D field values to the respective Sockeye sub-application so that Sockeye can use them as its boundary condition. Meanwhile, the thermal-physics BISON sub-app takes the heat pipe surface temperature calculated by Sockeye back for its own boundary condition on the heat pipe surface. Additionally, the thermal-physics BISON sub-app transfers the nodal temperature variable to the solid mechanics BISON grandchild app, which calculates material stresses, strains, and displacements, and transfers the displacement variables and fuel hydrostatic stresses back to the thermal-physics BISON sub-app.
 
@@ -199,7 +195,7 @@ The results of the multiphysics simulation are the 96 CSV files that describe th
 
 ## Simulation Cases
 
-Whereas the [full-core model model](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/mrad_model.html) presented three different HP-MR scenarios: steady-state operation, load-following transient, and heat pipe failure transient; only steady-state operation of the HP-MR unit cell is reported in this model. This is because the load-following transient does not significantly affect the failure rates of the HP-MR TRISO fuel particle [!citep](stauff2023multiphysics)
+Whereas the [full-core model model](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/multiphysics/mrad_model.html) presented three different HP-MR scenarios: steady-state operation, load-following transient, and heat pipe failure transient; only steady-state operation of the HP-MR unit cell is reported in this model. This is because the load-following transient does not significantly affect the failure rates of the HP-MR TRISO fuel particle [!citep](stauff2023multiphysics)
 
 ### Steady State Operation
 
@@ -209,7 +205,7 @@ For steady state simulation, the Griffin parent application performs an Eigenval
 
 ### HP-MR Unit Cell
 
-Mesh generation with MOOSE's intrinsic mesh generator set has been the subject of extensive development, and is demonstrated in the [HP-MR full core model](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/mrad_model.html). This work, however, is a streamlined continuation of work documented in ANL/NEAMS-21/3 [!citep](Stauff2021), which employed python scripts to generate the HP-MR unit-cell mesh. The HP-MR unit-cell model and mesh are not the main focus of this demonstration. Thus, mesh generation of the unit-cell has not been updated to use MOOSE mesh generators. The reader is encouraged to peruse the [HP-MR full core model documentation](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/mrad_model.html) for a demonstration of the MOOSE mesh generators and Reactor module to generate HP-MR meshes.
+Mesh generation with MOOSE's intrinsic mesh generator set has been the subject of extensive development, and is demonstrated in the [HP-MR full core model](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/multiphysics/mrad_model.html). This work, however, is a streamlined continuation of work documented in ANL/NEAMS-21/3 [!citep](Stauff2021), which employed python scripts to generate the HP-MR unit-cell mesh. The HP-MR unit-cell model and mesh are not the main focus of this demonstration. Thus, mesh generation of the unit-cell has not been updated to use MOOSE mesh generators. The reader is encouraged to peruse the [HP-MR full core model documentation](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/multiphysics/mrad_model.html) for a demonstration of the MOOSE mesh generators and Reactor module to generate HP-MR meshes.
 
 ### HP-MR TRISO
 
