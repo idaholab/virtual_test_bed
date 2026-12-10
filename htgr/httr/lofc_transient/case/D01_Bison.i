@@ -369,7 +369,8 @@ cond = 0.2309 # He at 523K, 2.8MPa
 
   start_time = 0
   end_time = 10000
-  timestep_tolerance = 1e-4
+  # This cannot be looser than the size of the parent app step
+  timestep_tolerance = 1e-8
 
   [TimeStepper]
     type = IterationAdaptiveDT
