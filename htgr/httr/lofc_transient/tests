@@ -58,6 +58,8 @@
     cli_args = "MultiApps/active='' Transfers/active=''"
     capabilities = 'griffinapp | bluecrabapp | direwolfapp'
     check_input = true
+    # needs checkpoint file
+    prereq = 'run_A01b_Griffin_coupled'
   []
   [syntax_B02_Proxy]
     type = RunApp
