@@ -20,14 +20,14 @@
     type = RunApp
     input = compact_mesh.i
     working_directory = supporting_files
-    capabilities = 'bluecrabapp | bisonapp | griffinapp | direwolfapp'
+    capabilities = 'bluecrabapp | bisonapp'
     cli_args = '--mesh-only'
   []
   [run_A01b_Griffin_coupled]
     type = CSVDiff
     input = case/A01b_Griffin.i
     csvdiff = A01b_Griffin_coupled.csv
-    capabilities = 'bluecrabapp | griffinapp'
+    capabilities = 'bluecrabapp'
     cli_args = 'Executioner/num_steps=2 Outputs/csv/file_base=A01b_Griffin_coupled'
     rel_err = 1e-5
     min_parallel = 6
@@ -37,7 +37,7 @@
     type = CSVDiff
     input = case/A02b_Griffin.i
     csvdiff = A02b_Griffin_coupled.csv
-    capabilities = 'bluecrabapp | griffinapp'
+    capabilities = 'bluecrabapp'
     cli_args = 'Executioner/num_steps=2 Outputs/csv/file_base=A02b_Griffin_coupled'
     rel_err = 1e-5
     min_parallel = 6
@@ -65,6 +65,8 @@
     capabilities = 'bluecrabapp | griffinapp'
     cli_args = "MultiApps/active='' Transfers/active=''"
     check_input = true
+    # needs checkpoint file
+    prereq = 'run_A01b_Griffin_coupled'
   []
   [syntax_C01_Pronghorn]
     type = RunApp
@@ -77,6 +79,7 @@
     input = case/C02_Pronghorn.i
     capabilities = 'pronghornapp | bluecrabapp'
     check_input = true
+    prereq = 'syntax_C01_Pronghorn'
   []
   [syntax_D01_Bison]
     type = RunApp
@@ -89,6 +92,7 @@
     type = RunApp
     input = case/D02_Bison.i
     capabilities = 'bisonapp | bluecrabapp'
+    # needs checkpoint file
     prereq = 'generate_compact_mesh run_A01b_Griffin_coupled'
     check_input = true
   []
