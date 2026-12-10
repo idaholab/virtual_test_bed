@@ -1522,8 +1522,9 @@ extension_mesh = 10
   type = Transient
   solve_type = NEWTON
   petsc_options_iname = '-pc_type -pc_factor_mat_solver_package
-                        -ksp_gmres_restart -sub_pc_factor_shift_type'
-  petsc_options_value = 'lu mumps 100 NONZERO'
+                        -ksp_gmres_restart -sub_pc_factor_shift_type
+                        -mat_mumps_icntl_20'
+  petsc_options_value = 'lu mumps 100 NONZERO 0'
   line_search = l2
 
   # Scaling.

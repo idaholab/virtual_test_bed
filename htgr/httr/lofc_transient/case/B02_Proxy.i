@@ -90,9 +90,9 @@
   []
 []
 
- [Problem]
+[Problem]
   restart_file_base = './A01b_Griffin_restarts_cp/LATEST'
- []
+[]
 
 [AuxVariables] # This is what we are after, we want to expand
                # the power input from PRK to a 3D field
