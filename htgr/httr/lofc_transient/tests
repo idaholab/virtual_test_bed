@@ -20,7 +20,7 @@
     type = RunApp
     input = compact_mesh.i
     working_directory = supporting_files
-    capabilities = 'bluecrabapp'
+    capabilities = 'bluecrabapp | bisonapp | griffinapp | direwolfapp'
     cli_args = '--mesh-only'
   []
   [run_A01b_Griffin_coupled]
@@ -79,12 +79,14 @@
     type = RunApp
     input = case/D01_Bison.i
     capabilities = 'bisonapp | bluecrabapp'
+    prereq = 'generate_compact_mesh'
     check_input = true
   []
   [syntax_D02_Bison]
     type = RunApp
     input = case/D02_Bison.i
     capabilities = 'bisonapp | bluecrabapp'
+    prereq = 'generate_compact_mesh'
     check_input = true
   []
 []
