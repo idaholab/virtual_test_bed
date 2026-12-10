@@ -148,15 +148,15 @@ cond = 0.2309 # He at 523K, 2.8MPa
 
 [AuxKernels]
   [setTfuel]
-    type = CoupledAux
+    type = CopyValueAux
     variable = Tfuel
-    coupled = temp
+    source = temp
     block = '${fuel_blocks}'
   []
   [setTsleeve]
-    type = CoupledAux
+    type = CopyValueAux
     variable = Tsleeve
-    coupled = temp
+    source = temp
     block = '${sleeve_blocks}'
   []
   [set_inner_Twall]
