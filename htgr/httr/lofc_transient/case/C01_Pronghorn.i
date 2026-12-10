@@ -1461,7 +1461,8 @@ extension_mesh = 10
     type = ADGenericVectorFunctorMaterial
     block = '8'
     prop_names = 'ks'
-    prop_values = '0 IG110_ks 0'
+    # cannot have 0s in harmonic interpolation
+    prop_values = '1e-8 IG110_ks 1e-8'
   []
   [etc_PGX]
     type = ADGenericVectorFunctorMaterial

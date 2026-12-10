@@ -1034,7 +1034,7 @@ ring3Vol = ${fparse pi * (ring3Rad * ring3Rad - ring2Rad * ring2Rad) * block_hei
     type = ADGenericVectorFunctorMaterial
     block = '8'
     prop_names = 'ks'
-    prop_values = '0 IG110_ks 0'
+    prop_values = '1e-8 IG110_ks 1e-8'
   []
   [etc_PGX]
     type = ADGenericVectorFunctorMaterial
