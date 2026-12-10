@@ -83,7 +83,6 @@ ring3Vol = ${fparse pi * (ring3Rad * ring3Rad - ring2Rad * ring2Rad) * block_hei
   [restart]
     type = FileMeshGenerator
     file = './LOFC2_Steady.e'
-
   []
   coord_type = 'RZ'
 []

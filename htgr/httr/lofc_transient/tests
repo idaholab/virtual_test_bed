@@ -17,7 +17,7 @@
     type = RunApp
     input = case/C01_Pronghorn.i
     capabilities = 'bluecrabapp | pronghornapp'
-    cli_args = "MultiApps/active='' Transfers/active='' Executioner/num_steps=2"
+    cli_args = "MultiApps/active='' Transfers/active='' Executioner/num_steps=2 Outputs/checkpoint=true"
     prereq = 'syntax_C01_Pronghorn'
   []
   # The coupled tests below follow the production dependency chain. The
@@ -88,7 +88,9 @@
     type = RunApp
     input = case/C02_Pronghorn.i
     capabilities = 'pronghornapp | bluecrabapp'
-    cli_args = "MultiApps/active='' Transfers/active=''"
+    cli_args = "MultiApps/active='' Transfers/active=''
+                Mesh/restart/file=../LOFC2_Steady.e
+                Problem/restart_file_base=../LOFC2_Steady_cp/LATEST"
     check_input = true
     prereq = 'syntax_C01_Pronghorn run_C01_pronghorn'
   []
