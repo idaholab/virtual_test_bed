@@ -58,6 +58,7 @@ CODES_USED_TO_APP = {
     "moosesubchannel": "moose_subchannel",
     "moosethermalhydraulics": "moose_thermalhydraulics",
     "bison": "bison",
+    "blackbear": "blackbear",
     "bluecrab": "blue_crab",
     "griffin": "griffin",
     "grizzly": "grizzly",
@@ -240,6 +241,19 @@ EXECUTION_REQUIREMENTS = {
         "repo_url": None,
         "request_access_url": NCRC_REQUEST_URL,
         "source_url": NCRC_APPLICATIONS_PAGE_URL,
+    },
+    "blackbear": {
+        "access_status": "open_source",
+        "description": (
+            "Degradation processes in concrete and other structural materials."
+        ),
+        "doc_url": "https://blackbear.inl.gov/",
+        "support_forum_url": "https://github.com/idaholab/blackbear/discussions",
+        "build_status_url": "https://civet.inl.gov/repo/284/",
+        "access_levels": [],
+        "repo_url": "https://github.com/idaholab/blackbear",
+        "request_access_url": None,
+        "source_url": TRACKED_APPS_PAGE_URL,
     },
     "blue_crab": {
         "access_status": "restricted_or_registration_required",
