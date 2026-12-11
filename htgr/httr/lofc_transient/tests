@@ -46,7 +46,8 @@
     csvdiff = A02b_Griffin_coupled.csv
     capabilities = 'bluecrabapp'
     cli_args = "Executioner/num_steps=2 Outputs/csv/file_base=A02b_Griffin_coupled
-                MultiApps/sub_app/cli_args='MultiApps/pronghorn_app/cli_args=Mesh/restart/file=../LOFC2_Steady.e;Problem/restart_file_base=../LOFC2_Steady_cp/LATEST'"
+                Problem/restart_file_base='A01b_Griffin_restarts_cp/LATEST'
+                MultiApps/sub_app/cli_args='Problem/restart_file_base=A01b_Griffin_restarts_cp/LATEST;MultiApps/pronghorn_app/cli_args=Mesh/restart/file=../LOFC2_Steady.e;Problem/restart_file_base=A01b_Griffin_restarts_cp/LATEST'"
     rel_err = 1e-5
     min_parallel = 6
     prereq = 'run_A01b_Griffin_coupled syntax_A02b_Griffin'
