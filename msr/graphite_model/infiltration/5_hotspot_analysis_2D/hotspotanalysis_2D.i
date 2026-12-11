@@ -261,7 +261,9 @@ threshold = 0.8
   petsc_options_value = 'lu superlu_dist'
   line_search = 'none'
   nl_abs_tol = 1.0e-10
-  nl_rel_tol = 1.0e-08
+  # Converge to round-off (|R| ~ 2e-8 from ~1e4), so that the smallest stresses in the output do not
+  # depend on the Newton path
+  nl_rel_tol = 1.0e-10
 []
 
 [Outputs]
