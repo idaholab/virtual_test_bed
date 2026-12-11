@@ -70,3 +70,4 @@ doc/content/media/msr/sel/sel_transient_PHX.png filter=lfs diff=lfs merge=lfs -t
 doc/content/media/msr/sel/sel_transient_SHX.png filter=lfs diff=lfs merge=lfs -text
 doc/content/media/msr/sel/sel_transient_flowrate.png filter=lfs diff=lfs merge=lfs -text
 doc/content/media/msr/sel/sel_transient_saltTemp.png filter=lfs diff=lfs merge=lfs -text
+dome/cavity/laminar_convection/cavity.re2 filter=lfs diff=lfs merge=lfs -text
