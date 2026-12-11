@@ -35,7 +35,7 @@
     input = case/A01b_Griffin.i
     csvdiff = A01b_Griffin_coupled.csv
     capabilities = 'bluecrabapp'
-    cli_args = 'Executioner/num_steps=2 Outputs/csv/file_base=A01b_Griffin_coupled'
+    cli_args = "Executioner/num_steps=2 Outputs/csv/file_base=A01b_Griffin_coupled"
     rel_err = 1e-5
     min_parallel = 6
     prereq = 'generate_compact_mesh syntax_A01b_Griffin'
@@ -45,7 +45,8 @@
     input = case/A02b_Griffin.i
     csvdiff = A02b_Griffin_coupled.csv
     capabilities = 'bluecrabapp'
-    cli_args = 'Executioner/num_steps=2 Outputs/csv/file_base=A02b_Griffin_coupled'
+    cli_args = "Executioner/num_steps=2 Outputs/csv/file_base=A02b_Griffin_coupled
+                MultiApps/sub_app/cli_args='MultiApps/pronghorn_app/cli_args=Mesh/restart/file=../LOFC2_Steady.e;Problem/restart_file_base=../LOFC2_Steady_cp/LATEST'"
     rel_err = 1e-5
     min_parallel = 6
     prereq = 'run_A01b_Griffin_coupled syntax_A02b_Griffin'
