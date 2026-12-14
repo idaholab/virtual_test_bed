@@ -554,19 +554,19 @@ core_init_v = -30.0 # Core is oriented in +z, flow is in -z direction
 
 [MaterialProperties]
   [fuel-mat] # Material name
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 74.77 #153 #74.77 #kf                                  # Thermal conductivity
     Cp = 534 #1099 #534 #cpf                                # Specific heat
     rho = 2399 #1.104e4                           # Density
   []
   [gap-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = kclad # Thermal conductivity
     Cp = cpclad # Specific heat
     rho = rhoclad # Density
   []
   [clad-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = kclad # Thermal conductivity
     Cp = cpclad # Specific heat
     rho = rhoclad # Density
@@ -578,14 +578,14 @@ core_init_v = -30.0 # Core is oriented in +z, flow is in -z direction
     rho = 7.646e3
   []
   [graphite-mat] # Material name
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = kgraphite # Thermal conductivity
     Cp = cpgraphite # Specific heat
     rho = rhographite # Density
   []
 
   [leadBUF-mat] # Material name
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 33 # Thermal conductivity
     Cp = 129 # Specific heat
     rho = 1.05e3 # Density

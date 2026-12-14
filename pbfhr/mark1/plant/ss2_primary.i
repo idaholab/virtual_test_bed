@@ -41,19 +41,19 @@ area_inlet = 0.33911699112746213
 
 [MaterialProperties]
   [ss-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 40
     Cp = 583.333
     rho = 6e3
   []
   [h451]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 173.49544
     Cp = 1323.92
     rho = 4914.2582
   []
   [fuel]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 32.5304 #15
     Cp = 1323.92
     rho = 4914.2582
@@ -868,7 +868,7 @@ area_inlet = 0.33911699112746213
     execute_on = timestep_end
   []
   [DHX_q]
-    type = HeatExchangerHeatRemovalRate
+    type = ConjugateTransferIntegral
     heated_perimeter = 78.51971015
     block = 'DHX:primary_pipe'
     execute_on = timestep_end

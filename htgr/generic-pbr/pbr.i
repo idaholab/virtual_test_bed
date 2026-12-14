@@ -465,31 +465,31 @@ F5_R4_ratio = '${fparse (4.0 * pi * 0.03^2) * n_pebbles_5 / (2 * pi * 1.2 * 8.93
 []
 [MaterialProperties]
   [ss-mat] # From NEA report [2]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 17
     Cp = 540
     rho = 780
   []
   [ss-rpv-mat] # From NEA report [2]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 38
     Cp = 525
     rho = 780
   []
   [graphite-mat] # From NEA report [2]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 26
     Cp = 1697
     rho = 1780
   []
   [fuel-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = k_TRISO
     Cp = 1697 # Specific heat
     rho = 1780 # Density assumed the same as normal graphite as suggested by NEA report
   []
   [graphite-porous-mat] # From NEA report [2]: 0.8 of the non-porous graphite properties
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 20.8
     Cp = 1357.6
     rho = 1424

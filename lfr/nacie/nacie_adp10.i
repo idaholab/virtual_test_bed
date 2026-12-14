@@ -54,35 +54,35 @@ T_inlet_shell = 443.15
 
 [MaterialProperties]
   [ss-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 10
     Cp = 638
     rho = 6e3
   []
 
   [S304]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 17.824
     Cp = 550.196
     rho = 7687
   []
 
   [S316]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k  = 18.674
     Cp = 538.5
     rho = 7817.0
   []
 
   [S316_hx]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 2.053
     Cp = 538.5
     rho = 7817.0
   []
 
   [insulation]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 0.1
     Cp = 1.2
     rho = 50.0

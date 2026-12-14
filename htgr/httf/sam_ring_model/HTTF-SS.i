@@ -487,21 +487,21 @@ n_urlr = 4
   []
 
   [graphite-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = kgraphite
     Cp = cpgraphite
     rho = rhographite
   []
 
   [GC-94F]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = kgc94
     Cp = cpgc94
     rho = rhogc94
   []
 
   [SiC-80]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = kSiC80
     Cp = cpSiC80
     rho = 2370.0 # OSU-HTTF-TECH-003-R2 Appendix

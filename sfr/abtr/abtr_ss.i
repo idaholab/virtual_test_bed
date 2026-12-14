@@ -126,7 +126,7 @@
 
 [MaterialProperties]
   [fuel-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 29.3
     Cp = 191.67
     rho = 1.4583e4
@@ -134,7 +134,7 @@
     YoungsM = 2.8E+10
   []
   [clad-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 26.3
     Cp = 638
     rho = 7.646e3
@@ -1126,17 +1126,17 @@
   []
 
   [DHX_heatremoval]
-    type = HeatExchangerHeatRemovalRate
+    type = ConjugateTransferIntegral
     block = 'DHX:primary_pipe'
     heated_perimeter = '${fparse 2.5944/250e6}'
   []
   [IHX_heatremoval]
-    type = HeatExchangerHeatRemovalRate
+    type = ConjugateTransferIntegral
     block = 'IHX:primary_pipe'
     heated_perimeter = '${fparse 558.414/250e6}'
   []
   [NaHX_heatremoval]
-    type = HeatExchangerHeatRemovalRate
+    type = ConjugateTransferIntegral
     block = 'NaHX:secondary_pipe'
     heated_perimeter = '${fparse 558.414/250e6}'
   []
