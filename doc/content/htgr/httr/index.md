@@ -25,3 +25,5 @@
 [HTTR Null-Transient Model Description](httr/httr_null_transient_model_description.md)
 
 [HTTR Model Results](httr/httr_model_results.md)
+
+[HTTR Loss-of-Forced-Cooling Transient Multiphysics Model](httr/transient.md)

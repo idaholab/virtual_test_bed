@@ -1,21 +1,17 @@
-# Na-HPMR Multiphysics Model
-
-*Contact: Yinbin Miao (ymiao.at.anl.gov)*
+# MRAD Na-HPMR Multiphysics Model
 
 *Primary Contributors: Yinbin Miao, Yan Cao, Ahmed Abdelhameed*
-
-*Model link: [HPMR Model](https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/mrad)*
 
 ## Inheritance from K-HPMR Model
 
 !alert note title=Acknowledgement
-This model is a sodium heat pipe variant of the K-HPMR model. For majority of the model description, please refer to the [K-HPMR Multiphysics Model](mrad/mrad_model.md).
+This model is a sodium heat pipe variant of the K-HPMR model. For majority of the model description, please refer to the [K-HPMR Multiphysics Model](mrad/multiphysics/mrad_model.md).
 
 The motive for developing a sodium (Na) working fluid variant of the HPMR design is to better utilize the mechanistic heat pipe model (i.e., liquid-conductance vapor-flow (LCVF) model, also known as the "vapor-only" model) in Sockeye [!citep](hansel2024liquid) to enable advanced modeling features such as the start up transient. In the meantime, the majority of the HPMR design parameters are kept the same as the K-HPMR design. The Na-HPMR design is identical to the K-HPMR design except for the heat pipe working fluid. To better fit the operating temperature range of sodium, the design temperature is increased by 100 K.
 
 ## Model Update for Na-HPMR
 
-Aside from the increased design operating temperature, the main modifications made to generate the Na-HPMR variant are related to the switch of the heat pipe working fluid from potassium to sodium and the adoption of the Sockeye LCVF heat pipe model. Additionally, the cross-section is also updated to match the replacement of the potassium working fluid with sodium. On the other hand, the Griffin and BISON models are directly inherited from the [K-HPMR model](mrad/mrad_model.md).
+Aside from the increased design operating temperature, the main modifications made to generate the Na-HPMR variant are related to the switch of the heat pipe working fluid from potassium to sodium and the adoption of the Sockeye LCVF heat pipe model. Additionally, the cross-section is also updated to match the replacement of the potassium working fluid with sodium. On the other hand, the Griffin and BISON models are directly inherited from the [K-HPMR model](mrad/multiphysics/mrad_model.md).
 
 ### Cross-Section Generation Using Serpent Code
 

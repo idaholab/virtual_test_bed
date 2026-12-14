@@ -414,6 +414,8 @@ Technical Report INL/LTD-17-43099-Revision-0, 2020
 Vincent Labouré, Javier Ortensi, Nicolas Martin, Paolo Balestra, Derek Gaston, Yinbin Miao, Gerhard Strydom, "Improved multiphysics model of the High Temperature Engineering Test Reactor for the simulation of loss-of-forced-cooling experiments", Annals of Nuclear Energy, Volume 189, 2023, 109838, ISSN 0306-4549, https://doi.org/10.1016/j.anucene.2023.109838.
 ```
 
+Yusuke Fujiwara, Minoru Goto, Kazuhiko Iigaki, Tatsuo Iyoku, Hai Quan Ho, Taiki Kawamoto, Makoto Kondo, Kazuhiko Kunitomi, Keisuke Morita, Satoru Nagasumi, Shigeaki Nakagawa, Tetsuo Nishihara, Naoki Nojiri, Masato Ono, Akio Saikusa, Nariaki Sakaba, Taiju Shibata, Yosuke Shimazaki, Atsushi Shimizu, Masayuki Shinozaki, Junya Sumita, Yukio Tachibana, Shoji Takada, Daisuke Tochio, Takahiro Uesaka, Shohei Ueta, "2 - Design of High Temperature Engineering Test Reactor (HTTR)", *High Temperature Gas-Cooled Reactors*, Volume 5, 2021, Pages 17-177, ISBN 978-0-12-821031-4, https://doi.org/10.1016/B978-0-12-821031-4.00002-6.
+
 - PBMR-400 numerical benchmark
 
 ```
