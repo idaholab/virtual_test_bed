@@ -2,7 +2,7 @@
 
 *Contact: Vasileios Kyriakopoulos, vasileios.kyriakopoulos.at.inl.gov*
 
-*Model link: [Multiple SCM assemblies in a wrapper/inter-wrapper configuration](https://github.com/idaholab/virtual_test_bed/tree/devel/sfr/subchannel/multiple_SCM_assemblies)*
+*Model link: [Multiple SCM assemblies in a wrapper/inter-wrapper configuration](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/multiple_SCM_assemblies)*
 
 !tag name=Thermal coupling of SCM assemblies
      description=Multiple SCM assemblies coupled thermally in a wrapper/inter-wrapper configuration

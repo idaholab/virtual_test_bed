@@ -2,7 +2,7 @@
 
 *Contact: Vasileios Kyriakopoulos, vasileios.kyriakopoulos.at.inl.gov*
 
-*Model link: [EBR-II SHRT Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/devel/sfr/subchannel/EBR-II)*
+*Model link: [EBR-II SHRT Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/EBR-II)*
 
 !tag name=Subchannel Model for the EBR-II SHRT-17/SHRT-45R
      description=Subchannel Model for the EBR-II Shutdown Heat Removal Tests

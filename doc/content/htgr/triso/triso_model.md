@@ -2,7 +2,7 @@
 
 *Contact: Wen Jiang, wjiang8.at.ncsu.edu*
 
-*Model link: [TRISO Bison Model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/triso_fuel)*
+*Model link: [TRISO Bison Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/triso_fuel)*
 
 !tag name=TRISO Bison Model
      description=Fuel performance studies of 1D, 2D and 3D TRISO particles using BISON

@@ -2,7 +2,7 @@
 
 *Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
 
-*Model link: [ORNL 19-Pin Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/devel/sfr/subchannel/ornl_19_pin)*
+*Model link: [ORNL 19-Pin Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/ornl_19_pin)*
 
 !tag name=Subchannel Model for the ORNL 19-Pin Benchmark
      description=Subchannel Model for the ORNL 19-Pin Benchmark

@@ -2,7 +2,7 @@
 
 *Contact: Jun Fang, fangj.at.anl.gov*
 
-*Model link: [MSFR CFD Models](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/msfr/core_cfd)*
+*Model link: [MSFR CFD Models](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/core_cfd)*
 
 !tag name=MSFR Nek5000 CFD Modeling
      description=High fidelity computational fluid dynamics model of the MSFR core using several modeling approaches, from LES to RANS

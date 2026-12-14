@@ -2,7 +2,7 @@
 
 *Contact: Zhiee Jhia Ooi, zooi@anl.gov*
 
-*Model link: [Generic PBR SAM Model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/generic-pbr)*
+*Model link: [Generic PBR SAM Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/generic-pbr)*
 
 !tag name=SAM Generic PBR Model
      description=Load follow simulation of a generic PBR core using SAM to solve thermal hydraulics and thermal conduction

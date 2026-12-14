@@ -12,13 +12,13 @@ The `equation_type` is set to transient, and the `diff` sub-block has the follow
 additional parameters:
 
 `fission_source_aux = true`, this adds the prompt fission source and DNPs as
-auxiliary variables.\\ 
+auxiliary variables.\\
 `assemble_delay_jacobian = true`, tells Griffin to include the delayed term when
-assembling the Jacobian.\\ 
+assembling the Jacobian.\\
 `linear_fsrc_in_time = true`, uses linear interpolation between the current
-and old fission sources to evaluate delayed neutron precursors (DNPs).\\ 
+and old fission sources to evaluate delayed neutron precursors (DNPs).\\
 `dnp_integration_scheme = backward-Euler`, use the backward-Euler method for
-solving the DNP equations.\\ 
+solving the DNP equations.\\
 `initialize_iqs_adjoint_flux = true`, provides constant adjoint fluxes
 as the weighting functions for IQS.
 
@@ -32,9 +32,9 @@ confirm the steady-state solution and to generate PKE parameters.
 
 Some notable additional parameters are:
 
-`do_iqs_transient = true`, this selects the IQS time integration scheme.\\ 
-`pke_param_csv = true`, this outputs a `csv` file with PKE parameters.\\ 
-`add_periods_in_outputs = true`, this prints reactor asymptotic and measured period.\\ 
+`do_iqs_transient = true`, this selects the IQS time integration scheme.\\
+`pke_param_csv = true`, this outputs a `csv` file with PKE parameters.\\
+`add_periods_in_outputs = true`, this prints reactor asymptotic and measured period.\\
 `snesmf_reuse_base = false`, this specifies that the matrix-free Jacobian
 approximation should not reuse the previous function evaluation.
 
@@ -51,7 +51,7 @@ griffin-opt -i xe100_null.i
 
 ```
 
-\\ 
+\\
 
 ### Links
 
@@ -65,4 +65,4 @@ griffin-opt -i xe100_null.i
 
 [Griffin Open Xe-100 results](open-xe100/open-xe100_results.md)
 
-[Griffin Open Xe-100 model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/open-xe100)
+[Griffin Open Xe-100 model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/open-xe100)

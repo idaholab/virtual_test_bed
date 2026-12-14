@@ -2,7 +2,7 @@
 
 *Contact: Jun Fang, fangj.at.anl.gov*
 
-*Model link: [MSRE Lower Plenum CFD Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/msre/lp_cfd)*
+*Model link: [MSRE Lower Plenum CFD Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/lp_cfd)*
 
 !tag name=Molten Salt Reactor Experiment nekRS Model
      description=High fidelity computational fluid dynamics model of the MSRE lower plenum using NekRS using LES

@@ -19,7 +19,7 @@
 !vtb_model_summary
   contact_names=Olin Calvin
   contact_emails=olin.calvin@inl.gov
-  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/gHPMR
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/gHPMR
 
 !vtb_model_nav
     [Reactor Description](gHPMR/gHPMR_reactor_description.md)

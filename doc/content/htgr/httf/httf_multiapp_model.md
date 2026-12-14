@@ -2,7 +2,7 @@
 
 *Contact: Thomas Freyman, Lise Charlot (lcharlot.at.sawtoothsim.com), Joshua Hansel (joshua.hansel.at.inl.gov)*
 
-*Model link: [HTTF MultiApp Model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/httf)*
+*Model link: [HTTF MultiApp Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httf)*
 
 !tag name=HTTF Core Model
      description=Multiphysics simulation of the HTTF core using a 3D homogenized approach

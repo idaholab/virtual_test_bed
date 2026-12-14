@@ -2,7 +2,7 @@
 
 *Contact: Mahmoud Eltawila (tawila@illinois.edu), Pierre-Clément Simon (pierreclement.simon@inl.gov)*
 
-*Model link: [CAD Multiphysics example workflow](https://github.com/idaholab/salamander/tree/devel/test/tests/neutronics/cad_workflow)*
+*Model link: [CAD Multiphysics example workflow](https://github.com/idaholab/salamander/tree/main/test/tests/neutronics/cad_workflow)*
 
 *Documentation link: [CAD Multiphysics example workflow](https://salamander.inl.gov/verification_validation_examples/cad_workflow/cad_workflow.html)*
 

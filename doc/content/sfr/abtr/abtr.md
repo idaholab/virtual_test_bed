@@ -2,7 +2,7 @@
 
 *Contact: Rui Hu, rhu.at.anl.gov*
 
-*Model link: [ABTR Model](https://github.com/idaholab/virtual_test_bed/tree/devel/sfr/abtr)*
+*Model link: [ABTR Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/abtr)*
 
 !tag name=Advanced Burner Test Reactor Loss of Flow Accident
      description=Thermal hydraulics simulation of a loss of flow accident in the Advanced Burner Test Reactor

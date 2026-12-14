@@ -2,7 +2,7 @@
 
 *Contacts: Donny Hartanto (hartantod.at.ornl.gov), Yan Cao  (ycao.at.anl.gov)*, Eva Davidson (davidsonee.at.ornl.gov), Emily Shemon (eshemon.at.anl.gov)*
 
-*Model link: [SEFOR](https://github.com/idaholab/virtual_test_bed/tree/devel/sfr/sefor)*
+*Model link: [SEFOR](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/sefor)*
 
 !tag name=Southwest Experimental Fast Oxide Reactor (SEFOR)
      description=Simulation of SEFOR core I-E and core I-I isothermal experiments using the NEAMS tools

@@ -4,7 +4,7 @@
 
 *This model also includes contributions by Guillaume Giudicelli (INL), Daniel Levario (UNM), Kyle Gamble (INL) and Koroush Shirvan (MIT)*
 
-*Model link: [Metallic HCF BISON Model](https://github.com/idaholab/virtual_test_bed/tree/devel/lwr/hcf)*
+*Model link: [Metallic HCF BISON Model](https://github.com/idaholab/virtual_test_bed/tree/main/lwr/hcf)*
 
 ## High Level Summary of Model
 

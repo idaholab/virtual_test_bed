@@ -2,7 +2,7 @@
 
 *Contact: Robby Kile, Robert.Kile@inl.gov*
 
-*Model link: [HTTR Transient Multiphysics](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/httr/lofc_transient)*
+*Model link: [HTTR Transient Multiphysics](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr/lofc_transient)*
 
 !tag name=High Temperature Engineering Test Reactor Transient Multiphysics Model
      description=Loss-of-forced-cooling simulation of HTTR coupling point kinetics, full-core porous-media thermal hydraulics, and heterogeneous fuel heat transfer
@@ -438,17 +438,17 @@ The unaltered block is below. '${mdot}' is a constant inlet mass flow rate defin
 
 ### Cross-Section and Decay-Library Files id=xsdt
 
-The Xenon decay transmutation and cross section benchmark libraries, `XE135_Benchmark_DT.xml` and `XE135_Benchmark_XS.xml`, are located in the [supporting files directory](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/httr/lofc_transient/supporting_files).
+The Xenon decay transmutation and cross section benchmark libraries, `XE135_Benchmark_DT.xml` and `XE135_Benchmark_XS.xml`, are located in the [supporting files directory](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr/lofc_transient/supporting_files).
 
 ### Mesh Files
 
-The tracked proxy mesh, `ProxyMesh.e`, is located in the [supporting-files directory](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/httr/lofc_transient/supporting_files). The fuel-pin mesh, `compact_mesh_in.e`, is generated locally from `compact_mesh.i` and is intentionally not tracked.
+The tracked proxy mesh, `ProxyMesh.e`, is located in the [supporting-files directory](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr/lofc_transient/supporting_files). The fuel-pin mesh, `compact_mesh_in.e`, is generated locally from `compact_mesh.i` and is intentionally not tracked.
 
 ### Input Files
 
-Nine of the ten simulation input files are located in the [case directory](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/httr/lofc_transient/case).
+Nine of the ten simulation input files are located in the [case directory](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr/lofc_transient/case).
 
-The remaining input file, `compact_mesh.i`, generates the fuel-pin mesh and is located in the [supporting files directory](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/httr/lofc_transient/supporting_files).
+The remaining input file, `compact_mesh.i`, generates the fuel-pin mesh and is located in the [supporting files directory](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr/lofc_transient/supporting_files).
 
 #### Steady-State Model Input Files
 

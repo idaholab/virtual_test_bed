@@ -20,7 +20,7 @@
 !vtb_model_summary
   contact_names=Zachary Prince;Yaqi Wang
   contact_emails=zachary.prince@inl.gov;yaqi.wang@inl.gov
-  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/drum_rotation
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/drum_rotation
 
 ## Reactor Description
 

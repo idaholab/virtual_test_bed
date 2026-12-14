@@ -2,7 +2,7 @@
 
 *Contact: Pierre-Clement Simon (pierreclement.simon.at.inl.gov), Masashi Shimada (masashi.shimada.at.inl.gov)*
 
-*Model link: [Divertor Monoblock](https://github.com/idaholab/virtual_test_bed/tree/devel/fusion/mcf/divertor_monoblock)*
+*Model link: [Divertor Monoblock](https://github.com/idaholab/virtual_test_bed/tree/main/fusion/mcf/divertor_monoblock)*
 
 !tag name=Divertor Monoblock
      image=https://mooseframework.inl.gov/virtual_test_bed/media/fusion/mcf/divertor_monoblock/divertor_monoblock_mesh.png

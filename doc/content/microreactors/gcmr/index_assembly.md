@@ -17,7 +17,7 @@
 !vtb_model_summary
   contact_names=Yinbin Miao;Nicolas Stauff
   contact_emails=ymiao@anl.gov;nstauff@anl.gov
-  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/gcmr/assembly
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/gcmr/assembly
 
 !vtb_model_nav
     [Assembly Design](gcmr/GCMR_Assembly_Model_Description.md)

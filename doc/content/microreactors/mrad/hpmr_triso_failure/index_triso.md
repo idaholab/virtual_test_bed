@@ -18,7 +18,7 @@
 !vtb_model_summary
   contact_names=Soon Lee
   contact_emails=soon.lee@anl.gov
-  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/mrad/triso_failure
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/mrad/triso_failure
 
 !vtb_model_nav
     [Problem Description](mrad/hpmr_triso_failure/problem_description.md)

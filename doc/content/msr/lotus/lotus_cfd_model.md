@@ -2,7 +2,7 @@
 
 *Contact: Jun Fang, fangj.at.anl.gov*
 
-*Model link: [LMCR nekRS LES Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/lotus/les)*
+*Model link: [LMCR nekRS LES Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/lotus/les)*
 
 !tag name=LMCR Primary Loop nekRS LES Model
      description=High-fidelity large-eddy simulation model of the LMCR primary loop using nekRS
@@ -79,7 +79,7 @@ The LES model uses the incompressible, constant-property form of the Navier-Stok
 
 where $u_i$ is velocity, $p$ is pressure, $\nu$ is kinematic viscosity, and $f_i$ is the user-defined momentum source used to drive the loop. The checked-in case disables the scalar temperature solve because this stage of the benchmark is focused on hydrodynamic mixing, residence-time behavior, and velocity-field statistics.
 
-The high-fidelity workflow uses lower-order transients to develop a turbulent initial condition before restarting at higher polynomial order (or higher resolution) for the production averaging run. Here, "production averaging" refers to the stage where, after initial numerical transients have washed out and the flow has reached a statistically stationary turbulent state, the simulation is continued over an extended physical duration to compute time-averaged statistics (such as mean velocity fields and turbulent fluctuations) used for engineering calibration and benchmarking. In the documented analysis, initial transients were developed with $P=5$, while the final LES statistics targeting $Re \approx 10{,}742$ used $P=7$ for improved turbulent-scale resolution. 
+The high-fidelity workflow uses lower-order transients to develop a turbulent initial condition before restarting at higher polynomial order (or higher resolution) for the production averaging run. Here, "production averaging" refers to the stage where, after initial numerical transients have washed out and the flow has reached a statistically stationary turbulent state, the simulation is continued over an extended physical duration to compute time-averaged statistics (such as mean velocity fields and turbulent fluctuations) used for engineering calibration and benchmarking. In the documented analysis, initial transients were developed with $P=5$, while the final LES statistics targeting $Re \approx 10{,}742$ used $P=7$ for improved turbulent-scale resolution.
 
 ## Case Setup
 

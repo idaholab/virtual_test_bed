@@ -2,7 +2,7 @@
 
 *Contact: Guillaume Giudicelli, guillaume.giudicelli.at.inl.gov*
 
-*Model link: [FHR Plant Model](https://github.com/idaholab/virtual_test_bed/tree/devel/pbfhr/mark1/plant)*
+*Model link: [FHR Plant Model](https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/plant)*
 
 !tag name=FHR Plant Model
      description=Steady state multiphysics model of the Mk1-FHR using Griffin and Pronghorn in 2D-RZ geometry

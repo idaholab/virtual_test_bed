@@ -19,7 +19,7 @@
 !vtb_model_summary
   contact_names=Lise Charlot;Joshua Hansel
   contact_emails=lcharlot@sawtoothsim.com;joshua.hansel@inl.gov
-  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/gcmr/balance_of_plant
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/gcmr/balance_of_plant
 
 !vtb_model_nav
     [System Description](gcmr/BOP_system_description.md)

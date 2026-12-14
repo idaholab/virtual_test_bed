@@ -24,7 +24,7 @@ each field according to the new model:
 Follow this with the `!vtb_model_summary` command; remove the following example from the code block and edit:
 
 ```
-!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/<reactor_type>/<model_directory>
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/<reactor_type>/<model_directory>
                    contact_names=Model Developer;Second Developer
                    contact_emails=model_developer@institute.com;second_developer@institute.com
                    vv_summary=Verified against the analytical solution in [the verification page](index.md);

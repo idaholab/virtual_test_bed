@@ -2,7 +2,7 @@
 
 *Contact: Ryan Stewart, ryan.stewart@inl.gov*
 
-*Model link: [Open Xe-100 Model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/open-xe100)*
+*Model link: [Open Xe-100 Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/open-xe100)*
 
 !tag name=Griffin Open Xe-100 Model
      description=Generation of local reactivity coefficients using IQS method in Griffin.

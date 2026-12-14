@@ -2,7 +2,7 @@
 
 *Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
 
-*Model link: [Griffin-Pronghorn Steady-State Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/msfr/steady)*
+*Model link: [Griffin-Pronghorn Steady-State Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/steady)*
 
 !tag name=MSFR Griffin-Pronghorn Steady State Model
      description=Steady state multiphysics model of the MSFR core in 2D-RZ geometry

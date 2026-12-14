@@ -2,7 +2,7 @@
 
 *Contact: April Novak, anovak.at.anl.gov*
 
-*Model link: [FHR Bypass Flow Reflector Model](https://github.com/idaholab/virtual_test_bed/tree/devel/pbfhr/mark1/reflector)*
+*Model link: [FHR Bypass Flow Reflector Model](https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/reflector)*
 
 !tag name=FHR Bypass Flow Reflector Model
      description=High fidelity study of the reflector bypass flow in fluoride salt cooled reactor using computational fluid dynamics and thermo-mechanics

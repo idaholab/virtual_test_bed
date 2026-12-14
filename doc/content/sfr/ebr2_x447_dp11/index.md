@@ -4,7 +4,7 @@
 
 *Primary Contributors: Yinbin Miao, Aaron Oaks, Shipeng Shu, Abdellatif Yacout*
 
-*Model link: [X447_DP11](https://github.com/idaholab/virtual_test_bed/tree/devel/sfr/ebr2_x447_dp11)*
+*Model link: [X447_DP11](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/ebr2_x447_dp11)*
 
 !tag name=Metallic Fuel Performance
   image=https://mooseframework.inl.gov/virtual_test_bed/media/ebr2_x447_dp11/fcci_dp11.png
