@@ -22,7 +22,7 @@ Unlike other metallic fuel pins irradiated during the [!ac](IFR) program, all th
 
 ## Pin Design Data 
 
-The fuel pin design data of DP11 are provided as a CSV file with the same format as the pin design data file available in [!ac](FIPD). Note that the pin design data items that are not used by BISON or not openly available have been removed. This CSV file that contains the essential pin design data for Pin DP11 is read by BISON's [`FIPDRodletMeshGenerator`](https://mooseframework.inl.gov/bison/source/meshgenerators/FIPDRodletMeshGenerator.html) to generate the axisymmetric 2D mesh as well as the corresponding `MeshMetaData`.
+The fuel pin design data of DP11 are provided as a CSV file with the same legacy format as the pin design legacy data file available in [!ac](FIPD). Note that the pin design data items that are not used by BISON or not openly available have been removed. This CSV file that contains the essential pin design data for Pin DP11 is read by BISON's [`FIPDRodletMeshGenerator`](https://mooseframework.inl.gov/bison/source/meshgenerators/FIPDRodletMeshGenerator.html) to generate the axisymmetric 2D mesh as well as the corresponding `MeshMetaData`.
 
 ## Operating Conditions and Irradiation History
 
@@ -50,7 +50,7 @@ The main focus of this VTB model is the consequences of cladding degradation due
 
 The cladding strain profile based on profilometry measurement is provided in a single CSV file for Pin DP11. The data can be loaded by [`FIPDAxialPIEComparison`](https://mooseframework.inl.gov/bison/source/vectorpostprocessors/FIPDAxialPIEComparison.html) to be directly compared with the BISON predictions.
 
-In addition to the cladding deformation information, additional relevant information is revealed by other [!ac](PIE) approaches. Fission gas analysis of an irradiated pin shows the percentage of fission gas generated within the fuel is released into the plenum. The [!ac](NRAD) can be used to measure the axial growth of the fuel slug. More importantly, the irradiated pin is sectioned at several axial positions of interest. The cross sections are then polished and etched for metallography, which can be used to measure the wastage thickness of both [!ac](FCCI) and [!ac](CCCI). All of the aforementioned [!ac](PIE) data, which are also available in [!ac](FIPD), are also used as reference in this VTB model.
+In addition to the cladding deformation information, additional relevant information is revealed by other [!ac](PIE) approaches. Fission gas analysis of an irradiated pin shows the percentage of fission gas generated within the fuel that is released into the plenum. The [!ac](NRAD) can be used to measure the axial growth of the fuel slug. More importantly, the irradiated pin is sectioned at several axial positions of interest. The cross sections are then polished and etched for metallography, which can be used to measure the wastage thickness of both [!ac](FCCI) and [!ac](CCCI). All of the aforementioned [!ac](PIE) data, which are also available in [!ac](FIPD), are also used as reference in this VTB model.
 
 !style halign=right
 [Go to +Next Section: Fuel Performance Models+](/dp11_models.md)

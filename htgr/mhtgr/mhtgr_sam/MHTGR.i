@@ -323,6 +323,8 @@ core_init_v = -30.0 # Core is oriented in +z, flow is in -z direction
   global_init_T = ${Ts_1}
   Tsolid_sf = 1e-4
   scaling_factor_var = '1 1e-3 1e-6'
+  # spatial functions of the components are written in each component's local frame
+  use_legacy_reference_frame = true
 []
 
 [EOS]
@@ -8782,7 +8784,7 @@ core_init_v = -30.0 # Core is oriented in +z, flow is in -z direction
   nl_abs_tol = 1e-5
   nl_max_its = 15
 
-  l_tol = 1e-4
+  l_tol = 1e-5
   l_max_its = 100
 
   [Quadrature]

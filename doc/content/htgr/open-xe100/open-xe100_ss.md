@@ -76,7 +76,7 @@ and has the following parameters:
 
 ### Materials
 
-Sub-blocks for eachgroup cross section region/material (fuel, reflector, cavity)
+Sub-blocks for each group cross section region/material (fuel, reflector, cavity)
 are declared here. Each is of type `CoupledFeedbackMatIDNeutronicsMaterial` which
 uses coupled variables to interpolate tabulated cross sections provided in the
 ISOXML file. The sub-blocks have the following additional parameters:

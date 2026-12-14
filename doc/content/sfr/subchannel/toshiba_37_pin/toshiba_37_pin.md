@@ -146,7 +146,7 @@ An example flow distribution for the high flow-rate case is depicted in [3Dres].
 The figures have been scaled by 0.25 in the axial direction.
 As graphically observed, a flat temperature profile is obtained in the bulk of the fuel assembly.
 In this experiment, the ratio of gap-distance to pitch produces a significantly larger mass flow in the outer subchannels as observed in Figure 2a.
-This causes the outer subchannnels to be significantly colder than the center ones.
+This causes the outer subchannels to be significantly colder than the center ones.
 Thus, the expected temperature distribution is flat in the central region of the assembly with sharp drops next to the wrapper.
 Finally, it can be observed in Figures 2a and 2b that due to the significant difference between flow rates at the outer and center subchannel, there is a considerable flow development length in the entry to the fuel assembly.
 Inlet velocity conditions were unclear in the experiment report [!citep](namekawa1984buoyancy) and, hence, uniform mass flow at the inlet was assumed.

@@ -13,8 +13,8 @@
            simulation_type:neutronics
            transient:steady_state
            codes_used:OpenMC;MCNP
-           open_source:true
-           computing_needs:workstation
+           open_source:fully
+           computing_needs:Workstation
            fiscal_year:2025
            institution:INL
            sponsor:NRIC

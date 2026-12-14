@@ -112,10 +112,10 @@ Lastly, the core mesh is merged with the control drum and reflector meshes to ge
 
 ## Extrusion to 3D Specifications
 
-The spacial discretization specifications are summarized below.
+The spatial discretization specifications are summarized below.
 
 !table id=table-floating caption=The 2D mesh can be extruded to form a 3D mesh. Table 1 summarizes the extrusion specifications in the gHPMR model, from [!cite](gHPMR_main).
-| Spacial Discretization                          | Value                              |
+| Spatial Discretization                          | Value                              |
 |:------------------------------------------------|:-----------------------------------|
 | Number of Axial Elements in Evaporator Section  | 18                                 |
 | Number of Axial Elements in Adiabatic Section   | 4                                  |

@@ -54,7 +54,7 @@ Boundary conditions were placed on heat conduction using various coolant tempera
 `CoupledConvectiveHeatFluxBC` were used to place Robin boundary conditions on surfaces across the 3-D mesh allowing for a coupling
 of the convection-diffusion boundaries.
 
-Individual electric heaters were not modeled in this analysis, instead the experimentally recorded power supplied by each
+Individual electric heaters were not modeled in this analysis; instead, the experimentally recorded power supplied by each
 heater bank was input into the model with a heat flux. Total heater bank output was divided by the number of heating
 elements in each bank, and then divided by the surface area of the core block each element was exposed to. This resulted in a heat
 flux supplied to the HTTF by each individual heater during the transient. A `ParsedFunction` was used to specify the axial length
@@ -134,5 +134,5 @@ to be saved and transferred to the coolant and bypass channels to use as the inl
 are sub apps, the outlet temperature of the upcomer had to be recorded as a `Postprocessor` within the `upcomer.i` file. This value
 was then passed "upwards" to the main app with the block titled `upcomer_outlet_temp`. The block then stores the value in a separate
 `Postprocessor` in the main app. Finally, the transfer block `upcomer_to_relap` sends the newly formed main app `Postprocessor` to the
-`relap` sub app. To ensure this method works, `RCCS` is specified before `relap` in the `MultiApps`so it is solved first, and the
+`relap` sub app. To ensure this method works, `RCCS` is specified before `relap` in the `MultiApps` so it is solved first, and the
 variable can be passed properly.

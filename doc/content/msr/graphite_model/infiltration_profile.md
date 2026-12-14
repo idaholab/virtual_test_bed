@@ -52,7 +52,7 @@ This block defines the terms in the partial differential equations for the physi
 
 ### `AuxKernels`
 
-This block defines the models that compute the values stored in the AuxVariables that were previously defined. In this case, these are objects that binarizes the diffused variable.
+This block defines the models that compute the values stored in the AuxVariables that were previously defined. In this case, these are objects that binarize the diffused variable.
 
 !listing msr/graphite_model/infiltration/1_create_infiltration_profile/2D/2D_CreateInfiltrationProfile.i  block=AuxKernels
 
@@ -64,7 +64,7 @@ This block defines the custom objects that perform specific tasks within the MOO
 
 ### `Postprocessors`
 
- This block is used to defined to calculate specific items of interest to the user. In this case, the infiltration amount is calculated and printed to the screen as well as output to a CSV file.
+ This block is used to calculate specific items of interest to the user. In this case, the infiltration amount is calculated and printed to the screen as well as output to a CSV file.
 
 !listing msr/graphite_model/infiltration/1_create_infiltration_profile/2D/2D_CreateInfiltrationProfile.i  block=Postprocessors
 

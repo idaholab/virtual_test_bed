@@ -99,7 +99,7 @@ The variables are created by the `Physics/NavierStokes/Flow/flow` syntax.
 
 ### `AuxVariables`
 
-To implement the mixing-length turbulence model, a `mixing_length` auxillary variable needs to be included.
+To implement the mixing-length turbulence model, a `mixing_length` auxiliary variable needs to be included.
 
 The mixing length variable is created by the `Physics/NavierStokes/Turbulence/mixing_length` syntax.
 

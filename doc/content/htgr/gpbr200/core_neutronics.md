@@ -98,7 +98,7 @@ direction of pebble flow within the streamline, flowing from the smallest ID
 The `AuxVariables` in this input define the solid temperature distribution in
 the core and the porosity of the pebble-bed core. The solid temperature,
 `T_solid`, is used by Griffin's material system to interpolate cross sections
-based on the current state of the reactor. Without coupling, this variables is
+based on the current state of the reactor. Without coupling, this variable is
 arguably unnecessary; however, when coupling later, this temperature will be
 filled by the thermal hydraulics simulation. The `porosity` is also used by
 Griffin's material system to appropriately compute nuclide concentrations for

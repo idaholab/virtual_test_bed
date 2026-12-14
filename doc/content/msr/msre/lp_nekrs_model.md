@@ -77,7 +77,7 @@ Regarding the nekRS case files, there are four basic files:
 There are also supportive scripts in the case folder. +linearize_bad_elements.f+ and +BAD_ELEMENTS+ are used to fix the mesh cells that potentially have negative Jacobian values from the quadratic tet-to-hex conversion.
 
 Now let's first explore the key case file +msre.usr+. The sideset ids contained in the mesh file are  translated into nekRS boundary condition information in +usrdat2+ block.
-It is preferred to conduct nekRS CFD simulations in a non-dimensional manner. Thus, we also did the geometry rescaling here such that the reference length, which is the donwcomer annulus thickness, is 1.0.
+It is preferred to conduct nekRS CFD simulations in a non-dimensional manner. Thus, we also did the geometry rescaling here such that the reference length, which is the downcomer annulus thickness, is 1.0.
 
 !listing msr/msre/lp_cfd/msre.usr start=subroutine usrdat2() end=subroutine usrdat3 include-end=False
 
@@ -85,7 +85,7 @@ The fixes to the possible negative Jacobian errors in mesh file is called in +us
 
 !listing msr/msre/lp_cfd/msre.usr start=subroutine usrdat end=subroutine usrdat2() include-end=False
 
-The intended LES simulations can be readily configured in the simulation input file +msre.par+ using the code snippet below. For more information on Nek5000/nekRS LES filtering, interested readers are referred to [Nek5000 turtorial](https://nek5000.github.io/NekDoc/problem_setup/filter.html).
+The intended LES simulations can be readily configured in the simulation input file +msre.par+ using the code snippet below. For more information on Nek5000/nekRS LES filtering, interested readers are referred to [Nek5000 tutorial](https://nek5000.github.io/NekDoc/problem_setup/filter.html).
 
 ```language=bash
 regularization = hpfrt + nModes=1 + scalingCoeff=10
@@ -93,7 +93,7 @@ subCyclingSteps = 2
 
 ```
 
-To maintain a balance between numerical stability and simulation efficiency, a variable time step sizing is implemented. The simulation utilizes an Operator-Integration-Factor Splitting (OIFS) scheme to mitigate the CFL restrictions arising from the small-size mesh cells resulting that are created by unstructured meshing and tet-to-hex conversion. A minimum time step of $2.0e-5$ is specified with the target CFL number at around 3.0.
+To maintain a balance between numerical stability and simulation efficiency, a variable time step sizing is implemented. The simulation utilizes an Operator-Integration-Factor Splitting (OIFS) scheme to mitigate the CFL restrictions arising from the small-size mesh cells that are created by unstructured meshing and tet-to-hex conversion. A minimum time step of $2.0e-5$ is specified with the target CFL number at around 3.0.
 
 ```language=bash
 dt = targetCFL=3 + initial=2e-5
@@ -104,7 +104,7 @@ A constant inflow velocity is given to the downcomer annulus surface.
 
 !listing msr/msre/lp_cfd/msre.oudf start=void velocityDirichletConditions(bcData *bc) end=void pressureDirichletConditions(bcData *bc) include-end=False
 
-Time averaged statitics is collected using the following lines in +msre.udf+
+Time averaged statistics is collected using the following lines in +msre.udf+
 
 ```language=bash
   5 #include "plugins/tavg.hpp"

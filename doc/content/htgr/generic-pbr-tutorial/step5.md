@@ -2,12 +2,12 @@
 
 Step 5 makes the following changes to the model:
 
-- Bottom and side/top reflector are added. The reflectors differ in their porosity. The side reflector has a porosity of 0 and thus no flow through it, while the bottom reflector has a porosity of 0.4 and has flow going thorugh it. These two reflectors are made up of graphite (see objects added in the `Materials` section).
+- Bottom and side/top reflector are added. The reflectors differ in their porosity. The side reflector has a porosity of 0 and thus no flow through it, while the bottom reflector has a porosity of 0.4 and has flow going through it. These two reflectors are made up of graphite (see objects added in the `Materials` section).
 - Dimensions of the core, inlet temperature, mass flow rate, and material properties are changed to prototypical values.
 
 ## Parameters
 
-The inlet temperature is changed to $533.25$ K and the mass flow rate is changed to $64.3$ kg/s. These changes are are made by modifying the header of the file:
+The inlet temperature is changed to $533.25$ K and the mass flow rate is changed to $64.3$ kg/s. These changes are made by modifying the header of the file:
 
 !listing htgr/generic-pbr-tutorial/step5.i start=bed_radius end=Mesh
 
@@ -118,7 +118,7 @@ The heat transfer coefficient in the bottom reflector is (somewhat arbitrarily)
 set to $2 \times 10^4$ W/m$^3$-K.
 
 For the pressure drop in the bottom reflector, we assume that the bottom
-reflector is made up of pipes if diameter $0.1$ m. The pressure drop in these
+reflector is made up of pipes of diameter $0.1$ m. The pressure drop in these
 pipes is estimated using the Churchill correlation that is available in Pronghorn via the `FunctorChurchillDragCoefficients` object:
 
 !listing htgr/generic-pbr-tutorial/step5.i block=drag_bottom_reflector
@@ -141,7 +141,7 @@ The appropriate way to get an average outlet temperature is to weight it by the 
 
 !listing htgr/generic-pbr-tutorial/step5.i block=mass_flux_weighted_Tf_out
 
-It works very similar to the already discussed `VolumetricFlowRate` postprocessor objects that are used to compute mass flow rate and enthalpy flow rates.
+It works very similarly to the already discussed `VolumetricFlowRate` postprocessor objects that are used to compute mass flow rate and enthalpy flow rates.
 We obtain an average outlet temperature of $1132$ K corresponding to a temperature rise of $600$ K which is almost identical to the expected value.
 
 ## Execution

@@ -74,7 +74,7 @@ Starting from the equilibrium full-power state, the control rods are instantaneo
 
 ### Power Response
 
-[cr_fp_pow] shows the reactor power evolution following the control rod insertion. The large negative reactivity insertion from the rods causes an immediate power drop. Due to the significant negative reactivity introduced, the temperature feedback effects are not sufficient to stabilize the reactor at an reduced power level, so the power drops to a marginal level monotonically without any oscillations or plateaus.
+[cr_fp_pow] shows the reactor power evolution following the control rod insertion. The large negative reactivity insertion from the rods causes an immediate power drop. Due to the significant negative reactivity introduced, the temperature feedback effects are not sufficient to stabilize the reactor at a reduced power level, so the power drops to a marginal level monotonically without any oscillations or plateaus.
 
 !media media/gcmr/FCMP/cr_fp_pow.png
       id=cr_fp_pow

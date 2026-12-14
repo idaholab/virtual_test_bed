@@ -158,7 +158,7 @@ For example, we first define a few PETSc options.
 The maximum number of inner iterations is set with
 [!style color=red](l_max_its) which is advised for a large number
 of energy groups (26 in this case).
-The initial free power iteration facilitate the elimination of higher order modes before
+The initial free power iteration facilitates the elimination of higher order modes before
 using a Newton-like method.
 We set the number of [!style color=red](free_power_iterations) to 2.
 

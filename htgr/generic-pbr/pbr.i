@@ -392,6 +392,8 @@ F5_R4_ratio = '${fparse (4.0 * pi * 0.03^2) * n_pebbles_5 / (2 * pi * 1.2 * 8.93
   global_init_T = 533
   Tsolid_sf = 1e-3
   p_order = 2
+  # spatial functions of the components are written in each component's local frame
+  use_legacy_reference_frame = true
 []
 [Functions]
   [time_step]

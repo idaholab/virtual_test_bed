@@ -16,12 +16,12 @@ The power gain in the reactor with the varying power can be calculated as a func
 \end{equation}
 
 There are two coupled inputs for this stage.
-The first performs the neutronics calculations and the second performs the Navier-Stocks solution.
-The sinusoidal power behavior modeling is defined in the neutronics input as a function within the ```Functions``` module within the Navier-Stocks input.
+The first performs the neutronics calculations and the second performs the Navier-Stokes solution.
+The sinusoidal power behavior modeling is defined in the neutronics input as a function within the ```Functions``` module within the Navier-Stokes input.
 
 !listing msr/cnrs/s21/cnrs_s21_ns_flow.i block=Functions
 
-For each frequency, 10 cycles are ran to obtain the asymptotic power wave.
+For each frequency, 10 cycles are run to obtain the asymptotic power wave.
 The last three cycles are used to obtain the power gain and phase shift.
 The problem is set to transient and the time step size is set inversely proportional to the frequency.
 This is requested in the ```Executioner``` block in the neutronics input as
@@ -45,7 +45,7 @@ the problem is defined as follows
 ## Results
 
 The results for this exercise report the power gain and the phase shift as a function of the frequency as defined above.
-The power gain decreases with increases the frequency, and the phase shift approaches 90 degrees with increasing the frequency.
+The power gain decreases with increasing frequency, and the phase shift approaches 90 degrees with increasing frequency.
 These results are displayed in [step21_result]
 
 !media media/msr/cnrs/PowerGain_PhaseShift.png

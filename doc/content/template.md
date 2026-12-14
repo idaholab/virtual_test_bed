@@ -1,11 +1,10 @@
 # Model Name
 
-*Contact: Model Developer, model_developer.at.institute.com (contact email)*
+Start each page with the `!tag` command; remove the following example from the code block, and edit
+each field according to the new model:
 
-*Model link: [Model Name](hyperlink)*
-
-!devel! example caption=Example of a page tag for the automated model indexing (remove # before tag)
-#!tag name=model_name
+```
+!tag name=model_name
       description=<Short blurb describing the model>
       image=<Link to the image on the online website. See other model documentation pages for examples>
       pairs=reactor_type:MSR/FHR/SFR/...
@@ -13,14 +12,57 @@
                        geometry:<reactor part being simulated>
                        simulation_type:<type of simulation>
                        input_features:<specific features in use>
-                       transient:steady/transient/startup/RIA/...
+                       transient:steady_state/startup/RIA/...
                        codes_used:BlueCrab;Griffin;Pronghorn;MOOSE_NavierStokes;...
                        open_source:partially/fully
                        computing_needs:Workstation/HPC
                        fiscal_year:2024
                        institution:ANL/INL/...
                        sponsor:NRC/NEAMS/NEUP/...
-!devel-end!
+```
+
+Follow this with the `!vtb_model_summary` command; remove the following example from the code block and edit:
+
+```
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/<reactor_type>/<model_directory>
+                   contact_names=Model Developer;Second Developer
+                   contact_emails=model_developer@institute.com;second_developer@institute.com
+                   vv_summary=Verified against the analytical solution in [the verification page](index.md);
+                              Validated against the experimental data of [!citep](Hu2017)
+```
+
+This has the following parameters:
+
+- `contact_names` and `contact_emails` (required): contact names and email addresses for the model, separated with `;`.
+- `github_url` (optional): GitHub URL for the model directory.
+- `vv_summary` (optional): list of verification and validation (V&V) efforts that have been performed
+  on the model and documented. Items are separated with `;`. If not provided, a default message
+  is printed declaring a lack of documented V&V.
+
+Do not use quotes in any of the values, even if spaces are used (such as in author names and V&V items).
+
+### Models with multiple pages style=font-size:125%
+
+If the model is documented on several pages, the pages are listed on the home page of the model, with
+the `!vtb_model_nav` command, placed after `!vtb_model_summary`. The command is followed by the
+pages of the model, one per line and indented, in the order in which they are to be read:
+
+```
+!vtb_model_nav
+    <model_directory>/model_description.md
+    <model_directory>/results.md
+```
+
+This creates a "Contents" section on the home page, with a link to each page, titled with the first
+heading of the page. It also adds navigation buttons to each of the listed pages:
+
+- below the title of the page, "Model Home" and "Previous", which links to the page before it in the list
+  (not shown on the first page);
+- at the end of the page, before the references, "Model Home" and "Next", which links to the page after it
+  (not shown on the last page).
+
+The pages themselves do not need any command, but they must start with a heading (`# Title`), which is
+used for the title in the buttons. A page can only be listed on the home page of one model.
 
 ## High Level Summary of Model
 

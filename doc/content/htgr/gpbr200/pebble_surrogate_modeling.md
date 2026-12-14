@@ -37,7 +37,7 @@ where $\hat{f}$ is a generic functional form of the surrogate.
 
 The MOOSE stochastic tools module (STM) provides the `Surrogate` system, which
 allows training and evaluation of such surrogates [!citep](Slaughter2023). The remainder of this
-exposition will detail how use the STM to produce training data from the pebble
+exposition will detail how to use the STM to produce training data from the pebble
 heat conduction model, train a simple (but effective) surrogate model, and how
 to utilize the surrogate in the multiphysics simulation.
 
@@ -96,7 +96,7 @@ scores; a smaller number means a smaller difference from the training data.
     block=Reporters
 
 !table caption=K-fold cross validation scores for various pebble heat conduction surrogates id=tab:gpbr200_pebble_surrogate_cv
-| Monomial Degree | Number of Coefficients | $T_{\mathrm{fuel}}$ Score | $T_{\mathrm{fuel}}$ Score |
+| Monomial Degree | Number of Coefficients | $T_{\mathrm{fuel}}$ Score | $T_{\mathrm{mod}}$ Score |
 | --------------- | ---------------------- | :------------------------ | :------------------------ |
 | 1               | 5                      | 47.9                      | 32.9                      |
 | 2               | 15                     | 17.7                      | 11.8                      |
@@ -110,7 +110,7 @@ Finally, the surrogate metadata is outputted via a `SurrogateTrainerOutput` obje
 
 ## Surrogate Evaluation
 
-This section presents the modifications to the main application input from the [coupled model](gpbr200/coupling.md) that replaces the pebble heat conduction multi-app with the trained surrogate models. The replacement is somewhat straight-forward: surrogates are loaded from the metadata previous produced and the `SurrogateModelArrayAuxKernel` evaluates the surrogates to populate the fuel and moderator temperature variables.
+This section presents the modifications to the main application input from the [coupled model](gpbr200/coupling.md) that replaces the pebble heat conduction multi-app with the trained surrogate models. The replacement is somewhat straight-forward: surrogates are loaded from the metadata previously produced and the `SurrogateModelArrayAuxKernel` evaluates the surrogates to populate the fuel and moderator temperature variables.
 
 !listing gpbr200/pebble_surrogate_modeling/gpbr200_ss_gfnk_reactor.i
     diff=gpbr200/coupling/gpbr200_ss_gfnk_reactor.i

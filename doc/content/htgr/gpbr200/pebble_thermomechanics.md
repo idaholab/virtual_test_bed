@@ -9,7 +9,7 @@ Here the input for the Bison-related physics [!citep](BISON) of the GPBR200 mode
 These physics include the heat conduction within a representative TRISO particle
 and a representative pebble matrix. This stand-alone input will be utilized
 later in [Multiphysics Coupling](gpbr200/coupling.md) to account for coupling
-with neutronics and thermal hydraulics. The details of this pebble model is
+with neutronics and thermal hydraulics. The details of this pebble model are
 presented in [!cite](prince2024Sensitivity); as such, this exposition will focus
 on explaining specific aspects of the input file.
 
@@ -19,7 +19,7 @@ Most of the input file variables in this input are presented in the
 [neutronics model](gpbr200/core_neutronics.md). The two unique ones are the
 `initial_temperature` and `initial_power`, which are used to populate the heat
 source and BCs of the simulation. Eventually, these values will become
-irrelevant since the neutronics model with populate these values via coupling.
+irrelevant since the neutronics model will populate these values via coupling.
 
 !listing gpbr200/pebble_thermomechanics/gpbr200_ss_bsht_pebble_triso.i
     start=Geometry
@@ -39,7 +39,7 @@ geometries and combines them to create a single, disjoint mesh.
 ### Variables
 
 A temperature variable is defined on each of the two domains, one for the pebble
-temperature and TRISO temperature.
+temperature and one for the TRISO temperature.
 
 !listing gpbr200/pebble_thermomechanics/gpbr200_ss_bsht_pebble_triso.i
     block=Variables

@@ -39,4 +39,4 @@ To run this model using the MOOSE combined module executable, use the following 
 mpiexec -n 10 /path/to/app/combined-opt -i CombinedExodus_AllResults.i
 ```
 
-The following Exodus output file will be produced:`CombinedExodus_AllResults_out.e`.
+The following Exodus output file will be produced: `CombinedExodus_AllResults_out.e`.

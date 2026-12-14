@@ -516,7 +516,7 @@ can be meshed according to its physics requirements.
 Creating the fluid mesh is significantly more involved than creating the solid mesh.
 First, a series of boolean operations is performed to obtain an un-meshed volume
 that the fluid will flow through. Rather than create a single volume, the fluid region
-is created as 7 separate volumes; this allows full customzation of the meshing near the
+is created as 7 separate volumes; this allows full customization of the meshing near the
 corners where we would like the boundary layer scheme to extend from the interior corners
 (with angles greater than 180 degrees) across the fluid gaps. Like the solid mesh,
 boundary layers are applied on all surfaces (even if the particular boundary condition
@@ -775,7 +775,7 @@ The additional nekRS files are:
 A detailed description of all of the available parameters, settings, and use cases
 for these input files is available on the
 [nekRS documentation website](https://nekrsdoc.readthedocs.io/en/latest/input_files.html).
-Because the purpose of this analysis is to demonstrate Cardinal's capabilties, only
+Because the purpose of this analysis is to demonstrate Cardinal's capabilities, only
 the aspects of nekRS required to understand the present case will be covered. First,
 begin with the `fluid.par` file, shown in entirety below.
 
@@ -1005,7 +1005,7 @@ are shown below, both in non-dimensional form.
 
 !media pbfhr/reflector/fhr_velocity.png
   id=velocity_cht
-  caption=Velocity (nondimensional) for conjugate heat tranfser coupling between MOOSE and nekRS
+  caption=Velocity (nondimensional) for conjugate heat transfer coupling between MOOSE and nekRS
   style=width:60%;margin-left:auto;margin-right:auto
 
 The no-slip condition on the solid surface,

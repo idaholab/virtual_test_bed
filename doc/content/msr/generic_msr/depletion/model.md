@@ -7,7 +7,7 @@
 The MSR depletion model is an implementation and verification of Griffin's isotope removal capability for two multi-region MSR depletion cases.
 This model consists of two regions. The first is the primary loop, which includes the reactor core, primary heat exchanger, and pump all
 homogenized into a single region, and the second is the off-gas system.
-The model approximates an MSR core as a fast spectrum, cube-geometry, infinite, homogenous medium, molten chloride salt reactor
+The model approximates an MSR core as a fast spectrum, cube-geometry, infinite, homogeneous medium, molten chloride salt reactor
 using High-Assay Low-Enriched Uranium (HALEU) UCl$_3$ fuel.
 The important parameters for this model are given in [parameters].
 This model is used for isotope depletion cases with and without removal to the off-gas system, and is also the starting point for analyzing what
@@ -58,7 +58,7 @@ The full input blocks can be found below.
 
 Here a very simple mesh is generated using the [!style color=orange](GeneratedIDMeshGenerator)
 which is not currently used explicitly for this problem. Additionally, a simple problem statement
-is also specified. The reason for this, is because the majority of this model is actually a
+is also specified. The reason for this is because the majority of this model is actually a
 [!style color=orange](VectorPostprocessor) which will be discussed shortly.
 
 ### AuxVariables, AuxKernels, and Functions

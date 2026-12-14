@@ -42,7 +42,7 @@ Only the `carbon_bricks`, `core_barrel`, and `rpv` blocks are added to the  `eff
 
 !listing htgr/generic-pbr-tutorial/step8.i block=effective_thermal_conductivity_material
 
-The properties of the gaps is taken care of differently. The gaps are in principle not
+The properties of the gaps are taken care of differently. The gaps are in principle not
 a solid but a stagnant gas. However, we treat it like a solid with small density and
 effective thermal conductivity that takes into account conduction and radiation. To this end
 `cp_s` and `rho_s` are defined as usual:
@@ -68,7 +68,7 @@ In this object:
 ## Result
 
 For the final exercise we show only the solid temperature in [step8_Tsolid] because the latest changes primarily changed the peripheral non-flow regions.
-Note that the fluid flow region is outlined by black lines in in [step8_Tsolid].
+Note that the fluid flow region is outlined by black lines in [step8_Tsolid].
 
 !media generic-pbr-tutorial/T_solidP8.png
         style=width:100%

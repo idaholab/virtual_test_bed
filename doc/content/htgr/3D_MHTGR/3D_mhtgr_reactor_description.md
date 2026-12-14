@@ -20,7 +20,7 @@ The 3D Modular High-Temperature Gas-Cooled Reactor Model is based on the MHTGR 3
 
 The axial and radial core layouts of this simplified model are presented below in Figures 1 and 2.
 
-The axial core layout, show below in Figure 1, includes the Reactor Pressure Vessel (RPV), the Upper Plenum Thermal Protection Structure (UPTPS), coolant channels on the exterior of the core, fuel columns containing 10 fuel blocks surrounded by 2 upper reflector blocks and 2 bottom reflector blocks, replaceable reflector columns composed of 13 blocks, a bottom layer of flow distribution and central reflector support blocks, and a top layer of Alloy 800H blocks covering the core.
+The axial core layout, shown below in Figure 1, includes the Reactor Pressure Vessel (RPV), the Upper Plenum Thermal Protection Structure (UPTPS), coolant channels on the exterior of the core, fuel columns containing 10 fuel blocks surrounded by 2 upper reflector blocks and 2 bottom reflector blocks, replaceable reflector columns composed of 13 blocks, a bottom layer of flow distribution and central reflector support blocks, and a top layer of Alloy 800H blocks covering the core.
 
 !media media/htgr/mhtgr/3D_mhtgr_axial_core_layout.png
     style=width:45%
@@ -32,7 +32,7 @@ The general radial layout of the MHTGR core, shown in Figure 2, follows a hexago
     style=width:45%
     caption=Figure 2: Radial core layout, from [!cite](osti_1129932).
 
-The general 3D-MHGTR design specifications are summarized below in Table I, from [!cite](osti_1832146), [!cite](osti_1129932), and [!cite](mhtgr_benchmark).
+The general 3D-MHTGR design specifications are summarized below in Table I, from [!cite](osti_1832146), [!cite](osti_1129932), and [!cite](mhtgr_benchmark).
 
 !table id=table-floating caption=3D-MHTGR design specifications.
 | Design Specifications                         | Value/Type             | Unit        |
@@ -73,7 +73,7 @@ The general 3D-MHGTR design specifications are summarized below in Table I, from
 | Primary Coolant                               | Helium                               |
 | Bottom Reflector Block                        | H-451 Graphite                       |
 | Bottom Transition Reflector Block             | H-451 Graphite                       |
-| Replacable Central Reflector Support Block    | 2020 Graphite                        |
+| Replaceable Central Reflector Support Block    | 2020 Graphite                        |
 | Flow Distribution Block                       | 2020 Graphite                        |
 | Ceramic Tile                                  | Ceraform 1000                        |
 | Upper Plenum Thermal Protection Structure     | Alloy 800H                           |

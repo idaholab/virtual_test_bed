@@ -24,7 +24,7 @@
 
 The specific reactor model considered here is based upon the MSFR design developed under the Euratom EVOL project [!citep](rouch2014).
 The reference MSFR is a 3000 MW fast-spectrum reactor with three different circuits: the fuel circuit, the intermediate circuit, and the power conversion circuit.
-Based upon the design specifications of EVOL MSFR, representative 1-D system models were established for the MSFR concept covering both the fuel/primary and intermediate circuits, whereas the only the heat exchanger of the energy conversion unit is modeled.
+Based upon the design specifications of EVOL MSFR, representative 1-D system models were established for the MSFR concept covering both the fuel/primary and intermediate circuits, whereas only the heat exchanger of the energy conversion unit is modeled.
 The ex-core loops in the primary and intermediate circuits are lumped together, and only one loop is considered in both circuits.
 
 
@@ -53,7 +53,7 @@ The primary heat exchanger model adopts a shell-and-tube design, which has a hei
 The primary heat exchanger parameters, such as the flow areas, hydraulic diameters, heat transfer area density, are tailored to meet the specific heat removal rate (i.e., $3000 \, MW$ in the current work).
 The coolant salt selected for the intermediate circuit is LiF-BeF$_2$, of which the related thermophysical properties are provided in [intermediate_salt_properties].
 The primary heat exchanger is made of Hastelloy® N alloy with the thermophysical properties listed in [hastelloy_properties].
-A set of EOS was generated to the model the coolant salt in the SAM input file.
+A set of EOS was generated to model the coolant salt in the SAM input file.
 The intermediate-to-secondary heat exchanger has a height of $3.2 \, m$.
 Meanwhile, the energy conversion circuit is Helium based Joule-Brayton cycle, and the MOOSE built-in Helium EOS is used.
 
@@ -106,7 +106,7 @@ The temperature rise of the secondary-side coolant salt is about $74.25 \, K$ af
 !media msr/msfr/plant/MSFR_SAM_1D.png
        style=width:60%
        id=msfr_sam
-       caption=The steady-state temperature distribution in the 1-D MSRE primary loop (+Pump1+ and +HX1+ are primary pump and heat exchanger while +Pump2+ and +HX2+ are intermediate pump and heat exchanger).
+       caption=The steady-state temperature distribution in the 1-D MSFR primary loop (+Pump1+ and +HX1+ are primary pump and heat exchanger while +Pump2+ and +HX2+ are intermediate pump and heat exchanger).
 
 
 ### Transient modeling style=font-size:125%
@@ -171,14 +171,14 @@ simply referring to the material IDs, such as the air, or molten salt FLiBe.
 
 ### Components style=font-size:125%
 
-This is the most important block that defines all the reactor components represented in the MSRE primary loop, such as the core, the heat exchanger, the pump, and all the connecting pipes.
+This is the most important block that defines all the reactor components represented in the MSFR primary loop, such as the core, the heat exchanger, the pump, and all the connecting pipes.
 The Table below lists all the reactor components considered
 
-!table id=msre_components caption=The reactor components represented in MSRE primary loop.
+!table id=msre_components caption=The reactor components represented in MSFR primary loop.
 | Loop | Component | ID | Description  |
 | :- | :- | :- | :- |
 | Primary Loop | Core | MSFR_core | The MSFR core |
-| Primary Loop  | Pipe 1 | pipe1 | Pipe from reactor core to primary heat excahnger |
+| Primary Loop  | Pipe 1 | pipe1 | Pipe from reactor core to primary heat exchanger |
 | Primary Loop | Pipe 2 | pipe2 | Outlet pipe from the reactor core |
 | Primary Loop | Pump 1 | pump | Primary loop pump |
 | Primary Loop | HX1 | IHX1 | Primary-to-intermediate heat exchanger |
@@ -204,7 +204,7 @@ A similar model is used for the secondary heat exchanger, except that pressurize
 
 !listing msr/msfr/plant/standalone_sam_model/msfr_1d_ss.i  block=IHX2 language=cpp
 
-The primary pump is placed between between the outlet to the core and the primary heat exchanger.
+The primary pump is placed between the outlet to the core and the primary heat exchanger.
 The input parameters for the primary and intermediate circuits pumps are specified here below:
 
 !listing msr/msfr/plant/standalone_sam_model/msfr_1d_ss.i  block=pump language=cpp
@@ -224,7 +224,7 @@ be printed out in the log file. For example, to check out the core outlet temper
 ### Preconditioning style=font-size:125%
 
 This block describes the preconditioner used by the solver.
-New user can leave this block unchanged.
+New users can leave this block unchanged.
 
 !listing msr/msfr/plant/standalone_sam_model/msfr_1d_ss.i block=Preconditioning
 

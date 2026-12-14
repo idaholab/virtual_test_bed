@@ -16,7 +16,7 @@ Once the pre-split mesh is created, the workflow transitions to simulation mode 
 
 ## Group cross sections
 
-Microscopic cross sections generated from MC$^2$-3 were used to describe the homogenized zones including the bottom grid plate, core top (Na_steel), Downcomers (inside or outside the vessel DC_IV/DC_OV), radial reflectors and radial shields. For various fuel assemblies, the materials for each region within the fuel assembly was redefined by specifying the atom density for each isotope and using the microscopic cross sections from the MC$^2$-3 homogenized zone. [load_material] shows the Griffin input to define the materail regions for regions within a standard fuel assembly.
+Microscopic cross sections generated from MC$^2$-3 were used to describe the homogenized zones including the bottom grid plate, core top (Na_steel), Downcomers (inside or outside the vessel DC_IV/DC_OV), radial reflectors and radial shields. For various fuel assemblies, the materials for each region within the fuel assembly were redefined by specifying the atom density for each isotope and using the microscopic cross sections from the MC$^2$-3 homogenized zone. [load_material] shows the Griffin input to define the material regions for regions within a standard fuel assembly.
 
 !listing sfr/sefor/Core_IE/Core-I-E_ENDF71V2_450K_NA-3_NP-3_NAZ-6_CMFD_1440Tasks_30Nodes_48Cores.i
          start=Materials
@@ -42,4 +42,4 @@ For the cases with CMFD acceleration as shown in [Griffin_excutioner], the “pr
          id=Griffin_excutioner
          caption=Griffin executioner block for modeling SEFOR Core I-E
 
-Griffin simulations were completed after approximately 7 hours using 2016 CPUs distributed over 84 computational nodes from the INL HPC cluster as of the date, with 24 cores per node and collectively total about 16 TB of memory. Subsequent optimization indicated that Griffin’s computational memory requirements could be substantially reduced by activating the 'flux_moment_primal_variable' parameter within the transport solver, which stores flux moments rather than the full angular flux information. The effect of implementing this option is siginificant. Activation of this parameter is strongly recommended for modeling SEFOR.
+Griffin simulations were completed after approximately 7 hours using 2016 CPUs distributed over 84 computational nodes from the INL HPC cluster as of the date, with 24 cores per node and collectively total about 16 TB of memory. Subsequent optimization indicated that Griffin’s computational memory requirements could be substantially reduced by activating the 'flux_moment_primal_variable' parameter within the transport solver, which stores flux moments rather than the full angular flux information. The effect of implementing this option is significant. Activation of this parameter is strongly recommended for modeling SEFOR.

@@ -68,7 +68,7 @@ As shown in [lp_mesh], the resulting mesh has 2.60 million cells, and the total 
 
 The boundary conditions adopted in the Nek5000 simulations are taken from the corresponding system modeling of HTTF system using RELAP5-3D [!citep](Halsted2022).
 The 234 inlet channels are divided into five rings as shown in [lp_bcs] based on the radial locations, and each ring with specific mass flow rate and temperature.
-Inside the lower plenum (LP), the floor, roof, posts and side reflector walls all have distinct temperature values. The LP roof has the highest temperature while the side walls sees the lowest.
+Inside the lower plenum (LP), the floor, roof, posts and side reflector walls all have distinct temperature values. The LP roof has the highest temperature while the side walls see the lowest.
 Details of the thermal boundary conditions are listed in [lp_bcs_table].
 Inlet channels within a specific ring are assumed to have fixed inflow velocity according to the mass flow rate, and the no-slip condition is imposed to all wall surfaces. A natural pressure condition is given to the outlet face of hot duct.
 
@@ -99,7 +99,7 @@ The mean LP pressure is 100.5 $kPa$, with which the helium gas has a density of 
 ### Nek5000 case setups style=font-size:125%
 
 The reader can find the Nek5000 case files and the associated HTTF lower plenum mesh files (through github LFS) in VTB repository. The mesh information is contained in two files: +httf.re2+ (grid coordinates, sideset ids, etc.) and +httf.co2+ (mesh cell connectivity).
-As for the Nek5000 case files, there are +SIZE+, +httf.par+, +httf.usr+, and two auxiliary files +limits.f+ and +utilities.f+ that hosts various post-processing functions, such as solution monitoring, planar averaging, and so forth.
+As for the Nek5000 case files, there are +SIZE+, +httf.par+, +httf.usr+, and two auxiliary files +limits.f+ and +utilities.f+ that host various post-processing functions, such as solution monitoring, planar averaging, and so forth.
 +SIZE+ is the metafile to specify primary discretization parameters.
 +httf.usr+ is the script where users specify the boundary conditions, turbulence modeling approach and post-processing.
 +httf.par+ is to provide the simulation input parameters, such as material properties, time step size, Reynolds number.
@@ -280,7 +280,7 @@ k and $\tau$ into the following arrays
 
 !listing htgr/httf/lower_plenum_mixing/nekrs_case/httf.usr start=real uin,vin,win,tin end=t3in(lx1,ly1,lz1,lelv) include-end=True
 
-The corresponding information is transfered to +httf.udf+ at
+The corresponding information is transferred to +httf.udf+ at
 
 !listing htgr/httf/lower_plenum_mixing/nekrs_case/httf.udf start=RANSktau::setup end=void UDF_ExecuteStep include-start=False include-end=False
 
@@ -297,7 +297,7 @@ The following code snippet in +httf.udf+ controls the frequency that +usrchk+ is
   }
 ```
 
-Time averaged statitics is collected using the following lines in +httf.udf+
+Time averaged statistics is collected using the following lines in +httf.udf+
 
 ```language=bash
   6 #include "plugins/tavg.hpp"

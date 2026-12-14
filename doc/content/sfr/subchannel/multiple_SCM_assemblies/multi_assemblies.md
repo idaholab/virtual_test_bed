@@ -44,7 +44,7 @@ The coupling approach is that of domain decomposition. The main app calculates t
     id=heat-flux
     caption=Heat-flux on the inner ducts for the 7 assembly case. Heat conduction model.
 
-The heat-flux transfered to the duct model of SCM is shown in [heat-flux2].
+The heat-flux transferred to the duct model of SCM is shown in [heat-flux2].
 
 !media subchannel/multiple_SCM_assemblies/heat_flux2.png
     style=width:60%;margin-bottom:2%;margin:auto;
@@ -63,7 +63,7 @@ SCM calculates the duct temperature at the inner duct surface and that informati
 !media subchannel/multiple_SCM_assemblies/Tduct2.png
     style=width:60%;margin-bottom:2%;margin:auto;
     id=Tduct2
-    caption=Duct temperature transfered to the wrapper/inter-wrapper model.
+    caption=Duct temperature transferred to the wrapper/inter-wrapper model.
 
 ## Energy conservation
 
@@ -85,7 +85,7 @@ The input files are the following:
 
 ### 7 assemblies
 
-- Input file to creates the wrapper/interwrapper model geometry. This only needs to be run once to generate the mesh.
+- Input file to create the wrapper/interwrapper model geometry. This only needs to be run once to generate the mesh.
 
 !listing sfr/subchannel/multiple_SCM_assemblies/7assemblies/abr_7assemblies.i language=moose
 
@@ -105,7 +105,7 @@ The input files are the following:
 
 ### 19 assemblies
 
-- Input file to creates the wrapper/interwrapper model geometry. This only needs to be run once to generate the mesh.
+- Input file to create the wrapper/interwrapper model geometry. This only needs to be run once to generate the mesh.
 
 !listing sfr/subchannel/multiple_SCM_assemblies/19assemblies/abr_19assemblies.i language=moose
 

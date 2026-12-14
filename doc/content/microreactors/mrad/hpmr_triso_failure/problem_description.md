@@ -8,7 +8,7 @@ The HP-MR TRISO fuel particle is a spherical fuel particle composed of five conc
 
 ## HP-MR Unit-Cell Description
 
-The HP-MR unit-cell is a simplification of the [full-core model](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/reactor_description.html), reduced to a single, central heat pipe rated to remove 1.8 kW, surrounded by three fuel pins and three moderator pins with reflective boundary conditions aong the unit-cell edge. The heat pipe, fuel pins, and moderator pins are all embedded in a graphite monolith. The active region of the unit cell is 160 cm, capped with 20-cm upper and lower axial reflectors made of beryllium metal. The fuel pins are TRISO fuel compacts, packed in graphite with 40% packing fraction. The apothem of the unit cell is 1.992 cm. The radial and axial layout of the unit-cell HP-MR is shown in the following figures:
+The HP-MR unit-cell is a simplification of the [full-core model](https://mooseframework.inl.gov/virtual_test_bed/microreactors/mrad/reactor_description.html), reduced to a single, central heat pipe rated to remove 1.8 kW, surrounded by three fuel pins and three moderator pins with reflective boundary conditions along the unit-cell edge. The heat pipe, fuel pins, and moderator pins are all embedded in a graphite monolith. The active region of the unit cell is 160 cm, capped with 20-cm upper and lower axial reflectors made of beryllium metal. The fuel pins are TRISO fuel compacts, packed in graphite with 40% packing fraction. The apothem of the unit cell is 1.992 cm. The radial and axial layout of the unit-cell HP-MR is shown in the following figures:
 
 !media media/mrad/hpmr_triso/hpmr_unit_cell.png
        style=width:60%

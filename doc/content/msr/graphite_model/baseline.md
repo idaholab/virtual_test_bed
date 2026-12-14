@@ -22,13 +22,13 @@ This document reviews the important elements of the input file that were not cov
 
 ### Temperature and neutron flux distributions
 
-Steady-state temperature and neutron flux are critical inputs to these simulations, and these are generally obtained from Neutronics simulations. Both of these functions are defined as a `ParsedFunction` object as shown below:
+Steady-state temperature and neutron flux are critical inputs to these simulations, and these are generally obtained from neutronics simulations. Both of these functions are defined as a `ParsedFunction` object as shown below:
 
 !listing msr/graphite_model/wear/1_baseline/baseline.i block=Functions
 
 ### Radiation effects
 
-Irradiation in graphite leads to irradiation-induced dimensional changes and irradiation creep. Built-in empirical models within Grizzly for IG110 is used as shown.
+Irradiation in graphite leads to irradiation-induced dimensional changes and irradiation creep. Built-in empirical models within Grizzly for IG110 are used as shown.
 
 !listing msr/graphite_model/wear/1_baseline/baseline.i  block=GraphiteGrade_creep graphite_irrad_strain
 

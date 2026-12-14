@@ -24,7 +24,7 @@ The ORNL 19-pin experiment was built at Oak Ridge National Laboratory for studyi
 The cross section of the experimental facility is depicted in [configuration].
 The validation exercise was done for test series 2 of this experiment.
 In this series, the fuel rods of the experiment were heated by 19 identical electric cartridges.
-The configuration and external heat fluxes of these cartidges match typical values expected for SFRs.
+The configuration and external heat fluxes of these cartridges match typical values expected for SFRs.
 The measurements in test series 2 focused on the distribution of temperatures at the exit of the fuel assembly, the duct walls, and the rod bundle.
 The nature of the heat source and the lack of neighboring assemblies make the distribution of temperatures at the rod bundle and duct atypical for LMRs.
 Therefore, this data was deemed of secondary importance for validating the subchannel code.
@@ -57,9 +57,9 @@ A nonzero linear heat rate is only assigned to the heated part of the rod, while
 | Inlet Temperature (K) | 588.5 |
 | Power profile (-) | Uniform |
 
-Due to hexagonal symmetry in the experiment, the temperature distribution has been measured over the subchannels that approximately lie on a the diagonal line that connects the opposed vertices in the duct.
-The orientation of the meassuring line connects the south-west vertex to the north-east one.
-For our numbering convention, this lines includes subchannels 37, 36, 20, 10, 4, 1, 12, and 28.
+Due to hexagonal symmetry in the experiment, the temperature distribution has been measured over the subchannels that approximately lie on the diagonal line that connects the opposed vertices in the duct.
+The orientation of the measuring line connects the south-west vertex to the north-east one.
+For our numbering convention, this line includes subchannels 37, 36, 20, 10, 4, 1, 12, and 28.
 
 Three different flow and heating configurations were evaluated for the experiment validation.
 These configurations are summarized in [cases].

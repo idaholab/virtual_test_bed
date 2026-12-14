@@ -8,7 +8,7 @@ For citing purposes, please cite [!citep](s8er_garcia2022) and [!citep](s8er_nau
 
 ## Introduction
 
-The S8ER was part of a fleet of reactors built during the Systems for Nuclear Auxilliary Power (SNAP) program. These reactors were space-based aiming to be used as auxiliary power for components such as satellites.
+The S8ER was part of a fleet of reactors built during the Systems for Nuclear Auxiliary Power (SNAP) program. These reactors were space-based aiming to be used as auxiliary power for components such as satellites.
 
 These systems were the first to explore novel microreactor technology and share many similar characteristics to modern designs that include comparable power output, compact core design, representative reactor-physics phenomena, alkali metal working fluids and high temperature solid moderators prone to hydrogen migration.
 
@@ -20,7 +20,7 @@ This work is part of an ongoing joint effort between Georgia Tech, University of
 
 ## System Characterstics
 
-The S8ER was designed to operate for a total of 10,000 hrs and operate at a power level of 600 kWth. In the interest of reducing size, weight, and performance,  the system uses HEU in the form of Uranium-ZirconiumHydride (UZrH), with eutetic Sodium-Potassium Alloy (NaK) coolant in a tight hexagonal lattice arrangement.
+The S8ER was designed to operate for a total of 10,000 hrs and operate at a power level of 600 kWth. In the interest of reducing size, weight, and performance,  the system uses HEU in the form of Uranium-ZirconiumHydride (UZrH), with eutectic Sodium-Potassium Alloy (NaK) coolant in a tight hexagonal lattice arrangement.
 
 !table id=table-floating1 caption=S8ER System Characteristics
 | Parameter      | Value  |

@@ -14,7 +14,7 @@
            geometry:reflector
            simulation_type:multiphysics
            transient:transient
-           codes_used:Griffin
+           codes_used:MOOSE_Combined
            computing_needs:HPC
            fiscal_year:2025
            sponsor:NRC
@@ -29,7 +29,7 @@ The severity of wear is influenced by various factors, including temperature, en
 of lubricants. For instance, tribological studies have shown that wear and friction are more pronounced at
 lower temperatures and in dry conditions. Conversely, higher temperature environments with molten salt,
 such as FLiBe, significantly reduce friction and wear rates, highlighting the protective role of the salt. A
-detailed review could be found in reference ([!citep](Prithivi2024)).
+detailed review can be found in reference ([!citep](Prithivi2024)).
 
 The impact of wear extends beyond material loss, as it can introduce surface defects that act as stress concentrators, potentially leading to structural failure. These defects, formed over the component’s lifetime, can compromise the integrity and performance of graphite components in MSRs. In this section, workflows and input files are provided to perform wear analysis with idealized pit and groove profiles.
 

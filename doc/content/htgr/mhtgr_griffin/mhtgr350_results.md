@@ -5,13 +5,13 @@
 The MHTGR-350 benchmark is based on the conceptual design by General Atomics.
 In other words, this reactor has not been built.
 As such, there is no real-world data to compare with the solutions of the benchmark
-participant's codes.
+participants' codes.
 Therefore, the presented results are compared with statistical metrics derived from
 all the participant solutions. We will introduce these statistical metrics below.
 
 The mean value ($\mu$) was calculated for various parameters of interest. The associated
 standard deviation (SD) and the relative SD (RSD) of the calculated parameters were also
-determined according to the following formulas where $N$ is the number of participants
+determined according to the following formulas where $N$ is the number of participants'
 solutions:
 
 \begin{equation}
@@ -41,11 +41,11 @@ The weights were normalized to 1.
 The RSD indicates the degree of consistency between the results provided by participants:
 a small RSD for a given parameter indicates consistency between the various codes and
 data used, whereas a large RSD indicates a poor agreement.
-For this benchmark, it was assumed that a good agreement between participants results
+For this benchmark, it was assumed that a good agreement between participants' results
 has been obtained when the RSD is less than the maximum shown in [table_rsd].
 Conversely, if the quantities under comparison (e.g. eigenvalue, power, or flux) have an RSD larger than
 the ones shown in [table_rsd], it was considered to indicate a poor agreement between
-participants results.
+participants' results.
 It is noted that a low RSD does not mean that all the participants calculated the correct value;
 rather that they calculated a similar value.
 A reference result was not calculated for this problem, instead the mean values are used as the comparison
@@ -235,7 +235,7 @@ Diffusion tends to have a poor representation of the flux near a void boundary c
 The epithermal flux distribution in [axial_average_radial_epi_flux_tri] has a similar shape to
 the fast flux but with a peak that is slightly broader
 (i.e. encompasses parts of the first ring of reflectors, after which it quickly diminishes).
-The RSD for epithermal fluxes remain within 2% of the mean in the
+The RSD for epithermal fluxes remains within 2% of the mean in the
 active core region, but increases for each subsequent reflector ring to ~3.0-4.0% for
 the first two reflector rings.
 In the permanent reflector the RSD values are near 5% and a maximum of about 9%.

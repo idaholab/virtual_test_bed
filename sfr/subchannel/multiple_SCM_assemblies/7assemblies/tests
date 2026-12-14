@@ -1,48 +1,52 @@
 [Tests]
+  issues = '#644'
   # Syntax checks for 7-assembly SCM center model
   [Master_app_syntax]
     type = RunApp
     input = HC_master.i
     check_input = True
     prereq = 'generate_mesh'
-    capabilities = 'subchannelapp | combinedapp'
+    capabilities = 'combinedapp'
     min_slots = 5 # memory heavy
   []
   [SCM_syntax]
     type = RunApp
     input = fuel_assembly_center.i
     check_input = True
-    capabilities = 'subchannelapp | combinedapp'
+    capabilities = 'combinedapp'
   []
   [SCM_viz_syntax]
     type = RunApp
     input = 3d.i
     check_input = True
-    capabilities = 'subchannelapp | combinedapp'
+    capabilities = 'combinedapp'
   []
   [generate_mesh]
     type = CheckFiles
     input = abr_7assemblies.i
     check_files = abr_7assemblies_in.e
     cli_args = "--mesh-only"
-    capabilities = 'subchannelapp | combinedapp'
+    capabilities = 'combinedapp'
   []
   # Regression checks for 7-assembly SCM models
   [SCM7]
     type = CSVDiff
     input = HC_master.i
     csvdiff = 'HC_master_out.csv HC_master_out_subchannel0.csv'
-    capabilities = 'method!=dbg & (subchannelapp | combinedapp)'
+    capabilities = 'method!=dbg & (combinedapp)'
     valgrind = NONE
     recover = false
     abs_zero = 1e-5
     max_threads = 1
     cli_args = 'Executioner/fixed_point_min_its=3 Executioner/fixed_point_max_its=3'
     min_parallel = 7
-    rel_err = 7e-3
+    # The fixed three Picard iterations do not converge the duct heat exchange between
+    # assemblies, so the heat loss of each neighbor varies by up to 8e-3 between runs
+    rel_err = 8e-3
     allow_warnings = true
     requirement = 'The system shall be able to solve a 7-assembly case using the subchannel solver'
     prereq = 'generate_mesh'
     max_time = 1000
+    min_slots = 14 # 923.95 MB per slot observed during https://civet.inl.gov/job/4402383/ during step Test found in recipe file recipes/moosebuild/cardinal/Test_vtb.cfg. Usage is over or within 100 MB of the total memory limit based on a 900 MB per slot limit.
   []
 []

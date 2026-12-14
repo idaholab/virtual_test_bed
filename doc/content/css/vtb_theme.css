@@ -1,0 +1,410 @@
+/*
+  VTB color theme, derived from doc/content/media/logos/NRIC.png.
+  Overrides the CSS variables MOOSE's base theme (css/moose.css) uses for
+  nav/footer/buttons/links/etc., plus a couple of MOOSE's own selectors that
+  hard-code colors rather than using those variables.
+*/
+:root {
+    --nric-blue: rgba(0, 110, 151, 1.0);
+    --nric-dark-blue: rgba(18, 39, 54, 1.0);
+    --nric-teal: rgba(0, 191, 178, 1.0);
+    --nric-dark-teal: rgba(0, 85, 94, 1.0);
+    --nric-yellow: rgba(227, 233, 53, 1.0);
+
+    --inl-blue: var(--nric-blue);
+    --inl-blue-light: var(--nric-teal);
+    --dark-blue: rgba(0, 68, 92, 1.0);
+    --dark-navbar: rgba(0, 68, 92, 1.0);
+    --darkmode-inl-blue: var(--nric-teal);
+    --links-dark: rgba(64, 209, 197, 1.0);
+    --darkmode-back: rgba(0, 0, 0, 1.0);
+    --darkmode-navigator: rgba(0, 0, 0, 1.0);
+}
+
+.tabs .indicator {
+    background-color: var(--nric-yellow);
+}
+
+/* body text font */
+main,
+.card .card-content,
+.sidenav,
+.dropdown-content {
+    font-family: "Montserrat", sans-serif;
+}
+
+/* headings/buttons/nav font */
+h1, h2, h3, h4, h5, h6,
+.btn, .btn-large, .btn-small, .btn-flat,
+nav,
+.tabs .tab a,
+.card .card-title {
+    font-family: "Josefin Sans", sans-serif;
+}
+
+h1 {
+    background: linear-gradient(90deg, var(--nric-dark-blue), var(--nric-teal));
+    color: white;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 24px calc(50vw - 50% + 12px);
+    text-transform: uppercase;
+}
+
+/*
+  Pages with the scrollspy table-of-contents sidebar put the heading in a
+  ".col.l10" column instead of directly in the (centered) page container, so
+  the viewport-relative breakout above lands in the wrong place. Confine the
+  background to the actual content column instead, which also keeps it from
+  running under the sidebar.
+*/
+.col.l10 h1 {
+    width: auto;
+    margin-right: 0;
+    padding-right: 12px;
+}
+
+h2, h3, h4, h5, h6 {
+    color: var(--nric-blue);
+}
+
+/*
+  The front page's dark teal media box relies on MOOSE's dark-mode override
+  (.card background-color: transparent) to keep its caption card from showing
+  as a plain white box. Light mode has no such override, so mirror it here
+  unconditionally to keep the caption looking the same in both themes.
+*/
+.nric-media-box .card {
+    background-color: transparent;
+    color: var(--darkmode-fore);
+}
+
+/* Dark teal rounded box for media (e.g. the front page slideshow), used as class=nric-media-box */
+.nric-media-box {
+    background-color: var(--nric-dark-teal);
+    color: var(--darkmode-fore);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.nric-media-box a {
+    color: var(--nric-yellow);
+}
+
+/* Model summary box ("!vtb_model_summary"): an .nric-media-box with the dark blue background and white text */
+.nric-media-box.vtb-model-summary {
+    background-color: var(--nric-dark-blue);
+    color: #fff;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+/* Tighter vertical spacing inside the model summary box */
+.nric-media-box.vtb-model-summary p,
+.nric-media-box.vtb-model-summary ul {
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+/* Columns of the model summary box: fiscal year, computing needs, codes used, contacts */
+.vtb-summary-columns {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0.5rem 1.5rem;
+    margin: 8px 0;
+}
+
+.vtb-summary-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.vtb-summary-column.vtb-summary-wide {
+    flex: 2 1 0;
+}
+
+/* Narrow windows: let the columns wrap */
+@media (max-width: 992px) {
+    .vtb-summary-columns {
+        flex-wrap: wrap;
+    }
+
+    .vtb-summary-column {
+        flex: 1 1 9rem;
+    }
+}
+
+/* Small uppercase heading above the content */
+.vtb-summary-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.vtb-summary-column ul {
+    margin: 0;
+    padding: 0;
+}
+
+/* The V&V items keep their bullets */
+.vtb-summary-column ul.browser-default {
+    padding-left: 1.2rem;
+}
+
+/* GitHub logo of "!vtb_model_summary": the white logo of the header bar, no background */
+.vtb-summary-column.vtb-summary-github {
+    flex: 0 0 auto;
+}
+
+.nric-media-box.vtb-model-summary a.vtb-github-button {
+    display: inline-block;
+    line-height: 0;
+}
+
+.nric-media-box.vtb-model-summary a.vtb-github-button img {
+    height: 36px;
+    filter: invert(100%);
+}
+
+.nric-media-box.vtb-model-summary a.vtb-github-button:hover {
+    opacity: 0.7;
+}
+
+/*
+  Buttons of a multi-page model: home and previous on one line after the title of each page, home
+  and next on one line at the end of the page
+*/
+.vtb-page-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 2rem 0 1rem 0;
+}
+
+.vtb-page-nav.vtb-page-nav-top {
+    margin: 0 0 1rem 0;
+}
+
+/* Same background as the model summary box */
+.vtb-page-nav a.vtb-nav-button {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border-radius: 6px;
+    background-color: var(--nric-dark-blue);
+    color: #fff;
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 600;
+}
+
+/* "Previous:"/"Next:" label, distinct from the page title */
+.vtb-page-nav a.vtb-nav-button .vtb-nav-label {
+    color: var(--nric-yellow);
+}
+
+.vtb-page-nav a.vtb-nav-button:hover {
+    background-color: var(--nric-dark-teal);
+}
+
+/*
+  Front page highlights: emphasize the lead-in label of each item. Links use
+  --nric-blue (teal in dark mode), so the labels use other NRIC colors to stay
+  distinct from them. Items stay on one line.
+*/
+.vtb-highlights li {
+    white-space: nowrap;
+}
+
+.vtb-highlights li strong {
+    color: var(--nric-dark-teal);
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 170%;
+    font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark), (prefers-dark-interface) {
+    .vtb-highlights li strong {
+        color: var(--nric-yellow);
+    }
+}
+
+/* "At a glance" statistics on the front page (generated by scripts/update_home_stats.py) */
+.vtb-stat {
+    text-align: center;
+    padding: 1rem 0.5rem;
+    margin: 1.5rem 0;
+    border-top: 3px solid var(--nric-teal);
+}
+
+.vtb-stat p {
+    margin: 0;
+}
+
+.vtb-stat p:first-child {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 300%;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.vtb-stat p:first-child a {
+    color: var(--nric-blue);
+}
+
+.vtb-stat p:last-child {
+    font-size: 110%;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+@media (prefers-color-scheme: dark), (prefers-dark-interface) {
+    .vtb-stat p:first-child a {
+        color: var(--nric-teal);
+    }
+}
+
+/* Front page "Get started" button (a link inside a block with class=vtb-button) */
+.vtb-button {
+    text-align: center;
+}
+
+.vtb-button a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.75rem 2.5rem;
+    border-radius: 6px;
+    background-color: var(--nric-blue);
+    color: #fff;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 150%;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+}
+
+.vtb-button a:hover {
+    background-color: var(--nric-dark-teal);
+}
+
+@media (prefers-color-scheme: dark), (prefers-dark-interface) {
+    .vtb-button a {
+        background-color: var(--nric-teal);
+        color: #000;
+    }
+
+    .vtb-button a:hover {
+        background-color: var(--nric-yellow);
+    }
+}
+
+/* Titles of the front page feature list: bold black in light mode, NRIC yellow in dark mode */
+.vtb-item-title {
+    color: #000;
+    font-weight: 700;
+}
+
+@media (prefers-color-scheme: dark), (prefers-dark-interface) {
+    .vtb-item-title {
+        color: var(--nric-yellow);
+    }
+}
+
+/* Row of sponsor/lab logos at the bottom of the front page */
+.vtb-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem 4rem;
+    margin: 3rem 0 1rem;
+}
+
+.vtb-logos img {
+    height: 3.5rem;
+    width: auto;
+}
+
+/* Slideshow image inside media box */
+.nric-media-box .carousel.moose-slideshow .carousel-item img {
+    max-height: 300px;
+    /* The slide box can be wider than the image (e.g. a long caption), so center it. */
+    margin: 0 auto;
+}
+/* Image caption */
+.nric-media-box .carousel.moose-slideshow .carousel-caption {
+    color: #fff;
+}
+/* Text below caption */
+.nric-media-box .carousel.moose-slideshow .carousel-item p {
+    color: #fff;
+}
+/* Slideshow dots */
+.nric-media-box .carousel.moose-slideshow .indicators .indicator-item {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+/* Slideshow active dot */
+.nric-media-box .carousel.moose-slideshow .indicators .indicator-item.active {
+    background-color: #fff;
+}
+
+.nric-nav-logo img {
+    height: 40px;
+    vertical-align: middle;
+    margin-right: 15px;
+}
+
+nav {
+    box-shadow: none;
+}
+
+nav .nav-wrapper.container {
+    width: 90%;
+}
+
+main .container {
+    width: 90%;
+}
+
+/* light mode settings */
+@media (prefers-color-scheme: light) {
+    nav {
+        background-color: #fff;
+        color: #000;
+    }
+
+    nav a,
+    nav ul a,
+    nav .brand-logo,
+    nav .button-collapse {
+        color: #000;
+    }
+
+    nav .github-mark,
+    nav .github-logo {
+        filter: none;
+    }
+}
+
+/* dark mode settings */
+@media (prefers-color-scheme: dark), (prefers-dark-interface) {
+    nav {
+        background-color: #000;
+    }
+
+    .table-of-contents {
+        scrollbar-color: var(--darkmode-gray) #000;
+    }
+
+    .table-of-contents::-webkit-scrollbar {
+        background-color: #000;
+    }
+}

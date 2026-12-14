@@ -42,11 +42,11 @@ The discrete fuel management scheme is shown in [fuel_loading], where the 12 cen
 assemblies (in Row 1--3) remain in the core for three cycles, the next 18 fuel assemblies (in Row 4) remain
 in the core for four cycles, the following 12 fuel assemblies (in Row 5) remain in the core for five cycles,
 and the remaining 24 assemblies (in Row 6) remain in the core for six cycles [!citep](heidet2020).
-In [fuel_loading], the first number in each assembly corresponds to the the number
+In [fuel_loading], the first number in each assembly corresponds to the number
 of cycles that the assembly will remain in the core and the second number corresponds to when that assembly will be replaced.
 For example, the designation "6-4" indicates that this assembly will remain in the core for six cycles and
 is replaced every fourth cycle out of six.
-This fuel management scheme will result in the equilibrium core to having a periodicity of 60 cycles,
+This fuel management scheme will result in the equilibrium core having a periodicity of 60 cycles,
 meaning that the core configuration and performance will be identical every 60 cycles with small variations in between.
 
 !media vtr/vtr_core.png
@@ -120,9 +120,9 @@ The VTR model captures the predominant feedback mechanisms and consists of 4 ind
 
 2. A 2D axisymmetric BISON model of the fuel rod which predicts the thermal response given a power density, as well as the thermal expansion occurring in the fuel/clad materials. The predicted quantities (fuel temperature, axial expansion in the fuel) are then passed back to the neutronics model. One BISON input is instantiated per fuel assembly.
 
-3. A tensor mechanic input of the core support plate, predicting the stress-strain relationships given the inlet sodium temperature. The displacements are passed to the neutronics model to account for the radial displacements in the core geometry. Since the core support plate expansion is tied to the inlet temperature (fixed in this analysis), this model is only called once at the beginning of the simulation.
+3. A tensor mechanics input of the core support plate, predicting the stress-strain relationships given the inlet sodium temperature. The displacements are passed to the neutronics model to account for the radial displacements in the core geometry. Since the core support plate expansion is tied to the inlet temperature (fixed in this analysis), this model is only called once at the beginning of the simulation.
 
-4. A SAM 1D channel input, whose purpose is to compute the coolant channel temperature / density profile and pressure drop, given the orifice strategy selected which dictates the input mass flow rate and outlet pressure and the wall temperature coming from the BISON thermal model. The coolant density and heat transfer coefficient is passed back to BISON to be used in a convective heat flux boundary condition. The coolant density is also passed back to the neutronics model for updating the cross sections. One SAM input is instantiated per coolant channel. The coupling scheme with the variables exchanged between solvers is given in [vtr_scheme].
+4. A SAM 1D channel input, whose purpose is to compute the coolant channel temperature / density profile and pressure drop, given the orifice strategy selected which dictates the input mass flow rate and outlet pressure and the wall temperature coming from the BISON thermal model. The coolant density and heat transfer coefficient are passed back to BISON to be used in a convective heat flux boundary condition. The coolant density is also passed back to the neutronics model for updating the cross sections. One SAM input is instantiated per coolant channel. The coupling scheme with the variables exchanged between solvers is given in [vtr_scheme].
 
 !media vtr/vtr_scheme.png
        style=width:75%;margin-left:auto;margin-right:auto
@@ -523,7 +523,7 @@ The thermal expansion coefficient is based on data extracted from [!cite](asme20
 
 # How to run the model
 
-The neutronics-only model can be ran with Griffin.
+The neutronics-only model can be run with Griffin.
 
 Run it via:
 

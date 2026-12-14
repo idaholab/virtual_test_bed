@@ -14,7 +14,7 @@ The nominal depletion values are as follows:
 | Neutron flux n/cm2/sec | 1.521 $\times 10^{14}$ |
 
 Two models were built in DRAGON.
-These are a pebble model and a pebble ensemble as show in [dragon-model].
+These are a pebble model and a pebble ensemble as shown in [dragon-model].
 The cross sections were prepared in 9 energy group structure and the transmutation and decay chain has 295 isotopes.
 
 !media htrpm_coremultiphysics/dragon-models.png
@@ -32,7 +32,7 @@ first you need to unzip the compressed file using the following command
 
 The transmutation and decay chain file is located under "HTR_PM_PD\xsections\DRAGON5_DT.xml".
 
-The cross sections were prepared in 9 energy group structure and the transmutaion and decay chain has 295 isotopes.
+The cross sections were prepared in 9 energy group structure and the transmutation and decay chain has 295 isotopes.
 
 
 
@@ -118,7 +118,7 @@ Details on the decay model can be found in [!citep](jaradat2023gas).
 
 
 To calculate the decay heat using Griffin, an ```AuxVariable``` for the decay heat is defined and then using an ```AuxKernel``` the methods of how it is calculated is defined.
-Here is definition of the HTR-PM neutronic model ```AuxVariables```
+Here is the definition of the HTR-PM neutronic model ```AuxVariables```
 
 !listing htgr/htr-pm/core-multiphysics/updated_equilibrium_core/htr_pm_neutronics_ss.i block=AuxVariables
 

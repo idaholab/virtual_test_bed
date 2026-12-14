@@ -8,7 +8,7 @@ Here the input for the Pronghorn-related physics [!citep](novak2021Pronghorn) of
 presented. These physics include the core-wide coolant flow, coolant heat
 transfer, and solid heat transfer. This stand-alone input will be modified later
 in [Multiphysics Coupling](gpbr200/coupling.md) to account for coupling with
-neutronics and pebble thermomechanics. The details of this fluid model is
+neutronics and pebble thermomechanics. The details of this fluid model are
 presented in [!cite](prince2024Sensitivity); as such, this exposition will focus
 on explaining specific aspects of the input file.
 

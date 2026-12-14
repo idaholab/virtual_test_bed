@@ -572,16 +572,16 @@ extension = '_9MW'
     strain_free_density = 8000 # typical value for ss304 in kg/m^3
   []
   [gap_conductance_mat]
-    type = Variable2Material
+    type = MaterialFunctorConverter
     block = '${fuel_blocks}'
-    variables = 'gap_conductance'
-    prop_names = 'gap_conductance_mat'
+    functors_in = 'gap_conductance'
+    reg_props_out = 'gap_conductance_mat'
   []
   [Hw_outer_mat]
-    type = Variable2Material
+    type = MaterialFunctorConverter
     block = '${full_fuel_blocks} ${full_cr_blocks}'
-    variables = Hw_outer_homo
-    prop_names = Hw_outer_homo_mat
+    functors_in = Hw_outer_homo
+    reg_props_out = Hw_outer_homo_mat
   []
 []
 

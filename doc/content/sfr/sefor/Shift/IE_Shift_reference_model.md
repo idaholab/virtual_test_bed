@@ -4,7 +4,7 @@ The SEFOR core could accommodate a maximum of 109 hexagon fuel assemblies. A sta
 
 ## Inputs
 
-The input for developing the Shift reference model Core I-E is listed in [Shift_scale_input] and [Shift_omn_input]. The Shift simulation employed 500,000 neutron histories per cycle for a total of 500 cycles, of which 50 cycles were inactive. This calculation conditions produced a standard deviation in k-eff of approximately 4 pcm.
+The input for developing the Shift reference model Core I-E is listed in [Shift_scale_input] and [Shift_omn_input]. The Shift simulation employed 500,000 neutron histories per cycle for a total of 500 cycles, of which 50 cycles were inactive. These calculation conditions produced a standard deviation in k-eff of approximately 4 pcm.
 
 !listing sfr/sefor/Shift_Reference/Core_I-E_450K.inp
          id=Shift_scale_input
@@ -21,7 +21,7 @@ The input for developing the Shift reference model Core I-E is listed in [Shift_
       id=Shift_model
       caption= Shift Monte Carlo model of SEFOR Core I-E with (a) X-Y view (b) X-Z view
 
-[Shift_FA_model] (a) to (d) depict the detail geometry of a normal SA, a SA with 1 GP rod and 1 B4C rod, a SA with 2 GP rods or a SA with 1 B$_4$C rod (AFA) used in Core I-E.
+[Shift_FA_model] (a) to (d) depict the detailed geometry of a normal SA, a SA with 1 GP rod and 1 B4C rod, a SA with 2 GP rods or a SA with 1 B$_4$C rod (AFA) used in Core I-E.
 
 !media media/sefor/Core_IE_Shift_FA.png
       style=display: block;margin-left:auto;margin-right:auto;width:60%;

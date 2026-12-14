@@ -27,7 +27,7 @@ An anisotropic friction source coefficient keeps the flow approximately 1-Dimens
 
 Both the neutronics and multi-dimensional thermal hydraulics model require the pre-generation of the mesh before
 the simulation can be run.
-The mesh input in is the `msre/multiphysics_rz_model/mesh` folder and should be executed with:
+The mesh input is in the `msre/multiphysics_rz_model/mesh` folder and should be executed with:
 
 ```
 cd msr/msre/multiphysics_core_model/mesh
@@ -61,7 +61,7 @@ Next, the `Transport System` block determines what sort of neutronic solve Griff
 Here the methodology to compute the eigenvalue of the MSRE system is computed and corresponding boundary conditions are set --- reflecting boundary for the RZ symmetric core and vacuum boundaries elsewhere.
 
 Additionally, the type of transport equation solve is selected.
-In this case the a multigroup Diffusion equation is sufficient for fast multiphysics coupling.
+In this case a multigroup Diffusion equation is sufficient for fast multiphysics coupling.
 Additionally, options for the Jacobian and fission source auxiliary variable are selected here.
 
 !listing msr/msre/multiphysics_core_model/steady_state/neu.i block=TransportSystems
@@ -77,13 +77,13 @@ $\Sigma_{rg}$ removal cross-section from energy group $g$, $k_{eff}$ eigenvalue 
 
 #### Mesh
 
-The `Mesh` block can either generate a mesh using the MOOSE meshing capabiility or reads in a previously generated mesh. Here, the Mesh block reads in a MOOSE generated mesh and specifies that the model is RZ.
+The `Mesh` block can either generate a mesh using the MOOSE meshing capability or reads in a previously generated mesh. Here, the Mesh block reads in a MOOSE generated mesh and specifies that the model is RZ.
 
 !listing msr/msre/multiphysics_core_model/steady_state/neu.i block=Mesh
 
 #### Aux Variables
 
-The `AuxVariables` block is specificed next. Through the ```Auxiliary Variables```, developers can define external variables that are solved or used in the primary simulation. The variable types, computation, and scaling factors are explained in detail [here](https://mooseframework.inl.gov/syntax/AuxVariables/index.html). Auxiliary variables can be set explicitly in the ```AuxKernel``` section, or set from another app using Transfers to perform multiphysics coupling.
+The `AuxVariables` block is specified next. Through the ```Auxiliary Variables```, developers can define external variables that are solved or used in the primary simulation. The variable types, computation, and scaling factors are explained in detail [here](https://mooseframework.inl.gov/syntax/AuxVariables/index.html). Auxiliary variables can be set explicitly in the ```AuxKernel``` section, or set from another app using Transfers to perform multiphysics coupling.
 
 In this case, the velocity, fuel salt and solid structures temperatures, and delayed neutron precursor group distributions will be informed by the Pronghorn sub app, whereas the volumetric power and fission rate fields will be calculated by Griffin and passed to the Pronghorn sub app.
 
@@ -97,7 +97,7 @@ Correspondingly, the `AuxKernels` block specifies Kernels which act on the auxil
 
 #### User Objects
 
-Next, the `UserOjbects` block specifies User Objects that can be used by other MOOSE applications. Here both the transport solutions and aux variable solutions are stored in their corresponding user objects. This user object is necessary for restarting a transient simulation from a steady-state solution.
+Next, the `UserObjects` block specifies User Objects that can be used by other MOOSE applications. Here both the transport solutions and aux variable solutions are stored in their corresponding user objects. This user object is necessary for restarting a transient simulation from a steady-state solution.
 
 !listing msr/msre/multiphysics_core_model/steady_state/neu.i block=UserObjects
 
@@ -112,7 +112,7 @@ The `PowerDensity` block specifies how the Power Density is calculated in Griffi
 The `Materials` block specifies what materials will be used in the neutronic calculation.
 Each material links to the corresponding material IDs from the macroscopic ISOXML cross section library.
 
-Here the nuclide densities are updated through the Aux Kernel operations, and transfered to the Materials block via the `auxvar_solution_s1` user object.
+Here the nuclide densities are updated through the Aux Kernel operations, and transferred to the Materials block via the `auxvar_solution_s1` user object.
 
 !listing msr/msre/multiphysics_core_model/steady_state/neu.i block=Materials
 
@@ -176,7 +176,7 @@ Next, the hydraulic diameters of the flow channels are set respectively. The flu
 
 !listing msr/msre/multiphysics_core_model/steady_state/th.i start=# Thermal-Hydraulic diameters end=# Delayed neutron
 
-Then, first section defines the delayed neutron group properties, both their production rate due to fission and decay rate. It also define the turbulent Schmidt number and the initial temperature of the fuel salt.
+Then, the first section defines the delayed neutron group properties, both their production rate due to fission and decay rate. It also defines the turbulent Schmidt number and the initial temperature of the fuel salt.
 
 !listing msr/msre/multiphysics_core_model/steady_state/th.i start=# Delayed neutron end=# Utils
 
@@ -279,7 +279,7 @@ $H_i$ average molecular diffusion for neutron precursors of type $i$, $\nu_t$ tu
 
 #### Finite Volume Interface Kernels
 
-Additionally, finite volume interface Kernels can be deployed to account for specific interfacial modeling at boundaries. Here an explicit heat transfer correlation is implimented at the `core_downcomer_boundary`.
+Additionally, finite volume interface Kernels can be deployed to account for specific interfacial modeling at boundaries. Here an explicit heat transfer correlation is implemented at the `core_downcomer_boundary`.
 
 !listing msr/msre/multiphysics_core_model/steady_state/th.i start=[FVInterfaceKernels] end=# =======
 
@@ -296,7 +296,7 @@ Through the ```Auxiliary Variables```, developers can define the variable type f
 The porosity variable is a constant field defined in the fluid blocks across the domain.
 The fluid blocks are defined at the top of the header and are substituted using the `$` sign. Recall that the `$` sign refers to variable substitutions.
 
-The power density is a constant field defined in the core and plena blocks. The initial conditions for both the power density and the fission source are a cosine guess, defined below. These initial condition guesses are then udpated with the Griffin solution that is passed to Pronghorn.
+The power density is a constant field defined in the core and plena blocks. The initial conditions for both the power density and the fission source are a cosine guess, defined below. These initial condition guesses are then updated with the Griffin solution that is passed to Pronghorn.
 
 !listing msr/msre/multiphysics_core_model/steady_state/th.i start=[AuxVariables] end=[AuxKernels]
 

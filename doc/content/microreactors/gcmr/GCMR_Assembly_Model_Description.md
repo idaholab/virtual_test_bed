@@ -67,7 +67,7 @@ Either a specific value or a more detailed BISON model that computes thermal con
 | B4C | 92 |
 | YH2 | 20 |
 | Cr coating | [ChromiumThermal](https://mooseframework.inl.gov/bison/source/materials/ChromiumThermal.html)|
-| FeCrAl envelope | [FeCrAlThermal](https://mooseframework.inl.gov/bison/source/materials/FeCrAlThermal.html) |
+| FeCrAl envelope | [!object_link](bison,materials/FeCrAlThermal) |
 | Graphite Matrix | [GraphiteMatrixThermal](https://mooseframework.inl.gov/bison/source/materials/GraphiteMatrixThermal.html) |
 | BeO | [BeOThermal](https://mooseframework.inl.gov/bison/source/materials/BeOThermal.html) |
 

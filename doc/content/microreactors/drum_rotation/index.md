@@ -55,7 +55,7 @@ Then only three outer boundaries are kept by removing unnecessary boundaries add
   id=lst:fine_bdy_cleanup
 
 We then add two extra element integers (EEID), one for assigning the multigroup cross section libraries named as "material_id", the other for performing diffusion acceleration with CMFD (coarse mesh finite difference) named as "coarse_element_id".
-The "material_id" EEID is added by simply mapping subdomain IDs to the multigroup cross section library ids as showed in [!ref](lst:xs_lib_id).
+The "material_id" EEID is added by simply mapping subdomain IDs to the multigroup cross section library ids as shown in [!ref](lst:xs_lib_id).
 
 !listing microreactors/drum_rotation/empire_2d_CD_fine.i
   block=mglib_id
@@ -109,7 +109,7 @@ A list of all the blocks is shown in [!ref](tab:blocks).
 | - | - | - | - |
 | Fuel | 1 2 | 1001 | Yes |
 | Moderator | 3 4 | 1002 | Yes |
-| Moerator gap | 5$^a$ | 1002 | No |
+| Moderator gap | 5$^a$ | 1002 | No |
 | Heat Pipes | 6 7 | 1004 | No |
 | Monolith | 8 | 1003 | Yes |
 | Reflector | 10 11 14 15 | 1005 | Yes |
@@ -177,7 +177,7 @@ To mitigate the cusping effect, we turned on the decusping syntax by increasing 
 The default value for the parameter `switch_h_to_p_refinement` is true, meaning Griffin will perform local p-refinement for decusping.
 We explicitly add it here to show the existence of this parameter and users can choose h-refinement by setting this parameter to false.
 When this parameter is true, libMesh requires the mesh in the same order of the maximum local p-refinement order, thus we must also set `second_order` in the Mesh input block to true.
-It is often useful debug the offset by creating a simplified input that has drum position outputted to exodus. This can be done using the following debug option:
+It is often useful to debug the offset by creating a simplified input that has drum position outputted to exodus. This can be done using the following debug option:
 
 !listing microreactors/drum_rotation/neutronics_eigenvalue.i
   block=Debug
@@ -205,7 +205,7 @@ These properties are applied using `HeatConductionMaterial` and `GenericConstant
   id=lst:thermal_mat
 
 Since the materials in the drum region change based on the position of the control drum, `ControlDrumMaterial` is used to set all these properties.
-Based on the drum position (provided by a post-processor values received from the main application), these materials choose one of the properties of all segments on local quadrature points by which segment of the control drum they are located, either absorber or graphite.
+Based on the drum position (provided by post-processor values received from the main application), these materials choose one of the properties of all segments on local quadrature points by which segment of the control drum they are located, either absorber or graphite.
 
 ### Physics
 
@@ -218,7 +218,7 @@ For this model, DFEM-SN discretization is used for the neutronics. The angular q
   caption=Defining the physics in the neutronics input
   id=lst:transport_systems
 
-The initial power for this model is 2 MWth. Due to the 1/12th 2D geometry, this power equations to 83.333 kW/m in the simulation. The `PowerDensity` syntax in griffin adds an auxiliary variable for the computed power density field:
+The initial power for this model is 2 MWth. Due to the 1/12th 2D geometry, this power equates to 83.333 kW/m in the simulation. The `PowerDensity` syntax in griffin adds an auxiliary variable for the computed power density field:
 
 !listing microreactors/drum_rotation/neutronics_eigenvalue.i
   block=PowerDensity
@@ -258,7 +258,7 @@ The coupling between the neutronics and thermal inputs utilize the `MultiApps` a
   id=ls:ss_multiapp
 
 
-Power density and drum position are transferred to the sub-application and temperatures are retrieved. Power density simply uses a `MultiAppCopyTransfer`, which directly copies the degrees of freedom of the variable from the main application to the sub-application. The drum position is computed as a post-processor, where the data is transferred via `MultiAppReporterTransfer`. Since the cross sections are tabulated with separate temperatures for fuel and non-fuel. However, these variables must be defined everywhere in order to evaluate the cross sections. To do this, we use `MultiAppGeneralFieldNearestLocationTransfer` that is block restricted on the sub-application side. This transfer will then do a direct degree a freedom transfer for `Tfuel` in the fuel region and extrapolate from the nearest node in the non-fuel region. The same goes for `Tmod` in the non-fuel vs. fuel regions.
+Power density and drum position are transferred to the sub-application and temperatures are retrieved. Power density simply uses a `MultiAppCopyTransfer`, which directly copies the degrees of freedom of the variable from the main application to the sub-application. The drum position is computed as a post-processor, where the data is transferred via `MultiAppReporterTransfer`. Since the cross sections are tabulated with separate temperatures for fuel and non-fuel. However, these variables must be defined everywhere in order to evaluate the cross sections. To do this, we use `MultiAppGeneralFieldNearestLocationTransfer` that is block restricted on the sub-application side. This transfer will then do a direct degree of freedom transfer for `Tfuel` in the fuel region and extrapolate from the nearest node in the non-fuel region. The same goes for `Tmod` in the non-fuel vs. fuel regions.
 
 !listing microreactors/drum_rotation/neutronics_eigenvalue.i
   block=Transfers
@@ -314,7 +314,7 @@ The files are loaded with the same objects (must also be the same name) with par
 In order to compute point-kinetics parameters, like dynamic reactivity and mean generation time, Griffin requires the computation of an adjoint solution.
 This is done by running the adjoint version of the steady-state neutronics input.
 The adjoint input is basically the same as the forward input, with a couple key differences.
-First, the problem is de-coupled, so there are not `MultiApps` or `Transfers` and the thermal solution is loaded from forward solution file.
+First, the problem is de-coupled, so there are no `MultiApps` or `Transfers` and the thermal solution is loaded from forward solution file.
 Second, `TransportSystems` must have the parameter `for_adjoint = true` set.
 
 !listing microreactors/drum_rotation/neutronics_adjoint.i
@@ -331,7 +331,7 @@ The transient input for neutronics is largely identical to the steady-state vers
   caption=Changes for neutronics transient input
   id=lst:neutronics_transient
 
-Finally, the executioner is changed to `IQSSweepUpdate`, which utilized the improved quasi-static method (IQS). The algorithm this executioner implements is described in detail in [!cite](Prince2023Neutron). The `pke_param_csv = true` parameter triggers an output of point kinetics parameters and `output_micro_csv = true` outputs the detailed power profile of the transient.
+Finally, the executioner is changed to `IQSSweepUpdate`, which utilizes the improved quasi-static method (IQS). The algorithm this executioner implements is described in detail in [!cite](Prince2023Neutron). The `pke_param_csv = true` parameter triggers an output of point kinetics parameters and `output_micro_csv = true` outputs the detailed power profile of the transient.
 
 !listing microreactors/drum_rotation/neutronics_transient.i
   block=Executioner
@@ -340,7 +340,7 @@ Finally, the executioner is changed to `IQSSweepUpdate`, which utilized the impr
 
 We use a simple constant time step size for this transient.
 Numerical results indicate that the time step size needs to be smaller than a threshold to avoid negative solutions close to the peak power.
-A better time-stepping scheme with time adaptation can possibly applied in the future.
+A better time-stepping scheme with time adaptation can possibly be applied in the future.
 
 #### Thermal Transient
 
@@ -420,7 +420,7 @@ Finally, the coupled transient can be run, which produces several output files w
 - `neutronics_transient_out.csv`: Contains global neutronics-evaluated quantities, like power.
 - `neutronics_transient_out_bison0.csv`: Contains global thermal-evaluated quantities, like average and max temperatures.
 - `neutronics_transient_out_pke_params.csv`: Contains point-kinetics parameters, like reactivity.
-- `neutronics_transient_out_micro_power.csv`: Contains the flux amplitude, which can be used obtain a detailed temporal profile of the power.
+- `neutronics_transient_out_micro_power.csv`: Contains the flux amplitude, which can be used to obtain a detailed temporal profile of the power.
 
 !listing
 mpiexec -n <n> griffin-opt -i neutronics_transient.i

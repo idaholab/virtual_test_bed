@@ -20,7 +20,7 @@ Additionally, the steady-state delayed neutron precursor group distributions cal
 !media msr/msre/MSRE_pgh_dnps.png
        style=width:110%;margin-left:auto;margin-right:auto
        id=MSRE_pgh_dnps
-       caption=Long lived DNP Group 1 (left), Medium lived DNP group 3(center), and short lived DNP group 6 (right).
+       caption=Long lived DNP Group 1 (left), Medium lived DNP group 3 (center), and short lived DNP group 6 (right).
 
 
 ## Execution

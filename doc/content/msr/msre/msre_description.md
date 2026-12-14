@@ -67,7 +67,7 @@ of which the thermophysical properties are listed in [fuel_salt_properties].
 
 A conventional, cross-baffled, shell-and-tube type heat exchanger was used in MSRE.
 The fuel salt flows on the shell side while the coolant salt flows through the tube side.
-The coolant salt in the heat changer is LiF-BeF$_2$ (0.66-0.34) [!citep](Guymon1973), of which the major thermophysical properties are summarized in [coolant_salt_properties].
+The coolant salt in the heat exchanger is LiF-BeF$_2$ (0.66-0.34) [!citep](Guymon1973), of which the major thermophysical properties are summarized in [coolant_salt_properties].
 Due to the space limitation in the reactor cell, a U-tube configuration is adopted, which results in a heat exchanger of roughly 2.5 m in length.
 The shell diameter is 0.41 m while the tube has a diameter of 1.27 cm and a thickness of 1.07 mm. Given a triangular arrangement of the tubes, the hydraulic diameters are 2.09 cm (shell-side) and 1.06 cm (tube-side).
 The construction material of heat exchanger is Hastelloy® N alloy with the properties listed in [steel_properties].

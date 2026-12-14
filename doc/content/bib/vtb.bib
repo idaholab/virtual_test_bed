@@ -1969,6 +1969,42 @@ year = {2023}
   month = {4}
 }
 
+@inproceedings{nacie_paper,
+  author = {Yang, Gang and Bodet, Nicolas and Moisseytsev, Anton and Zou, Ling and Hu, Rui},
+  title = {{Validation of Coupled SAM and MOOSE-Subchannel Simulation Using NACIE Test}},
+  booktitle = {Proceedings of the 21st International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-21)},
+  address = {Busan, Korea},
+  month = aug,
+  year = {2025}
+}
+
+@techreport{di_piazza2024nacieup,
+  author = {Di Piazza, Ivan and Hassan, H. and Lorusso, P. and Martelli, D.},
+  title = {{Benchmark Specifications for NACIE-UP Facility: Non-Uniform Power Distribution Tests}},
+  institution = {ENEA},
+  number = {NA-I-R-542 Rev. 5},
+  year = {2024},
+  month = dec
+}
+
+@inproceedings{di_piazza2025nacie,
+  author = {{Ivan Di Piazza, et. al}},
+  title = {{The IAEA Benchmark on Transition from Forced to Natural Circulation with NACIE Heavy Liquid Metal Loop}},
+  booktitle = {Proceedings of the 21st International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-21)},
+  address = {Busan, Korea},
+  month = aug,
+  year = {2025}
+}
+
+@inproceedings{moisseytsev2025nacie,
+  author = {Moisseytsev, Anton},
+  title = {{Simulation of NACIE Benchmark Tests with the SAS4A/SASSYS-1 Code}},
+  booktitle = {Proceedings of the 21st International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-21)},
+  address = {Busan, Korea},
+  month = aug,
+  year = {2025}
+}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Divertor monoblock
 
@@ -2448,6 +2484,20 @@ institution={Argonne National Lab.(ANL), Argonne, IL (United States)}
   year         = {2021},
   month        = {11}
 }
+
+@article{hansel2024,
+title = {The {MOOSE} Thermal Hydraulics Module},
+author = {Hansel, Joshua and Andrs, David and Charlot, Lise and Giudicelli, Guillaume},
+abstractNote = {The Multiphysics Object-Oriented Simulation Environment (MOOSE) is an open-source object-oriented finite element framework written in C++ (Lindsay et al., 2022). The Thermal Hydraulics Module (THM) is an optional MOOSE physics module that provides capabilities for studying thermal hydraulic systems. Its core capability lies in assembling a network of coupled components, for instance, pipes, junctions, and valves. THM provides several new systems to MOOSE to enable and facilitate thermal hydraulic simulations, most notably the Components system, which provides a higher-level syntax to MOOSE’s lower-level objects. This system is extensible by the user, but the current library primarily includes components based on a one-dimensional, single-phase, variable-area, compressible flow model, as well as heat conduction.},
+doi = {10.21105/joss.06146},
+journal = {Journal of Open Source Software},
+number = 94,
+volume = 9,
+place = {United States},
+year = {2024},
+month = {2}
+}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % references for 200MWth General Pebble Bed Reactor (GPBR200) model
@@ -2975,4 +3025,32 @@ institution={Argonne National Lab.(ANL), Argonne, IL (United States)}
     year = {2025},
     number = {INL/RPT-25-88770},
     month = {November}
+}
+
+@article{barua2024assessment,
+    author = {Barua, Bipul and Messner, Mark C.},
+    title = {Assessment of stress relaxation cracking of austenitic components in regard to the {ASME Section III, Division 5} rules},
+    journal = {NRC},
+    year = {2024},
+    url = {https://www.nrc.gov/docs/ML2432/ML24323A060.pdf}
+}
+
+@techreport{yang2025improved,
+    author = {Yang, Cheng-Hau and Messner, Mark C. and Hu, Tianchen},
+    title = {Improved Weld Residual Stress Modeling System in {BlackBear}},
+    institution = {Argonne National Laboratory},
+    address = {Argonne, IL, United States},
+    year = {2025},
+    number = {ANL-25/23},
+    url = {https://www.osti.gov/biblio/2583685}
+}
+
+@techreport{munday2026integrated,
+    author = {Munday, Lynn Brendon and Spencer, Benjamin W. and Hu, Tianchen and Barua, Bipul and Yang, Cheng-Hau},
+    title = {Integrated Simulation of Weld Residual Stress Evolution and Crack Propagation Using {XFEM}},
+    institution = {Idaho National Laboratory},
+    address = {Idaho Falls, ID, United States},
+    year = {2026},
+    number = {INL/RPT-26-93507},
+    doi = {10.2172/3391368}
 }

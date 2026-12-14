@@ -28,7 +28,7 @@ The High Temperature Test Facility (HTTF) [!citep](Gutowska2019) is an integral 
        caption=The High Temperature Test Facility (used with permission, source: [OECD/NEA Benchmark Website](https://www.oecd-nea.org/jcms/pl_71708/thermal-hydraulic-code-validation-benchmark-for-high-temperature-gas-cooled-reactors-using-httf-data-htgr-t/h)).
 
 The SAM [!citep](Hu2021) model for the HTTF is based on the so-called 2D ring model approach to approximate a 3D geometry ([2d_ring]). In this approach, all components including the ceramic matrix, graphite heaters, coolant channels, core barrel, pressure vessel, and reactor cavity cooling system (RCCS) are modeled as concentric cylindrical rings. In the 2D ring model, this heat transfer pathway is represented by the sequence heater ring – ceramic ring – coolant ring – ceramic ring – heater ring, etc. The HTTF core is modeled with 13 coolant rings, 11 heater rings,
-25 ceramic rings. One ring each is used to model the stagnant helium gaps, upcomer, core barrel, reactor pressure vessel, RCCS, and the RCCS air cavity.
+and 25 ceramic rings. One ring each is used to model the stagnant helium gaps, upcomer, core barrel, reactor pressure vessel, RCCS, and the RCCS air cavity.
 
 !media httf/httf_sam_model/F2_RingModel.png
        style=width:50%
@@ -137,8 +137,8 @@ This block describes the calculation process flow. The users can specify the sta
 There are three types of output files:
 
 - +HTTF-SS.csv+: this is a +csv+ file that writes the user-specified scalar and vector variables to a comma-separated-values file. The data can be imported to Excel for further processing.
-- +HTTF-SS_checkpoint_cp+: this is a sub-folder that save snapshots of the simulation data including all meshes, solutions. Users can restart the run from where it ended using the file in the checkpoint folder.
-- +HTTF-SS_out.displaced.e+: this is a +ExodusII+ file that has all mesh and solution data. Users can use Paraview to open this +.e+ file to visualize, plot, and analyze the data.
+- +HTTF-SS_checkpoint_cp+: this is a sub-folder that saves snapshots of the simulation data including all meshes, solutions. Users can restart the run from where it ended using the file in the checkpoint folder.
+- +HTTF-SS_out.displaced.e+: this is an +ExodusII+ file that has all mesh and solution data. Users can use Paraview to open this +.e+ file to visualize, plot, and analyze the data.
 
 ## Results
 

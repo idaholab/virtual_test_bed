@@ -80,13 +80,13 @@ This block sets up the neutron transport governing equation in the diffusion app
 
 ### AuxVariables
 
-This block sets up the auxilliary variables that will be calculated and tracked throughout the runtime of the simulation.
+This block sets up the auxiliary variables that will be calculated and tracked throughout the runtime of the simulation.
 
 !listing htgr/leu_pulse/init_refcube.i block=AuxVariables language=cpp
 
 ### AuxKernels
 
-This block defines the equations used to calculate auxilliary values for use in the simulation.
+This block defines the equations used to calculate auxiliary values for use in the simulation.
 
 !listing htgr/leu_pulse/init_refcube.i block=AuxKernels language=cpp
 
@@ -227,13 +227,13 @@ This block is used to insert reactivity to start the pulse from the initial cond
 
 ### AuxVariables
 
-This block sets up the power density, integrated power, and other auxilliary variables
+This block sets up the power density, integrated power, and other auxiliary variables
 
 !listing htgr/leu_pulse/refcube.i block=AuxVariables language=cpp
 
 ### AuxKernels
 
-This block defines the equations used to calculate auxilliary values for use in the simulation.
+This block defines the equations used to calculate auxiliary values for use in the simulation.
 
 !listing htgr/leu_pulse/refcube.i block=AuxKernels language=cpp
 

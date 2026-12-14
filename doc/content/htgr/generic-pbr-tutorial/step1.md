@@ -181,4 +181,4 @@ desired_mfr = 6.000000e+01
 inlet_mfr = -5.999997e+01
 outlet_mfr = 5.999997e+01
 
-We conserve mass, since `inlet_mfr` and `outlet_mfr` are identical. The mass flow rate is also very close to what we expect ($60$ kg/s). The small difference orgininates from truncating the decimals of the assumed density when computing the inlet velocity.
+We conserve mass, since `inlet_mfr` and `outlet_mfr` are identical. The mass flow rate is also very close to what we expect ($60$ kg/s). The small difference originates from truncating the decimals of the assumed density when computing the inlet velocity.

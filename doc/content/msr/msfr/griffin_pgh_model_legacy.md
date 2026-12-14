@@ -24,7 +24,7 @@ The second term---the pressure gradient---is handled with,
 
 !listing msr/msfr/steady/legacy/run_ns.i block=FVKernels/u_pressure
 
-The third and fourth term---the Reynolds Stress and the Viscous Tensor---with,
+The third and fourth terms---the Reynolds Stress and the Viscous Tensor---with,
 
 !listing msr/msfr/steady/legacy/run_ns.i block=FVKernels/u_turbulent_diffusion_rans FVKernels/u_molecular_diffusion
 

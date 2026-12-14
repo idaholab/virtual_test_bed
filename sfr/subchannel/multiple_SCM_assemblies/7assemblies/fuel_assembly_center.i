@@ -20,7 +20,7 @@ duct_thickness = '${fparse 0.3966*scale_factor}'
 fuel_pin_pitch = '${fparse 0.8966*scale_factor}'
 fuel_pin_diameter = '${fparse 0.7714*scale_factor}'
 wire_z_spacing = '${fparse 20.43*scale_factor}' ###
-wire_diameter = '${fparse 0.1307*scale_factor}' #check
+wire_diameter = '${fparse fuel_pin_pitch - fuel_pin_diameter}'
 n_rings = 10
 length_entry_fuel = '${fparse 160.92*scale_factor}'
 length_heated_fuel = '${fparse 85.82*scale_factor}'
@@ -85,7 +85,6 @@ duct_inside = '${fparse duct_outside - 2 * duct_thickness}'
 [SubChannel]
   type = TriSubChannel1PhaseProblem
   fp = sodium
-  n_blocks = 1
   P_out = ${P_out}
   compute_density = true
   compute_viscosity = true
@@ -108,13 +107,13 @@ duct_inside = '${fparse duct_outside - 2 * duct_thickness}'
 
 [SCMClosures]
   [cheng]
-    type = SCMFrictionUpdatedChengTodreas
+    type = SCMFrictionChenTodreas
   []
   [gnielinski]
     type = SCMHTCGnielinski
   []
   [cheng_todreas]
-    type = SCMMixingChengTodreas
+    type = SCMMixingChenTodreas
   []
 []
 

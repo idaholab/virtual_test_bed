@@ -15,7 +15,7 @@ During the DLOFC transient simulation, coupled neutronics and thermal-hydraulics
 4. Temperature distributions change mainly in the radial direction, and there is a significant change in the solid temperature of the reflector and RPV regions.
 5. The maximum fuel temperature reaches 1503.26 °C (1776.41 K) during DLOFC transient compared to the reference results which is around 1500 °C [!citep](zheng2018study) and [!citep](strydom2008tinte).
 
-The set of input files to run the DLOFC can be thought of as the left hand side of the app setup show in [apps_setup_3].
+The set of input files to run the DLOFC can be thought of as the left hand side of the app setup shown in [apps_setup_3].
 
 !media media/htrpm_coremultiphysics/apps_setup_3.png
   style=width:50%

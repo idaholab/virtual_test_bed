@@ -4,7 +4,7 @@ The High Temperature Engineering Test Reactor (HTTR) is a graphite moderated and
 
 !media media/htgr/httr/httrJAEA.png
     style=width:45%
-    caption=Figure 1: Drawing plan of the HTTR in built in Ibaraki, Japan, [!cite](JAEA_httr).
+    caption=Figure 1: Drawing plan of the HTTR built in Ibaraki, Japan, [!cite](JAEA_httr).
 
 In 2021, following a safety review by the Nuclear Regulation Authority, the HTTR was restarted. As a part of a cooperative effort between Japan and the United States (U.S.) under the Civil Nuclear Energy Research and Development Working Group (CNWG), the Advanced Reactor Technologies (ART) program at Idaho National Laboratory (INL) and JAEA involves a multi-national research project sponsored by the Nuclear Energy Agency of the Organization of Economic Cooperation and Development [!cite](osti_1893099,LABOURE2023109838).
 
@@ -37,7 +37,7 @@ The general HTTR design specifications are summarized below in Table I, from [!c
 | Fuel Type                                         | Pin in Block        |             |
 | Burnup Period                                     | 660                 | EFPD        |
 | Coolant Material/Flow                             | Helium Gas/Downward |             |
-| Reflector Thickness: Top/Slide/Bottom             | 1.16/0.99/1.16      | m           |
+| Reflector Thickness: Top/Side/Bottom              | 1.16/0.99/1.16      | m           |
 | Number of Fuel Assemblies                         | 150                 |             |
 | Number of Fuel Columns                            | 30                  |             |
 | Number of Control Rod Pairs: In Core/In Reflector | 7/9                 |             |

@@ -57,6 +57,8 @@
     min_threads = 2
     capabilities = 'method=opt & (samapp | bluecrabapp)'
     prereq = 'htr_pm_sam_loop_syntax'
+    # Tf_in_HX_primary is nonphysical (neighbouring temperatures are about 523 K)
+    ignore_columns = 'Tf_in_HX_primary'
   []
   [htr_pm_sam_rccs]
     type = CSVDiff

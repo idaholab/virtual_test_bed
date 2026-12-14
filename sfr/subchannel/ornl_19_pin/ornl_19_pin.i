@@ -40,7 +40,6 @@ P_out = 2.0e5 # Pa
 [SubChannel]
   type = TriSubChannel1PhaseProblem
   fp = sodium
-  n_blocks = 1
   P_out = 2.0e5
   compute_density = true
   compute_viscosity = true
@@ -51,7 +50,6 @@ P_out = 2.0e5 # Pa
   segregated = false
   verbose_multiapps = true
   verbose_subchannel = true
-  interpolation_scheme = upwind
   # Heat Transfer Correlations
   pin_HTC_closure = 'Dittus-Boelter'
   # friction model
@@ -63,13 +61,13 @@ P_out = 2.0e5 # Pa
 
 [SCMClosures]
   [cheng]
-    type = SCMFrictionUpdatedChengTodreas
+    type = SCMFrictionChenTodreas
   []
   [Dittus-Boelter]
     type = SCMHTCDittusBoelter
   []
   [cheng_todreas]
-    type = SCMMixingChengTodreas
+    type = SCMMixingChenTodreas
     CT = 2.6
   []
 []

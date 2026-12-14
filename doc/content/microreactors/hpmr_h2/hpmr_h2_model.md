@@ -6,7 +6,7 @@
 
 ## Mesh
 
-The reactor module in MOOSE [!citep](MOOSEReactorModule) was used to generate three different meshes for: (a) the Discontinuous Finite Element (DFEM) discrete ordinates (SN) neutronic solver shown in [hpmr_h2_mesh] (a), one for the Bison model, shown in [hpmr_h2_mesh] (b), and one for the Coarse Mesh Finite Difference (CMFD) acceleration mesh. displayed in [hpmr_h2_mesh] (c). A one-twelfth radially reflected geometry was built by exploiting the problem symmetry to minimize the number of degrees of freedom and increase the speed of calculations [!citep](Terlizzi2023).
+The reactor module in MOOSE [!citep](MOOSEReactorModule) was used to generate three different meshes for: (a) the Discontinuous Finite Element (DFEM) discrete ordinates (SN) neutronic solver shown in [hpmr_h2_mesh] (a), one for the Bison model, shown in [hpmr_h2_mesh] (b), and one for the Coarse Mesh Finite Difference (CMFD) acceleration mesh, displayed in [hpmr_h2_mesh] (c). A one-twelfth radially reflected geometry was built by exploiting the problem symmetry to minimize the number of degrees of freedom and increase the speed of calculations [!citep](Terlizzi2023).
 
 !media hpmr_h2/hpmr_h2_mesh2.jpeg
     caption= (a) DFEM-SN mesh, (b) Bison mesh, and (c) CMFD mesh [!citep](Terlizzi2023).
@@ -55,7 +55,7 @@ Griffin is the parent application for this simulation and is the input associate
 
 !listing microreactors/hpmr_h2/steady/neutronics_eigenvalue.i block=TransportSystems language=cpp
 
-The fixed point logics based upon the effective multiplication factor convergence within 1 pcm is enforced through "fixed_point_solve_outer = true" and the imposition of the multiplication factor as a custom postprocessor in the executioner block.
+The fixed point logic based upon the effective multiplication factor convergence within 1 pcm is enforced through "fixed_point_solve_outer = true" and the imposition of the multiplication factor as a custom postprocessor in the executioner block.
 
 !listing microreactors/hpmr_h2/steady/neutronics_eigenvalue.i block=Executioner language=cpp
 
@@ -71,7 +71,7 @@ The Bison input is used to solve the heat conduction problem in the solid and th
   \frac{\partial {c_H}}{\partial t} = \nabla \cdot [-D(\nabla {c_H} + \frac{Q {c_H}}{R T^2} \nabla T)],
 \end{equation}
 
-where D is the diffusion coefficient of hydrogen in $YH_x$, R is the gas constant, T is the temperature, and Q is the heat of transport . In the Bison input, the diffusion coefficient is set to one in order to accelerate the convergence for the steady-state calculations given than the asymptotic hydrogen distribution does not depend on the diffusion coefficient [!citep](Terlizzi2023). The Bison model is coupled to 101 heat pipes (HP) sub-applications that model the flow of sodium within the reactor. The 101 instances of HPs are generated in the correct position through the MultiApps system from the single heat pipe input described in the following section. The coupling between Bison and Sockeye is performed through convective boundary conditions.
+where D is the diffusion coefficient of hydrogen in $YH_x$, R is the gas constant, T is the temperature, and Q is the heat of transport . In the Bison input, the diffusion coefficient is set to one in order to accelerate the convergence for the steady-state calculations given that the asymptotic hydrogen distribution does not depend on the diffusion coefficient [!citep](Terlizzi2023). The Bison model is coupled to 101 heat pipes (HP) sub-applications that model the flow of sodium within the reactor. The 101 instances of HPs are generated in the correct position through the MultiApps system from the single heat pipe input described in the following section. The coupling between Bison and Sockeye is performed through convective boundary conditions.
 
 The full input is reported below for the sake of completeness.
 
@@ -110,7 +110,7 @@ Then, load the following modules:
 module load use.moose moose-apps direwolf
 ```
 
-Finally, to run the input, make sure you are in the correct directory, then use the run command below. The input being ran will be the neutronics file.
+Finally, to run the input, make sure you are in the correct directory, then use the run command below. The input being run will be the neutronics file.
 
 ```language=CPP
 mpirun -np 192 dire_wolf-opt -i neutronics_eigenvalue.i

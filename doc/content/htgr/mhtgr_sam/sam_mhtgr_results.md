@@ -19,11 +19,11 @@ There are three types of output files:
     to Excel for further processing or in Python using the `csv` module, Pandas,
     or other methods.
 
-2. +MHTGR_checkpoint_cp+: this is a sub-folder that save snapshots of the simulation
+2. +MHTGR_checkpoint_cp+: this is a sub-folder that saves snapshots of the simulation
     data including all meshes, solutions. Users can restart the run from where it ended
     using the file in the checkpoint folder.
 
-3. +MHTGR_out.displaced.e+: this is a `ExodusII` file that has all mesh and
+3. +MHTGR_out.displaced.e+: this is an `ExodusII` file that has all mesh and
     solution data. Users can use Paraview to open this .e file to visualize, plot,
     and analyze the data.
 

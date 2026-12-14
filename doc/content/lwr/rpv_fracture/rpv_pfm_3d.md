@@ -8,15 +8,15 @@
 
 ## High Level Summary of Model
 
-Probabilistic fracture mechanics (PFM) analyis assesses the probability of fracture at the location of any flaw in the population of flaws introduced in the RPV during the manufacturing process. PFM relies on the results of a thermomechanical model of the RPV that does not consider flaws to provide local stress and temperature conditions for each of the flaws considered.
+Probabilistic fracture mechanics (PFM) analysis assesses the probability of fracture at the location of any flaw in the population of flaws introduced in the RPV during the manufacturing process. PFM relies on the results of a thermomechanical model of the RPV that does not consider flaws to provide local stress and temperature conditions for each of the flaws considered.
 
-This problem demonstrates the probabilistic fracture mechanics analyis of an RPV, modeled in 3D, containing a population of flaws. It uses the results of the [3D Thermomechanical Model](rpv_thermomechanical_3d.md) for this analysis.
+This problem demonstrates the probabilistic fracture mechanics analysis of an RPV, modeled in 3D, containing a population of flaws. It uses the results of the [3D Thermomechanical Model](rpv_thermomechanical_3d.md) for this analysis.
 
 ## Computational Model Description
 
 The model evaluates the conditional probability of fracture initiation (CPI) for a population of flaws in an RPV, using a 3D  model to represent the global thermomechanical response. In addition to any 3D effects that may be present in the thermomechanical response (which are minimal in this case because spatially uniform cooling is applied), the model also includes 3D aspects of the RPV configuration, including the layout of the various subregions that make up the RPV and the spatial distribution of fluence.
 
-The layout of the subregions making up the RPV in this example is shown in [plates_and_welds].  The actual RPV is larger than the region represented here, but this subregion layout emcompasses the beltline region adjacent to the reactor core, which experiences the highest neutron flux and is typically the focus of RPV integrity analyses.
+The layout of the subregions making up the RPV in this example is shown in [plates_and_welds].  The actual RPV is larger than the region represented here, but this subregion layout encompasses the beltline region adjacent to the reactor core, which experiences the highest neutron flux and is typically the focus of RPV integrity analyses.
 
 !media lwr/rpv_fracture/plates_and_welds.png
       id=plates_and_welds
