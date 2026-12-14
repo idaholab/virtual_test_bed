@@ -1,4 +1,4 @@
-## Step 1
+# Step 1
 
 The first step creates an axially symmetric flow channel
 with a uniform porosity of $\epsilon = 0.39$. This region will become
@@ -14,7 +14,7 @@ and the fluid temperature will not be added as a variable.
 This tutorial uses the finite volume method to discretize the thermal-hydraulics equations.
 We solve a pseudo-transient problem (i.e., we let a transient run long enough to achieve a steady-state solution). This approach is usually more stable than solving a steady-state problem directly.
 
-### Geometry
+## Geometry
 
 We define the bed height and bed radius at the top of the input file.
 
@@ -44,7 +44,7 @@ It is shown in [step1geom].
         id=step1geom
         caption=Geometry for Step 1.
 
-### Setting the Fluid Properties
+## Setting the Fluid Properties
 
 Fluid properties are set by first defining a `HeliumFluidProperties` fluid properties object
 and second by creating a material that inserts the fluid properties into functors (if you do not know what a functor is then click [here](https://mooseframework.inl.gov/moose/syntax/FunctorMaterials/)).
@@ -76,7 +76,7 @@ and set equal to the `bed_porosity` parameter of 0.39.
 and `characteristic_length` is only used for computing Reynolds numbers, which are not
 required in Step 1; therefore, we set `characteristic_length = 1` for now.
 
-### Setting up the Thermal-Hydraulics Problem
+## Setting up the Thermal-Hydraulics Problem
 
 The thermal-hydraulics problem is set up using the finite volume Navier-Stokes action.
 This action is discussed in detail [here](https://mooseframework.inl.gov/source/actions/NSFVAction.html).
@@ -136,7 +136,7 @@ at the beginning of the input file:
 
 !listing htgr/generic-pbr-tutorial/step1.i start=outlet_pressure end=[Mesh]
 
-### Checking Mass Conservation
+## Checking Mass Conservation
 
 We use postprocessors to compute the inlet and outlet mass flow rates.
 
@@ -157,7 +157,7 @@ $\vec{v}$, and the normal on the surface by $\vec{n}$, then `VolumetricFlowRate`
 For $a$ set to density, this is the mass flow rate. We expect all three
 postprocessors to be identical.
 
-### Executioner
+## Executioner
 
 The executioner object is explained in detail [here](https://mooseframework.inl.gov/syntax/Executioner/). For Step 1 we use these specifications:
 
@@ -165,7 +165,7 @@ The executioner object is explained in detail [here](https://mooseframework.inl.
 
 We run a transient to the `end_time` of 100 seconds. The time steps are selected adaptively based on the number of nonlinear iterations used by the previous timestep. Details on `IterationAdaptiveDT` can be found [here](https://mooseframework.inl.gov/source/timesteppers/IterationAdaptiveDT.html). A maximum timestep of $5$ seconds is used. We use Newton's method to solve the problem and solve the linear problem using lower-upper (LU) decomposition. Relative and absolute convergence tolerances are set to $10^{-6}$.
 
-### Results
+## Results
 
 Execute `step1.i` by:
 

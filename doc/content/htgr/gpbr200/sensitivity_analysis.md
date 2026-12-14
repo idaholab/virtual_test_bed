@@ -1,9 +1,5 @@
 # GPBR200 Design-Space Sensitivity Analysis
 
-*Contact: Zachary M. Prince, zachary.prince@inl.gov*
-
-*Model link: [GPBR200 Sensitivity Analysis](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/gpbr200/sensitivity_analysis)*
-
 The MOOSE stochastic tools module (STM) contains utilities and capabilities
 useful for stochastic simulation of MOOSE-based models [!citep](Slaughter2023). In this exposition, a
 sensitivity analysis is performed on the GPBR200 equilibrium core model using
@@ -75,7 +71,6 @@ of the model:
 !listing gpbr200/sensitivity_analysis/stm_base_sampling.i
     start=Kernel radius
     end=[StochasticTools]
-
 
 The STM utilizes the `MultiApps` system to perform the sampling, namely with
 `SamplerFullSolveMultiApp`. In this block, the GPBR200 input is specified; along

@@ -1,9 +1,9 @@
-## Step 3
+# Step 3
 
 In this step, we make the flow problem heterogeneous.
 Above the pebble bed in a pebble-bed reactor is usually a cavity that is only filled with fluid (i.e., it has a porosity of 1). The interface between the cavity and the bed is modeled as a sharp discontinuity in both porosity and correlations (i.e., momentum and energy transfer; e.g., very small pressure drop in the cavity and much larger pressure drop in the bed).
 
-### Modifying the Geometry
+## Modifying the Geometry
 
 We distinguish the two regions, cavity and bed, by assigning the elements in each to different blocks. This is accomplished in the mesh generation process.
 

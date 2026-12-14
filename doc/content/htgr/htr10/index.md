@@ -1,8 +1,4 @@
-# Griffin HTR-10 Model and Results
-
-*Contact: Joshua Hanophy, Joshua.Hanophy.at.inl.gov*
-
-*Model link: [HTR-10 Griffin Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/htr10)*
+# HTR-10 Griffin Model and Results
 
 !tag name=HTR-10 Griffin Neutronics Model
      description=HTR-10 core neutronics eigenvalue simulation
@@ -19,7 +15,11 @@
            sponsor:NRC
            institution:INL
 
-[Griffin HTR-10 Model](htr10/griffin_htr10_model.md)
+!vtb_model_summary
+  contact_names=Joshua Hanophy
+  contact_emails=joshua.hanophy@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/htr10
 
-[Griffin HTR-10 Results](htr10/griffin_htr10_results.md)
-
+!vtb_model_nav
+    [Model](htr10/griffin_htr10_model.md)
+    [Results](htr10/griffin_htr10_results.md)

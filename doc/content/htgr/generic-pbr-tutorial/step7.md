@@ -1,4 +1,4 @@
-## Step 7
+# Step 7
 
 In Step 7, we add the bypass flow through the control rod. The flow splits at the upper
 plenum into the portion that flows through the bed and a small bypass flow portion (a few percent)

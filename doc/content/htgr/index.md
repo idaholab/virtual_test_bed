@@ -12,27 +12,19 @@
 
 [Bison TRISO model](triso/index.md)
 
-[Griffin HTR-10 model](htr10/index.md)
+[HTR-10 Griffin model](htr10/index.md)
 
-[RELAP-7 High Temperature Test Facility (HTTF) model](httf/index.md)
-
-[Nek5000/RS HTTF lower plenum CFD model](httf/lower_plenum_cfd.md)
-
-[SAM HTTF 2D ring model](httf/httf_sam_model.md)
+[High Temperature Test Facility (HTTF)](httf/index.md)
 
 [SAM Generic Pebble Bed HTGR model](generic-pbr/index.md)
 
 [LEU Pulse](leu_pulse/index.md)
 
-[HTTR multiphysics core model](httr/index.md)
-
-[HTTR loss-of-forced-cooling transient model](httr/transient.md)
+[High Temperature Engineering Test Reactor (HTTR) Models](httr/index.md)
 
 [Pronghorn Generic Pebble Bed HTGR Tutorial](generic-pbr-tutorial/index.md)
 
-[SAM HTR-PM model](htr-pm/sam-model/index.md)
-
-[HTR-PM multiphysics](htr-pm/core-multiphysics/index.md)
+[htr-pm/index.md]
 
 [3D-MHTGR mesh](3D_MHTGR/index.md)
 

@@ -1,9 +1,5 @@
 # GPBR200 Multiphysics Coupling
 
-*Contact: Zachary M. Prince, zachary.prince@inl.gov*
-
-*Model link: [GPBR200 Coupled Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/gpbr200/coupling)*
-
 Here the input for the fully coupled GPBR200 model is presented. This combines
 the physics presented in the [neutronics model](gpbr200/core_neutronics.md),
 [thermal hydraulics model](gpbr200/core_thermal_hydraulics.md), and
@@ -45,7 +41,6 @@ only adjustment is in the `Outputs` to reduce the amount of screen output.
 !listing gpbr200/coupling/gpbr200_ss_bsht_pebble_triso.i
     diff=gpbr200/pebble_thermomechanics/gpbr200_ss_bsht_pebble_triso.i
     block=Outputs
-
 
 ### Thermal Hydraulics Input
 
@@ -99,7 +94,6 @@ groups.
 
 !listing gpbr200/coupling/gpbr200_ss_gfnk_reactor.i
     block=AuxVariables/Tfuel_max AuxVariables/Tmod_max AuxVariables/ppd_max AuxKernels
-
 
 ## Results
 

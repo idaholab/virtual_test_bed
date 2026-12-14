@@ -195,19 +195,3 @@ for Linux (WSL). Griffin can be run from the shell prompt as shown below:
 griffin-opt -i xe100_ss.i
 
 ```
-
-\\
-
-### Links
-
-[Griffin Open Xe-100 index](open-xe100/index.md)
-
-[Griffin Open Xe-100 null transient](open-xe100/open-xe100_null.md)
-
-[Griffin Open Xe-100 IQS transient](open-xe100/open-xe100_iqs.md)
-
-[Griffin Open Xe-100 PKE transient](open-xe100/open-xe100_pke.md)
-
-[Griffin Open Xe-100 results](open-xe100/open-xe100_results.md)
-
-[Griffin Open Xe-100 model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/open-xe100)

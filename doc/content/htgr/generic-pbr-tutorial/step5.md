@@ -1,4 +1,4 @@
-## Step 5
+# Step 5
 
 Step 5 makes the following changes to the model:
 

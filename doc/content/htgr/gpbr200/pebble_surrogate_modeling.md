@@ -1,9 +1,5 @@
 # GPBR200 Pebble Surrogate Modeling
 
-*Contact: Zachary M. Prince, zachary.prince@inl.gov*
-
-*Model link: [GPBR200 Pebble Surrogate](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/gpbr200/pebble_surrogate_modeling)*
-
 ## Motivation
 
 In the [fully coupled GPBR200 model](gpbr200/coupling.md), the pebble heat

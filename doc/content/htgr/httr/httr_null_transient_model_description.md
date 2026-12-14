@@ -1,9 +1,5 @@
 # High Temperature Engineering Test Reactor (HTTR) Null Transient Model Description
 
-*Contact: Joshua Hanophy, Joshua.Hanophy.at.inl.gov*
-
-*Model link: [HTTR Null Transient](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr)*
-
 A detailed description of the steady-state model is available [here](httr/httr_steady_state_model_description.md). Only modifications necessary to set up a null-transient state are explained below.
 
 For all null-transient input files, initial conditions (`[ICs]` block and `initial_condition` parameters) have been removed. All child applications (thermal hydraulics and fuel element heterogeneous heat conduction) are restarted using the parent full core heat conduction checkpoint. The full-core neutronics model
@@ -48,7 +44,6 @@ will progress synchronized in time, there won't be an eigenvalue neutronics calc
 The `[Mesh]` block now loads the mesh the checkpoint created from the steady simulation homogenized simulation.
 
 !listing httr/steady_state_and_null_transient/full_core_ht_null.i block=Mesh
-
 
 #### Executioner
 
@@ -133,7 +128,6 @@ If you have already run the steady state calculation, you can skip the second st
 ```language=CPP
 
 module load use.moose moose-apps sabertooth
-
 
 mpirun -n 6 sabertooth-opt -i neutronics_eigenvalue.i
 

@@ -1,9 +1,5 @@
 # SAM MHTGR Model and Results
 
-*Contact: Thanh Hua, hua.at.anl.gov*
-
-*Model link: [MHTGR SAM Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/mhtgr_sam)*
-
 !tag name=MHTGR SAM Model
      description=Simulation of the MHTGR primary loop during steady-state operation
      image=https://mooseframework.inl.gov/virtual_test_bed/media/mhtgr/mhtgr_sam_model.png
@@ -19,7 +15,11 @@
                        sponsor:NEAMS
                        institution:ANL
 
-[SAM MHTGR model](mhtgr_sam/sam_mhtgr_model.md)
+!vtb_model_summary
+  contact_names=Thanh Hua
+  contact_emails=hua@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/mhtgr_sam
 
-[SAM MHTGR results](mhtgr_sam/sam_mhtgr_results.md)
-
+!vtb_model_nav
+    [Model](mhtgr_sam/sam_mhtgr_model.md)
+    [Results](mhtgr_sam/sam_mhtgr_results.md)

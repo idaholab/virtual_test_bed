@@ -1,4 +1,4 @@
-## Step 6
+# Step 6
 
 We build upon the previous step, by adding the upper/bottom plenum and the riser.  The inlet boundary has moved from the top of the cavity to the bottom of the riser and the outlet changed from the bottom of the bottom reflector to the right side of the bottom plenum.
 

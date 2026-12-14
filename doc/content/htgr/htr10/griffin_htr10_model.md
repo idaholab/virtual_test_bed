@@ -1,9 +1,5 @@
 # HTR-10 Griffin Neutronics Model
 
-*Contact: Joshua Hanophy, Joshua.Hanophy.at.inl.gov*
-
-*Model link: [HTR-10 Griffin Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/htr10)*
-
 The HTR-10 is a small pebble-bed test reactor rated at a thermal power
 of $10$ MWt intended as a steppingstone for the development of PBR
 technology in China.
@@ -93,7 +89,6 @@ denomination and a number density value of 1.
 If these definitions do not make sense now, we will
 clarify their uses and meanings in the subsequent
 blocks.
-
 
 !listing htgr/htr10/steady/htr-10-critical.i
          block=GlobalParams
@@ -206,7 +201,6 @@ The AuxVariable that the kernel acts on is defined with
 [!style color=red](scale_factor).
 Lastly, we tell it to
 [!style color=red](execute_on) the end of a time step.
-
 
 !listing htgr/htr10/steady/htr-10-critical.i
          block=AuxKernels

@@ -16,12 +16,13 @@
            sponsor:NRC
            institution:INL
 
-* Model Point of Contact: Mustafa Jaradat (mustafa.jaradat.at.inl.gov) *
+!vtb_model_summary
+  contact_names=Mustafa Jaradat
+  contact_emails=mustafa.jaradat@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/htr-pm/core-multiphysics
 
-[Model Description](htr-pm/core-multiphysics/model-description.md)
-
-[Neutronics Model](htr-pm/core-multiphysics/neutronics-model.md)
-
-[Thermal Fluid Model](htr-pm/core-multiphysics/thermal-fluid-model.md)
-
-[Depressurized Loss of Forced Cooling Transient](htr-pm/core-multiphysics/transient.md)
+!vtb_model_nav
+    [Model Description](htr-pm/core-multiphysics/model-description.md)
+    [Neutronics Model](htr-pm/core-multiphysics/neutronics-model.md)
+    [Thermal Fluid Model](htr-pm/core-multiphysics/thermal-fluid-model.md)
+    [DLOFC Transient](htr-pm/core-multiphysics/transient.md)
