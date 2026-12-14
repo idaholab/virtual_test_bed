@@ -4,7 +4,7 @@
 
 *Model summarized and documented by Dr. Khaldoon Al-Dawood
 
-*Model link: [CNRS Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/cnrs)*
+*Model link: [CNRS Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/cnrs)*
 
 CNRS molten salt reactor (MSR) benchmark is a coupled-physics numerical benchmark created to establish a verification
 problem for coupled-physics (i.e. neutronics and thermal-hydraulics) simulation. It was originally

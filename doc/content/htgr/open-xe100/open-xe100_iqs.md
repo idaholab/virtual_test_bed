@@ -40,7 +40,7 @@ griffin-opt -i xe100_iqs.i
 
 ```
 
-\\ 
+\\
 
 ### Links
 
@@ -54,4 +54,4 @@ griffin-opt -i xe100_iqs.i
 
 [Griffin Open Xe-100 results](open-xe100/open-xe100_results.md)
 
-[Griffin Open Xe-100 model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/open-xe100)
+[Griffin Open Xe-100 model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/open-xe100)

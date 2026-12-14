@@ -2,7 +2,7 @@
 
 *Contact: John Acierno (Penn State), Dillon Shaver (dshaver.at.anl.gov), and April Novak (anovak.at.anl.gov)*
 
-*Model link: [67-Pebble Core Model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/pb67_cardinal)*
+*Model link: [67-Pebble Core Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/pb67_cardinal)*
 
 !tag name=Conjugate Heat Transfer Simulation of a 67-Pebble Core
      description=High fidelity simulations of conjugate heat transfer in a pebble bed using MOOSE and NekRS for heat conduction and CFD respectively.

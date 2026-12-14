@@ -1,4 +1,4 @@
-## Results - Dynamic Multiphysics simulation of RIA
+# Results - Dynamic Multiphysics simulation of RIA
 
 This simulation studies a postulated reactivity insertion accident (RIA) in the GC-MR assembly by assuming a rapid partial withdrawal of the control rod that induces 1.03$ positive reactivity insertion at the hot full power condition. A 3-D dynamic Multiphysics simulation was completed by coupling Griffin, BISON, SAM, where the Griffin transport solver DFEM-SN with CMFD acceleration was used. As shown in [Fig_7], initially, the power rapidly increases to a high peak while the fuel temperature starts to slowly increase with time as shown in [Fig_8]. After about 0.65 sec the negative thermal reactivity feedback of the system (mainly Doppler reactivity feedback) becomes dominant and starts to decrease the power. Although after ~0.65 sec the reactor power starts to decrease, the fuel temperature continues to increase because the power level is still above the nominal power. [Fig_9] shows the 3-D temperature distribution at time = 0.65 sec where the maximum temperature is 1344 K. The maximum fuel temperature at the end of the simulation is ~1615K. 
 

@@ -75,7 +75,7 @@ merge takes, but it stays current with everything published on `main`.
 ## For Developers
 
 The Assistant lives inside this repository at
-[`vtb_assistant/`](https://github.com/idaholab/virtual_test_bed/tree/devel/vtb_assistant)
+[`vtb_assistant/`](https://github.com/idaholab/virtual_test_bed/tree/main/vtb_assistant)
 and ships and evolves alongside the models it documents. To build it
 yourself:
 

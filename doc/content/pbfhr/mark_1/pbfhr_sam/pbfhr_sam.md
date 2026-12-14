@@ -2,7 +2,7 @@
 
 *Contact: Jun Fang, fangj.at.anl.gov*
 
-*Model link: [FHR SAM Model](https://github.com/idaholab/virtual_test_bed/tree/devel/pbfhr/mark1/sam_model)*
+*Model link: [FHR SAM Model](https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/sam_model)*
 
 !tag name=FHR Core SAM Model
      description=Thermal hydraulics simulation of the Mk1-FHR reactor including the primary loop and passive heat exchanger systems. A normal operation and a loss of flow model are included

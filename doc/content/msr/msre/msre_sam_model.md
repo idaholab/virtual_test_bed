@@ -2,7 +2,7 @@
 
 *Contact: Jun Fang, fangj.at.anl.gov*
 
-*Model link: [Steady-State SAM Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/msre/steady_state)*
+*Model link: [Steady-State SAM Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/steady_state)*
 
 !tag name=Molten Salt Reactor Experiment SAM Model
      description=Steady state and reactivity insertion accident models of the MSRE primary loop

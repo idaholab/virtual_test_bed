@@ -1,7 +1,5 @@
 # Heat Pipe Microreactor with Hydrogen Redistribution (HPMR-H$_2$) Description
 
-*Contact: Stefano Terlizzi sbt5572.at.psu.edu, Mustafa Jaradat Mustafa.Jaradat.at.inl.gov*
-
 ## Introduction
 
 The VTB Heat Pipe Microreactor with Hydrogen Redistribution (HPMR-H$_2$) model is based upon the Simplified Microreactor Benchmark Assessment problem described in [!citep](Terlizzi2023). The latter is a numerical assessment problem based on the  Empire reactor [!citep](Empire) and the problem described in [!citep](ArgonneReport). The details of the design were made generic enough to avoid any proprietary concerns, but specific enough to capture the primary design characteristics of the envisioned HP-cooled monolithic microreactors.  In this model, the coupled neutron transport, heat transfer, HP response, and hydrogen redistribution equations are solved.

@@ -2,7 +2,7 @@
 
 *Contact: Guillaume Giudicelli, guillaume.giudicelli.at.inl.gov*
 
-*Model link: [FHR Steady-State Multiphysics Model](https://github.com/idaholab/virtual_test_bed/tree/devel/pbfhr/mark1/steady)*
+*Model link: [FHR Steady-State Multiphysics Model](https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/steady)*
 
 !tag name=FHR Core Steady-State Model
        description=Steady state multiphysics model of the Mk1-FHR using Griffin and Pronghorn in 2D-RZ geometry

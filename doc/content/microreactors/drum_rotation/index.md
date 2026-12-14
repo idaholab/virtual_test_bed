@@ -1,9 +1,5 @@
 # Micro Reactor Drum Rotation
 
-*Contact: Zachary Prince, zachary.prince.at.inl.gov, Yaqi Wang, yaqi.wang.at.inl.gov*
-
-*Model link: [Micro Reactor Drum Rotation Model](https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/drum_rotation)*
-
 !tag name=Micro Reactor Drum Rotation model
      description=This 2D model of an Empire-like reactor core studies the insertion then removal of reactivity from a control drum rotation
      image=https://mooseframework.inl.gov/virtual_test_bed/media/drum_rotation/empire_2d_CD_coarse_in.png
@@ -20,6 +16,11 @@
                        fiscal_year:2024
                        sponsor:NEAMS
                        institution:INL
+
+!vtb_model_summary
+  contact_names=Zachary Prince;Yaqi Wang
+  contact_emails=zachary.prince@inl.gov;yaqi.wang@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/drum_rotation
 
 ## Reactor Description
 
@@ -130,7 +131,6 @@ A list of all the boundaries is shown in [!ref](tab:boundaries).
 | hp | Monolith-to-heat-pipe interface | 30505 |
 | gap_mod_inner | Interface between moderator and air gap | 30506 |
 | gap_mod_outer | Interface between monolith and air gap | 30507 |
-
 
 ### Materials
 
@@ -256,7 +256,6 @@ The coupling between the neutronics and thermal inputs utilize the `MultiApps` a
   block=MultiApps
   caption=Steady-state multiapp block
   id=ls:ss_multiapp
-
 
 Power density and drum position are transferred to the sub-application and temperatures are retrieved. Power density simply uses a `MultiAppCopyTransfer`, which directly copies the degrees of freedom of the variable from the main application to the sub-application. The drum position is computed as a post-processor, where the data is transferred via `MultiAppReporterTransfer`. Since the cross sections are tabulated with separate temperatures for fuel and non-fuel. However, these variables must be defined everywhere in order to evaluate the cross sections. To do this, we use `MultiAppGeneralFieldNearestLocationTransfer` that is block restricted on the sub-application side. This transfer will then do a direct degree of freedom transfer for `Tfuel` in the fuel region and extrapolate from the nearest node in the non-fuel region. The same goes for `Tmod` in the non-fuel vs. fuel regions.
 
