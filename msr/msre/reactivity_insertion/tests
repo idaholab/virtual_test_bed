@@ -36,6 +36,11 @@
     prereq = 'insertion_syntax'
     abs_zero = 1e-4
     rel_err = 1e-4
+    # dnp_den is a constant offset inherited from the steady_state restart, which is
+    # only converged to its rel_err of 5e-3, so it is compared at that tolerance
+    override_columns = 'dnp_den'
+    override_abs_zero = '1e-4'
+    override_rel_err = '5e-3'
     min_parallel = 2
   []
 []
