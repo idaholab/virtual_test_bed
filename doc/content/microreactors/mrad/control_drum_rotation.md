@@ -1,8 +1,4 @@
-# 3D Multiphysics Simulation of Control Drum Inadvertent Rotation in HP-MR
-
-*Contact: Yinbin Miao (ymiao.at.anl.gov), Nicolas Stauff (nstauff.at.anl.gov)*
-
-*Model link: [HPMR Model](https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/mrad/3D_core_drum_rotation_tr)*
+# MRAD HP-MR 3D Multiphysics Simulation of Control Drum Inadvertent Rotation
 
 !tag name=MRAD Micro-Reactor Drum Rotation Multiphysics model
      description=A core multiphysics model with steady state and control drum inadvertent rotation transient
@@ -19,6 +15,11 @@
            fiscal_year:2025
            sponsor:NEAMS
            institution:ANL
+
+!vtb_model_summary
+  contact_names=Yinbin Miao;Nicolas Stauff
+  contact_emails=ymiao@anl.gov;nstauff@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/mrad/3D_core_drum_rotation_tr
 
 
 ## Overview

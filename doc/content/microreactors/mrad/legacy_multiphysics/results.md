@@ -1,4 +1,4 @@
-# Multiphysics results
+# MRAD HPMR Legacy Multiphysics Model Results
 
 A multiphysics steady-state analysis was completed in the full-core model by coupling the Bison thermo-mechanical solver to the Sockeye heat-pipe thermal performance solver.
 

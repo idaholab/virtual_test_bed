@@ -36,6 +36,7 @@ NON_MODEL_DIRS = {".git", ".civet", ".github", "apps", "doc", "scripts"}
 # slug matching the (lowercased) `apps/<slug>` submodule directory name.
 CAPABILITY_TO_APP = {
     "bisonapp": "bison",
+    "blackbearapp": "blackbear",
     "bluecrabapp": "blue_crab",
     "cardinalapp": "cardinal",
     "combinedapp": "combined",

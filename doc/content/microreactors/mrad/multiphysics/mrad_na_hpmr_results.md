@@ -1,4 +1,4 @@
-# Na-HPMR Multiphysics Results
+# MRAD Na-HPMR Multiphysics Results
 
 Multiphysics analysis was completed in the 1/6 core HP-MR model for the steady state operation of the Na-HPMR by coupling the Griffin high-fidelity neutronics with DFEM-SN(1,3) neutronics solver, the BISON heat conduction model, and the Sockeye heat-pipe performance model. In this section, the simulation results are discussed.
 

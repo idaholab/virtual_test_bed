@@ -1,0 +1,114 @@
+[Tests]
+  # The smoke tests exercise a couple of timesteps without requiring the
+  # generated steady-state restart files used by the full coupled transient.
+  [run_A01a_Griffin_initial]
+    type = RunApp
+    input = case/A01a_Griffin_initial.i
+    capabilities = 'griffinapp | bluecrabapp | direwolfapp'
+    cli_args = "Executioner/num_steps=2 Outputs/active=''"
+  []
+  [run_B01_Proxy]
+    type = RunApp
+    input = case/B01_Proxy.i
+    capabilities = 'bluecrabapp | griffinapp'
+    cli_args = "MultiApps/active='' Transfers/active='' Executioner/num_steps=2 Outputs/active=''"
+  []
+  [run_C01_pronghorn]
+    type = RunApp
+    input = case/C01_Pronghorn.i
+    capabilities = 'bluecrabapp | pronghornapp'
+    cli_args = "MultiApps/active='' Transfers/active='' Executioner/num_steps=2 Outputs/checkpoint=true"
+    prereq = 'syntax_C01_Pronghorn'
+  []
+  # The coupled tests below follow the production dependency chain. The
+  # steady-state test creates the checkpoint and Exodus files consumed by the
+  # transient test, but both runs are limited to two timesteps for CI.
+  [generate_compact_mesh]
+    type = RunApp
+    input = compact_mesh.i
+    working_directory = supporting_files
+    capabilities = 'bluecrabapp | bisonapp'
+    cli_args = '--mesh-only'
+  []
+  [run_A01b_Griffin_coupled]
+    type = CSVDiff
+    input = case/A01b_Griffin.i
+    csvdiff = A01b_Griffin_coupled.csv
+    capabilities = 'bluecrabapp'
+    cli_args = "Executioner/num_steps=2 Outputs/csv/file_base=A01b_Griffin_coupled"
+    rel_err = 1e-5
+    min_parallel = 6
+    prereq = 'generate_compact_mesh syntax_A01b_Griffin'
+  []
+  [run_A02b_Griffin_coupled]
+    type = CSVDiff
+    input = case/A02b_Griffin.i
+    csvdiff = A02b_Griffin_coupled.csv
+    capabilities = 'bluecrabapp'
+    cli_args = "Executioner/num_steps=2 Outputs/csv/file_base=A02b_Griffin_coupled
+                Problem/restart_file_base='A01b_Griffin_restarts_cp/LATEST'
+                MultiApps/sub_app/cli_args='Problem/restart_file_base=A01b_Griffin_restarts_cp/LATEST;MultiApps/pronghorn_app/cli_args=Mesh/restart/file=../LOFC2_Steady.e;Problem/restart_file_base=A01b_Griffin_restarts_cp/LATEST'"
+    rel_err = 1e-5
+    min_parallel = 6
+    prereq = 'run_A01b_Griffin_coupled syntax_A02b_Griffin'
+  []
+  # Lightweight input checks remain useful when the coupled restart tests are
+  # unavailable (for example, on systems without all child applications).
+  [syntax_A01b_Griffin]
+    type = RunApp
+    input = case/A01b_Griffin.i
+    cli_args = "MultiApps/active='' Transfers/active=''"
+    capabilities = 'griffinapp | bluecrabapp | direwolfapp'
+    check_input = true
+  []
+  [syntax_A02b_Griffin]
+    type = RunApp
+    input = case/A02b_Griffin.i
+    cli_args = "MultiApps/active='' Transfers/active=''"
+    capabilities = 'griffinapp | bluecrabapp | direwolfapp'
+    check_input = true
+    # needs checkpoint file
+    prereq = 'run_A01b_Griffin_coupled'
+  []
+  [syntax_B02_Proxy]
+    type = RunApp
+    input = case/B02_Proxy.i
+    capabilities = 'bluecrabapp | griffinapp'
+    cli_args = "MultiApps/active='' Transfers/active=''"
+    check_input = true
+    # needs checkpoint file
+    prereq = 'run_A01b_Griffin_coupled'
+  []
+  [syntax_C01_Pronghorn]
+    type = RunApp
+    input = case/C01_Pronghorn.i
+    capabilities = 'pronghornapp | bluecrabapp'
+    cli_args = "MultiApps/active='' Transfers/active=''"
+    check_input = true
+  []
+  [syntax_C02_Pronghorn]
+    type = RunApp
+    input = case/C02_Pronghorn.i
+    capabilities = 'pronghornapp | bluecrabapp'
+    cli_args = "MultiApps/active='' Transfers/active=''
+                Mesh/restart/file=../LOFC2_Steady.e
+                Problem/restart_file_base=../LOFC2_Steady_cp/LATEST"
+    check_input = true
+    prereq = 'syntax_C01_Pronghorn run_C01_pronghorn'
+  []
+  [syntax_D01_Bison]
+    type = RunApp
+    input = case/D01_Bison.i
+    capabilities = 'bisonapp | bluecrabapp'
+    prereq = 'generate_compact_mesh'
+    check_input = true
+  []
+  [syntax_D02_Bison]
+    type = RunApp
+    input = case/D02_Bison.i
+    capabilities = 'bisonapp | bluecrabapp'
+    # needs checkpoint file
+    prereq = 'generate_compact_mesh run_A01b_Griffin_coupled'
+    check_input = true
+  []
+[]

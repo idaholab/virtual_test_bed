@@ -1,4 +1,4 @@
-## HP-MR Based TRISO Failure Model
+# MRAD HPMR TRISO Failure Model
 
 !tag name=MRAD Micro-Reactor Multiphysics TRISO Failure model
      description=A core multiphysics model with steady state and TRISO failures.
@@ -15,8 +15,12 @@
                        sponsor:NEAMS
                        institution:ANL
 
-[Problem Description](mrad/hpmr_triso_failure/problem_description.md)
+!vtb_model_summary
+  contact_names=Soon Lee
+  contact_emails=soon.lee@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/mrad/triso_failure
 
-[Model Description](mrad/hpmr_triso_failure/problem_models.md)
-
-[Results](mrad/hpmr_triso_failure/problem_results.md)
+!vtb_model_nav
+    [Problem Description](mrad/hpmr_triso_failure/problem_description.md)
+    [Models](mrad/hpmr_triso_failure/problem_models.md)
+    [Results](mrad/hpmr_triso_failure/problem_results.md)
