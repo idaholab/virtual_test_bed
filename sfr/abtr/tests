@@ -41,9 +41,12 @@
     abs_zero = 1E-7
     # DHX_heatremoval and feedback-doppler are near a physical zero,
     # so the default abs_zero of 1E-7 leaves them compared relatively
-    override_columns = 'DHX_heatremoval feedback-doppler'
-    override_rel_err = '1E-2 1E-4'
-    override_abs_zero = '1E-6 1E-6'
+    # feedback-Axial and feedback-coolant are reactivity components of 1E-5 or less
+    # (the total is about 1E-3 and is compared at 1E-4 through feedback-total), so a
+    # relative change of 1E-3 on them is about 1E-8 in reactivity
+    override_columns = 'DHX_heatremoval feedback-doppler feedback-Axial feedback-coolant'
+    override_rel_err = '1E-2 1E-4 1E-3 1E-3'
+    override_abs_zero = '1E-6 1E-6 1E-6 1E-6'
     # to avoid timeouts in devel
     max_time = 400
   []

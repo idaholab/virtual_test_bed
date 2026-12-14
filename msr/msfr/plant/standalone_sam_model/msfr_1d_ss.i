@@ -73,7 +73,7 @@
 
 [MaterialProperties]
   [alloy-mat] # Based on Hastelloy N alloy
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 23.6
     Cp = 578
     rho = 8.86e3

@@ -65,13 +65,13 @@
 
 [MaterialProperties]
   [ss-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 18.7
     Cp = 638
     rho = 6e3
   []
   [graphite]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k = 90.0
     Cp = 1642.9
     rho = 1870.0

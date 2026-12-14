@@ -81,7 +81,7 @@
 
 [MaterialProperties]
   [ss-mat]
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k    = 20
     Cp   = 638
     rho  = 7.7e3
