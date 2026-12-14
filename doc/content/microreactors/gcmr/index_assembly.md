@@ -1,7 +1,5 @@
 # Gas-Cooled Microreactor Assembly
 
-*Contacts: Yinbin Miao (ymiao.at.anl.gov), Nicolas Stauff (nstauff.at.anl.gov)*
-
 !tag name=Gas-Cooled Microreactor Assembly
      image=https://mooseframework.inl.gov/virtual_test_bed/media/gcmr/Fig_1.jpg
      pairs=reactor_type:microreactor
@@ -16,10 +14,13 @@
                        institution:ANL
                        sponsor:NEAMS
 
-[Description of the assembly design](gcmr/GCMR_Assembly_Model_Description.md)
+!vtb_model_summary
+  contact_names=Yinbin Miao;Nicolas Stauff
+  contact_emails=ymiao@anl.gov;nstauff@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/gcmr/assembly
 
-[Multiphysics Models](gcmr/GCMR_Multiphysics_models.md)
-
-[Dynamic Multiphysics simulation of flow blockage](gcmr/GCMR_results_FlowBlockage.md)
-
-[Dynamic Multiphysics simulation of a Reactivity Insertion Accident](gcmr/GCMR_results_RIA.md)
+!vtb_model_nav
+    [Assembly Design](gcmr/GCMR_Assembly_Model_Description.md)
+    [Multiphysics Models](gcmr/GCMR_Multiphysics_models.md)
+    [Flow Blockage Transient](gcmr/GCMR_results_FlowBlockage.md)
+    [Reactivity Insertion Accident](gcmr/GCMR_results_RIA.md)

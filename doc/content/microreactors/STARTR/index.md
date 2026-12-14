@@ -1,9 +1,5 @@
 # Sodium-cooled Thermal-spectrum Advanced Research Test Reactor (STARTR)
 
-*Contacts: Travis Lange (Travis.Lange.at.inl.gov), Daniel Grammer (grammer_daniel.at.berkeley.edu)*
-
-*Model link: [STARTR](https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/STARTR)*
-
 !tag name=Sodium-cooled Thermal-spectrum Advanced Research Test Reactor (STARTR)
      description=A starter sodium-cooled thermal reactor model based on MARVEL geometry
      image=https://mooseframework.inl.gov/virtual_test_bed/media/STARTR/MCNP_STARTR_xy_radial.png
@@ -19,10 +15,13 @@
            institution:INL
            sponsor:NRIC
 
-[Model Description](STARTR_Model_Description.md)
+!vtb_model_summary
+  contact_names=Travis Lange;Daniel Grammer
+  contact_emails=Travis.Lange@inl.gov;grammer_daniel@berkeley.edu
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/STARTR
 
-[OpenMC Model](OpenMC_Model.md)
-
-[MCNP Model](MCNP_Model.md)
-
-[Results](Results.md)
+!vtb_model_nav
+    [Model Description](STARTR/STARTR_Model_Description.md)
+    [OpenMC Model](STARTR/OpenMC_Model.md)
+    [MCNP Model](STARTR/MCNP_Model.md)
+    [Results](STARTR/Results.md)

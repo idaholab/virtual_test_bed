@@ -15,8 +15,13 @@
            institution:INL
            sponsor:INL-LDRD
 
-[Reactor Description](hpmr_h2/hpmr_h2_description.md)
+!vtb_model_summary
+  contact_names=Stefano Terlizzi;Mustafa Jaradat
+  contact_emails=sbt5572@psu.edu;Mustafa.Jaradat@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/hpmr_h2
+  vv_summary=Verified Griffin neutronics against Serpent for a fixed temperature profile, in the [neutronics verification](hpmr_h2/hpmr_h2_results.md)
 
-[Multiphysics Griffin-Bison-Sockeye Model](hpmr_h2/hpmr_h2_model.md)
-
-[Multiphysics Griffin-Bison-Sockeye Results](hpmr_h2/hpmr_h2_results.md)
+!vtb_model_nav
+    [Reactor Description](hpmr_h2/hpmr_h2_description.md)
+    [Multiphysics Model](hpmr_h2/hpmr_h2_model.md)
+    [Multiphysics Results](hpmr_h2/hpmr_h2_results.md)

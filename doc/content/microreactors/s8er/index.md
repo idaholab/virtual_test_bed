@@ -16,8 +16,12 @@
            sponsor:NRIC;NEUP
            institution:INL
 
-[Reactor Description](s8er_reactor_description.md)
+!vtb_model_summary
+  contact_names=Isaac Naupa;Stefano Terlizzi
+  contact_emails=iaguirre6@gatech.edu;sbt5572@psu.edu
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/s8er
 
-[Multiphysics Griffin-Bison Model](s8er_multiphysics_model.md)
-
-[Multiphysics Griffin-Bison Results](s8er_multiphysics_results.md)
+!vtb_model_nav
+    [Reactor Description](s8er/s8er_reactor_description.md)
+    [Multiphysics Model](s8er/s8er_multiphysics_model.md)
+    [Multiphysics Results](s8er/s8er_multiphysics_results.md)

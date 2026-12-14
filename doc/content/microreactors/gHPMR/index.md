@@ -1,10 +1,6 @@
 # 2D gHPMR Reactor Mesh
 
-*Contact: Olin Calvin, olin.calvin.at.inl.gov*
-
 *Model summarized and documented by Kylee Swanson*
-
-*Model link: [Generic Heat Pipe Micro-Reactor 2D Mesh](https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/gHPMR)*
 
 !tag name=gHPMR Model
      description=2D mesh of a generic heat pipe microreactor
@@ -20,6 +16,11 @@
             institution:INL;ANL
             simulation_type:mesh-only
 
-[2D gHPMR Model Reactor Description](gHPMR_reactor_description.md)
+!vtb_model_summary
+  contact_names=Olin Calvin
+  contact_emails=olin.calvin@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/gHPMR
 
-[2D gHPMR Model Mesh](gHPMR_mesh.md)
+!vtb_model_nav
+    [Reactor Description](gHPMR/gHPMR_reactor_description.md)
+    [Mesh](gHPMR/gHPMR_mesh.md)

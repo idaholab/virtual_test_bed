@@ -1,10 +1,5 @@
 # SNAP 8 Experimental Reactor (S8ER) Multiphysics Model
 
-*Contact: Isaac Naupa, iaguirre6.at.gatech.edu*
-*Contact: Stefano Terlizzi, sbt5572.at.psu.edu*
-
-*Model link: [S8ER Model](https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/s8er)*
-
 !alert note
 For citing purposes, please cite [!citep](s8er_garcia2022) and [!citep](s8er_naupa2022).
 

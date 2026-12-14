@@ -1,7 +1,5 @@
 # GCMR Balance of Plant
 
-## 1D thermal hydraulic simulation
-
 !tag name=Gas-Cooled Microreactor Balance of Plant
      description=Startup and load follow transient simulation of the GCMR balance of plant coupled with core multiphysics
      image=https://mooseframework.inl.gov/virtual_test_bed/media/gcmr/balance_of_plant/system_diagram.png
@@ -18,10 +16,12 @@
                        institution:INL
                        sponsor:NRIC
 
-*Contact: Lise Charlot (lcharlot.at.sawtoothsim.com), Joshua Hansel (joshua.hansel.at.inl.gov)*
+!vtb_model_summary
+  contact_names=Lise Charlot;Joshua Hansel
+  contact_emails=lcharlot@sawtoothsim.com;joshua.hansel@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/gcmr/balance_of_plant
 
-[System Description](gcmr/BOP_system_description.md)
-
-[Model Description](gcmr/BOP_model_description.md)
-
-[Results](gcmr/BOP_results.md)
+!vtb_model_nav
+    [System Description](gcmr/BOP_system_description.md)
+    [Model Description](gcmr/BOP_model_description.md)
+    [Results](gcmr/BOP_results.md)
