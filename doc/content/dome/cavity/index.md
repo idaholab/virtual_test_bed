@@ -5,7 +5,7 @@
 !tag name=DOME air cavity laminar natural convection
      description=High fidelity coupled natural convection and surface radiation simulation for the DOME shield air cavity.
      image=https://mooseframework.inl.gov/virtual_test_bed/media/dome/cavity/cavity.png
-     pairs=geometry:Radiation shield cavity
+     pairs=geometry:radiation_shield_cavity
            simulation_type:CFD
            codes_used:Cardinal;NekRS;MOOSE_HeatTransfer
            input_features:multiapps
