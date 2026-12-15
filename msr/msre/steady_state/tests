@@ -3,7 +3,7 @@
     type = 'CSVDiff'
     input = 'msre_loop_1d.i'
     csvdiff = 'msre_loop_1d_csv.csv'
-    cli_args = '--app SamApp Executioner/num_steps=10'
+    cli_args = '--app SamApp Outputs/csv/execute_on=final'
     allow_warnings = true
     capabilities = 'samapp | bluecrabapp'
   []

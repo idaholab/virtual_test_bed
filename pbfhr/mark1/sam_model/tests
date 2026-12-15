@@ -18,5 +18,9 @@
     rel_err = 5e-4
     allow_warnings = true
     ignore_columns = 'Pump:pump_head'
+    # DHX_q changes sign during transient so we need tolerance override
+    override_columns = 'DHX_q'
+    override_rel_err = '2e-2'
+    override_abs_zero = '1e-10'
   []
 []
