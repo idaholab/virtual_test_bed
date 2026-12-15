@@ -462,17 +462,25 @@
 
 [Executioner]
   type       = Transient
-  dt         = 0.2
   dtmin      = 1.e-3
   dtmax      = 10.0
   nl_rel_tol = 1e-8
   nl_abs_tol = 1e-6
-  nl_max_its = 10
+  nl_max_its = 20
   l_tol      = 1e-6
   l_max_its  = 200
   start_time = 0
-  end_time   = 300
+  end_time   = 1000  # the solution is steady to machine precision well before this time
   num_steps  = 100000
+  # Take a 0.1 s first step, then 0.2 s steps that grow to 10 s once the startup transient has passed.
+  # The first step from the initial state needs 10 or more Newton iterations at either 0.1 s or 0.2 s,
+  # so a start with dt = 0.2 s depended on the solver tolerance to decide between the two.
+  [TimeStepper]
+    type        = FunctionDT
+    time_t      = '0   0.1 0.2 100 200'
+    time_dt     = '0.1 0.2 0.2 5   10'
+    interpolate = true
+  []
   [Quadrature]
     type  = SIMPSON
     order = SECOND
