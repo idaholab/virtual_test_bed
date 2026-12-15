@@ -2,7 +2,7 @@
 
 *Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
 
-*Model link: [Griffin-Pronghorn Transient Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/msfr/transient)*
+*Model link: [Griffin-Pronghorn Transient Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/transient)*
 
 !tag name=MSFR Griffin-Pronghorn Transient Model
      description=Multiphysics model of the Euratom EVOL MSFR core in 2DRZ geometry using Griffin and Pronghorn for core neutronics and fluid dynamics.

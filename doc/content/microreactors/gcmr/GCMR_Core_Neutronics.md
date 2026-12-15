@@ -1,7 +1,5 @@
 # Neutronic Modeling of the Whole Core Gas-Cooled Microreactor (GCMR)
 
-*Contacts: Yinbin Miao (ymiao.at.anl.gov), Nicolas Stauff (nstauff.at.anl.gov)*
-
 !tag name=Gas-Cooled Microreactor Core
      description=3D core model of a Gas Cooled Micro Reactor with heterogeneous transport
      image=https://mooseframework.inl.gov/virtual_test_bed/media/gcmr/Fig12.jpg
@@ -16,6 +14,12 @@
             institution:ANL
             sponsor:NEAMS
             fiscal_year:2024
+
+!vtb_model_summary
+  contact_names=Yinbin Miao;Nicolas Stauff
+  contact_emails=ymiao@anl.gov;nstauff@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/gcmr/core/Neutronics
+  vv_summary=Griffin k-eff and normalized axial power distribution verified against Serpent-2 in the Results section below
 
 ## GCMR Core Description
 

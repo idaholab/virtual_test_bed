@@ -2,7 +2,7 @@
 
 *Contact: Jun Fang, fangj.at.anl.gov*
 
-*Model link: [HTTF Lower Plenum CFD Model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/httf/lower_plenum_mixing)*
+*Model link: [HTTF Lower Plenum CFD Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httf/lower_plenum_mixing)*
 
 !tag name=Nek5000 CFD Modeling of HTTF Lower Plenum Flow Mixing Phenomenon
      description=CFD simulation of the plenum using unsteady RANS

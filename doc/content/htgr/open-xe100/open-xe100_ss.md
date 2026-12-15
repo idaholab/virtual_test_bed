@@ -8,9 +8,9 @@ may contain sub-blocks. The blocks in the input file are described in the order
 as they appear. Before the first block entries, users can define variables and
 specify their values, which are subsequently used in the input model. For example:
 
-`fuel_blocks         = '  1  2  3  4  5  ...'`  # Fuel block identities (IDs).\\ 
-`ref_blocks          = '  63  64  65  ...'`     # Reflector block IDs.\\ 
-`total_power         = 200.0e+6`                # Total reactor power (W).\\ 
+`fuel_blocks         = '  1  2  3  4  5  ...'`  # Fuel block identities (IDs).\\
+`ref_blocks          = '  63  64  65  ...'`     # Reflector block IDs.\\
+`total_power         = 200.0e+6`                # Total reactor power (W).\\
 `initial_temperature = 900.0`                   # Initial reactor core temperature (K).
 
 Comments are denoted by the `#` symbol.
@@ -42,11 +42,11 @@ specifies the rotation axis for axisymmetric coordinates.
 The specified mesh generator has the user defined name `cartesian_mesh` of type
 `CartesianMeshGenerator` which takes the following parameters:
 
-`dim`, the number of dimensions.\\ 
-`dx`, the number of intervals in the X direction.\\ 
-`dy`, the number of intervals in the Y direction.\\ 
-`ix`, the number of grids in all intervals in the X direction.\\ 
-`iy`, the number of grids in all intervals in the Y direction.\\ 
+`dim`, the number of dimensions.\\
+`dx`, the number of intervals in the X direction.\\
+`dy`, the number of intervals in the Y direction.\\
+`ix`, the number of grids in all intervals in the X direction.\\
+`iy`, the number of grids in all intervals in the Y direction.\\
 `subdomain_id`, identification numbers for defined mesh elements in the X-Y plane.
 
 The `subdomain_id` field is formatted to roughly represent the mesh visually;
@@ -67,9 +67,9 @@ Auxiliary variables are used to set an initial fuel, moderator, and reflector
 temperature. Each auxiliary variable is given a user-defined name (Tfuel, Tmod, Tref)
 and has the following parameters:
 
-`family`, the type of the finite element shape function to use for this variable.\\ 
-`order`, the order of the finite element shape function to use for this variable.\\ 
-`initial_condition`, a constant initial condition for this variable.\\ 
+`family`, the type of the finite element shape function to use for this variable.\\
+`order`, the order of the finite element shape function to use for this variable.\\
+`initial_condition`, a constant initial condition for this variable.\\
 `block`, the list of blocks (IDs or names) that this variable will be applied to.
 
 !listing htgr/open-xe100/xe100_ss.i block=AuxVariables
@@ -81,11 +81,11 @@ are declared here. Each is of type `CoupledFeedbackMatIDNeutronicsMaterial` whic
 uses coupled variables to interpolate tabulated cross sections provided in the
 ISOXML file. The sub-blocks have the following additional parameters:
 
-`grid_names`, the grids in the ISOXML file to interpolate on.\\ 
-`grid_variables`, the Griffin variables to associate with the interpolation.\\ 
-`plus`, to indicate if absorption, fission, and kappa fission are evaluated.\\ 
-`isotopes`, the isotopes that compose the material.\\ 
-`densities`, the densities of the isotopes in the material.\\ 
+`grid_names`, the grids in the ISOXML file to interpolate on.\\
+`grid_variables`, the Griffin variables to associate with the interpolation.\\
+`plus`, to indicate if absorption, fission, and kappa fission are evaluated.\\
+`isotopes`, the isotopes that compose the material.\\
+`densities`, the densities of the isotopes in the material.\\
 `block`, the list of blocks that this material will be applied to.
 
 The `pseudo` option for `isotopes` indicates that the ISOXML file cross sections
@@ -102,10 +102,10 @@ domain is equal to the user-specified power. This object takes the following
 parameters:
 
 `power`, the user supplied power, and in this case, the total_power variable is equal
-to 200.0e+6 (W).\\ 
-`power_density_variable`, the name for the power density variable.\\ 
-`integrated_power_postprocessor`, the name for the integrated power postprocessor.\\ 
-`family`, the type of the finite element shape function to use for this variable.\\ 
+to 200.0e+6 (W).\\
+`power_density_variable`, the name for the power density variable.\\
+`integrated_power_postprocessor`, the name for the integrated power postprocessor.\\
+`family`, the type of the finite element shape function to use for this variable.\\
 `order`, the order of the finite element shape function to use for this variable.
 
 !listing htgr/open-xe100/xe100_ss.i block=PowerDensity
@@ -125,25 +125,25 @@ basic conservation equations necessary for this model. Details about the neutron
 transport equations can be found in the Griffin theory manual. This block has
 the following parameters:
 
-`particle`, the particle type this transport system is for.\\ 
-`equation_type`, the type of transport equation.\\ 
-`G`, the number of energy groups.\\ 
-`ReflectingBoundary`, the reflecting boundary of the model (axisymmetric center).\\ 
+`particle`, the particle type this transport system is for.\\
+`equation_type`, the type of transport equation.\\
+`G`, the number of energy groups.\\
+`ReflectingBoundary`, the reflecting boundary of the model (axisymmetric center).\\
 `VacuumBoundary`, the vacuum boundaries of the model (remaining edges).
 
 There is a sub-block with the user defined name `diff`, for diffusion.
 This is the discretization scheme sub-block and it has the following parameters:
 
-`scheme`, the discretization scheme. In this case, a continuous finite element scheme.\\ 
-`n_delay_groups`, the number of delayed neutron groups.\\ 
+`scheme`, the discretization scheme. In this case, a continuous finite element scheme.\\
+`n_delay_groups`, the number of delayed neutron groups.\\
 `assemble_scattering_jacobian`, tells Griffin to include the scattering term
-when assembling the Jacobian.\\ 
+when assembling the Jacobian.\\
 `assemble_fission_jacobian`, tells Griffin to include the fission term when
-assembling the Jacobian.\\ 
+assembling the Jacobian.\\
 `family`, the type of the finite element shape function to use for the transport
-system variables.\\ 
+system variables.\\
 `order`, the order of the finite element shape function to use for the transport
-system variables.\\ 
+system variables.\\
 
 !listing htgr/open-xe100/xe100_ss.i block=TransportSystems
 
@@ -153,15 +153,15 @@ The `Executioner` block sets up the problem type and numerical methods used
 to solve the neutronics. The Eigenvalue executioner type drives the calculation
 for this steady-state eigenvalue problem. This block has the following parameters:
 
-`solve_type`, the solve type for the system.\\ 
-`petsc_options_iname`, names of PETSc name/value pairs.\\ 
-`petsc_options_value`, values of PETSc name/value pairs.\\ 
-`line_search`, specifies the PETSc line search type.\\ 
-`l_max_its`, specifies the maximum number of linear iterations.\\ 
-`l_tol`, the linear relative tolerance.\\ 
-`nl_max_its`, specifies the maximum number of non-linear iterations.\\ 
-`nl_rel_tol`, the nonlinear relative tolerance.\\ 
-`nl_abs_tol`, the nonlinear absolute tolerance.\\ 
+`solve_type`, the solve type for the system.\\
+`petsc_options_iname`, names of PETSc name/value pairs.\\
+`petsc_options_value`, values of PETSc name/value pairs.\\
+`line_search`, specifies the PETSc line search type.\\
+`l_max_its`, specifies the maximum number of linear iterations.\\
+`l_tol`, the linear relative tolerance.\\
+`nl_max_its`, specifies the maximum number of non-linear iterations.\\
+`nl_rel_tol`, the nonlinear relative tolerance.\\
+`nl_abs_tol`, the nonlinear absolute tolerance.\\
 `free_power_iterations`, the number of free power iterations to perform. This is
 significant for determining the fundamental mode.
 
@@ -196,7 +196,7 @@ griffin-opt -i xe100_ss.i
 
 ```
 
-\\ 
+\\
 
 ### Links
 
@@ -210,4 +210,4 @@ griffin-opt -i xe100_ss.i
 
 [Griffin Open Xe-100 results](open-xe100/open-xe100_results.md)
 
-[Griffin Open Xe-100 model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/open-xe100)
+[Griffin Open Xe-100 model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/open-xe100)

@@ -1,7 +1,5 @@
 # HPMR-H_2 Reactor Results
 
-*Contact: Stefano Terlizzi sbt5572.at.psu.edu, Mustafa Jaradat Mustafa.Jaradat.at.inl.gov*
-
 ## Neutronics Verification
 
 

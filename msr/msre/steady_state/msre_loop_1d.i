@@ -59,7 +59,7 @@
 
 [MaterialProperties]
   [alloy-mat]                              # Based on Hastelloy N alloy
-    type = SolidMaterialProps
+    type = HeatConductionMaterialProps
     k    = 23.6                              # Thermal conductivity
     Cp   = 578                               # Specific heat
     rho  = 8.86e3                            # Density

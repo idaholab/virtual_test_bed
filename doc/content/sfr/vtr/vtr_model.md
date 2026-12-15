@@ -2,7 +2,7 @@
 
 *Contact: Nicolas Martin, nicolas.martin.at.inl.gov*
 
-*Model link: [VTR Model](https://github.com/idaholab/virtual_test_bed/tree/devel/sfr/vtr)*
+*Model link: [VTR Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/vtr)*
 
 ## VTR core description
 

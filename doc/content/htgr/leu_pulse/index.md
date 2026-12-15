@@ -2,7 +2,7 @@
 
 *Contact: Adam Zabriskie, Adam.Zabriskie@inl.gov*
 
-*Model link: [LEU Fuel Pulse Model](https://github.com/idaholab/virtual_test_bed/tree/devel/htgr/leu_pulse)*
+*Model link: [LEU Fuel Pulse Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/leu_pulse)*
 
 !tag name=LEU Fuel Pulse
      description=Reactivity Insertion Transient in a simplified cubic reactor to demonstrate multiphysics coupling capabilities

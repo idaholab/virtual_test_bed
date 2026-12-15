@@ -2,7 +2,7 @@
 
 *Contact: Thanh Hua, thua.at.anl.gov; Jun Fang, fangj.at.anl.gov*
 
-*Model link: [SEL SAM System Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/sel)*
+*Model link: [SEL SAM System Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/sel)*
 
 !tag name=SEL SAM System Model
      description=A system-level SAM model representing the Molten Salt Separate Effects Loop (SEL)

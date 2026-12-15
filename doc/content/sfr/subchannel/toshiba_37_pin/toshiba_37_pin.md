@@ -2,7 +2,7 @@
 
 *Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
 
-*Model link: [Toshiba 37-Pin Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/devel/sfr/subchannel/toshiba_37_pin)*
+*Model link: [Toshiba 37-Pin Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/toshiba_37_pin)*
 
 !tag name=Subchannel Model for the Toshiba 37-Pin Benchmark
      description=Subchannel Model for the Toshiba 37-Pin Benchmark

@@ -19,7 +19,7 @@
 !vtb_model_summary
   contact_names=Nicolas Stauff;Yinbin Miao
   contact_emails=nstauff@anl.gov;ymiao@anl.gov
-  github_url=https://github.com/idaholab/virtual_test_bed/tree/devel/microreactors/mrad
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/mrad
 
 !vtb_model_nav
     [K-HPMR Model](mrad/multiphysics/mrad_model.md)

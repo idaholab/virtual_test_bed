@@ -1,9 +1,5 @@
 # Gas-cooled Microreactor Air Jacket: Nek5000 CFD Simulation
 
-*Contact: Anshuman Chaube (achaube.at.anl.gov), April Novak (anovak.at.anl.gov), Dillon Shaver (dshaver.at.anl.gov)*
-
-*Model link: [Air Jacket CFD Model](https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/gcmr/airjacket)*
-
 !tag name=Gas-Cooled Microreactor Air Jacket
      description=CFD study of an air-jacket for passive cooling of a micro-reactor
      image=https://mooseframework.inl.gov/virtual_test_bed/media/airjacket/overview.png
@@ -18,6 +14,11 @@
            fiscal_year:2023
            institution:ANL
            sponsor:NRIC
+
+!vtb_model_summary
+  contact_names=Anshuman Chaube;April Novak;Dillon Shaver
+  contact_emails=achaube@anl.gov;anovak@anl.gov;dshaver@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/gcmr/airjacket
 
 ## High Level Summary of Model
 
@@ -72,7 +73,6 @@ or a Gmsh `.msh` mesh (converted to `.re2` using `gmsh2nek`). Also consider skim
 [RANS Tutorial](https://nek5000.github.io/NekDoc/tutorials/rans.html#)
 and the [RANS example files](https://github.com/Nek5000/NekExamples/tree/master/RANSChannel)
 to get better acquainted with the RANS models used in Nek5000.
-
 
 ## Model Description, Theory, and Setup
 
@@ -466,7 +466,6 @@ A list of miscellaneous input parameters is included in [input_parameters] for r
 | Velocity solver tolerance | 10$^{-6}$ | - |
 | $k$ solver tolerance | 10$^{-8}$ | - |
 | $\tau$ solver tolerance | 10$^{-6}$ | - |
-
 
 ## Results
 

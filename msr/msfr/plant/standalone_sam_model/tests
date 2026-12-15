@@ -62,9 +62,11 @@
     # Same zero-crossing issue as transient_1: Total_Reactivity_Dollars sits at
     # ~2.5e-4 at the pump-trip onset (t=120.5s), just above abs_zero, making it
     # sensitive to platform-level FP noise.
-    override_columns = 'Total_Reactivity_Dollars'
-    override_abs_zero = '5e-4'
-    override_rel_err = '1e-3'
+    # fml1_diff_flux is compared at the transient_1 tolerance of 2e-4; it moves by
+    # about 1.2e-4 at a few times after the pump trip from small SAM stabilization changes.
+    override_columns = 'Total_Reactivity_Dollars fml1_diff_flux'
+    override_abs_zero = '5e-4 1e-4'
+    override_rel_err = '1e-3 2e-4'
     min_threads = 4
   []
 []

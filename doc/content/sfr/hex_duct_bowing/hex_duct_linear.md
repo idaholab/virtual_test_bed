@@ -2,7 +2,7 @@
 
 *Contact: Nick Wozniak, nwozniak.at.anl.gov*
 
-*Model link: [Hexagonal Duct Bowing Model](https://github.com/idaholab/virtual_test_bed/tree/devel/sfr/hex_duct_bowing)*
+*Model link: [Hexagonal Duct Bowing Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/hex_duct_bowing)*
 
 ## High Level Summary of Model
 
@@ -10,7 +10,7 @@ This model examines the free (unrestrained) thermal bowed deformation of a singl
 
 ## Computational Model Description
 
-In this example, known as IAEA Verification Problem 1 (VP1), a known linearly varying thermal gradient is applied to the hexagonal duct along the axial height in the active core region, as shown in [temp_gradient]. Below the active core, the duct is at 400&deg;C which varies linearly from the core inlet to 550&deg;C at the left corner midwall and 500&deg;C at the far right corner midwall. Along the cross-section, the temperature follows a linear gradient at each axial location. Above the active core, the temperatures are held constant from the core outlet to the top of the duct. The cross-sectional thermal gradient produces a differential thermal expansion where the hotter side of the duct expands more than the cooler side, causing a bowed displacement from hot side towards cold side. 
+In this example, known as IAEA Verification Problem 1 (VP1), a known linearly varying thermal gradient is applied to the hexagonal duct along the axial height in the active core region, as shown in [temp_gradient]. Below the active core, the duct is at 400&deg;C which varies linearly from the core inlet to 550&deg;C at the left corner midwall and 500&deg;C at the far right corner midwall. Along the cross-section, the temperature follows a linear gradient at each axial location. Above the active core, the temperatures are held constant from the core outlet to the top of the duct. The cross-sectional thermal gradient produces a differential thermal expansion where the hotter side of the duct expands more than the cooler side, causing a bowed displacement from hot side towards cold side.
 
 !media hex_duct_bowing/linear_grad.png
   id=temp_gradient
@@ -125,7 +125,7 @@ Since the duct temperature is space-dependent rather than a constant value, the 
 
 ## Boundary Conditions
 
-The bottom surface of the duct is fixed from translation in all directions ($x$, $y$, and $z$ displacements) to simulate a cantilever beam bending. This is achieved through the assignment of Dirichlet boundary conditions in the BCs block. The `variable` parameter represents the variable on which this BC operates, and the `value` parameter is the value of the variable at the specified boundary. For this model, a “fixed” boundary sideset was named to easily reference the bottom of the duct to assign the boundary condition. 
+The bottom surface of the duct is fixed from translation in all directions ($x$, $y$, and $z$ displacements) to simulate a cantilever beam bending. This is achieved through the assignment of Dirichlet boundary conditions in the BCs block. The `variable` parameter represents the variable on which this BC operates, and the `value` parameter is the value of the variable at the specified boundary. For this model, a “fixed” boundary sideset was named to easily reference the bottom of the duct to assign the boundary condition.
 
 !listing /sfr/hex_duct_bowing/single_duct_linear_gradient.i block=BCs
 
@@ -142,7 +142,7 @@ To compute the stresses and relate them with the strains, the elasticity (consti
 \sigma_{ij} = C_{ijkl}\Delta\epsilon_{kl}
 \end{equation}
 
-Where $C$ is the elasticity tensor, and $\Delta\epsilon$ is the incremental strain. Because the material is defined as steel, which is considered an isotropic material, the elasticity tensor is computed with `ComputeIsotropicElasticityTensor` material property, which requires the Young’s Modulus (modulus of elasticity) and Poisson’s ratio. The stress tensor is also required, which is calculated with `ComputeFiniteStrainElasticStress`, because the finite strain formulation is defined in the `TensorMechanics` block. To compute the thermal expansion due to the temperature, `temp`, the `ComputeThermalExpansionEigenstrain` property is added to compute the eigenstrain which is defined in the `TensorMechanics` block. Then the total strain in the duct is the summation of the elastic strain and the eigenstrain. 
+Where $C$ is the elasticity tensor, and $\Delta\epsilon$ is the incremental strain. Because the material is defined as steel, which is considered an isotropic material, the elasticity tensor is computed with `ComputeIsotropicElasticityTensor` material property, which requires the Young’s Modulus (modulus of elasticity) and Poisson’s ratio. The stress tensor is also required, which is calculated with `ComputeFiniteStrainElasticStress`, because the finite strain formulation is defined in the `TensorMechanics` block. To compute the thermal expansion due to the temperature, `temp`, the `ComputeThermalExpansionEigenstrain` property is added to compute the eigenstrain which is defined in the `TensorMechanics` block. Then the total strain in the duct is the summation of the elastic strain and the eigenstrain.
 
 !listing /sfr/hex_duct_bowing/single_duct_linear_gradient.i block=Materials
 
@@ -152,7 +152,7 @@ As a debugging check, the temperature calculated with the defined function is pl
 
 !media hex_duct_bowing/duct1_temp_defl.png
   id=gradient_defl
-  caption=Temperature gradient mapping of the duct (left) and duct bowing (right, magnified). 
+  caption=Temperature gradient mapping of the duct (left) and duct bowing (right, magnified).
   style=width:60%;margin-left:auto;margin-right:auto
 
 A closed form solution is available for the expected deformation of the duct centerline as shown in [eq:defl]. Since MOOSE models only the duct walls, the centerline deformation of the duct is estimated by averaging the deformation of the flat faces at each axial height. The deformation from the closed-form solution and the MOOSE output are plotted in [duct1_plot] and agree well. The IAEA report [!cite](IWGFR_75) compares the different participant codes and averages their results to compare with the closed form solution at the core top, the ACLP, and the top of the duct. Those values are presented in [bowing_results], comparing the closed form, the IAEA average, and the MOOSE results. The MOOSE simulation results agree well with both the code averages and the closed-form solution, with a deformation at the core top equal to 1.00 mm, deformation at the ACLP equal to 3.25 mm, and deformation at the top of the duct equal to 12.26 mm.
@@ -171,7 +171,7 @@ A closed form solution is available for the expected deformation of the duct cen
 
 ## Run Command
 
-This model requires the openly available Reactor and Tensor Mechanics Modules which can be independently compiled from a MOOSE framework installation or leveraged from a MOOSE application which links to a version of MOOSE containing both these modules. 
+This model requires the openly available Reactor and Tensor Mechanics Modules which can be independently compiled from a MOOSE framework installation or leveraged from a MOOSE application which links to a version of MOOSE containing both these modules.
 
 ```language=bash
 mpirun -np 20 /path/to/APP  -i hex_duct_linear_gradient.i

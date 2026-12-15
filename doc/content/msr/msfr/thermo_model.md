@@ -2,7 +2,7 @@
 
 *Contact: Samuel Walker, samuel.walker@inl.gov*
 
-*Model link: [Thermochimica Steady-State Model](https://github.com/idaholab/virtual_test_bed/tree/devel/msr/msfr/thermochemistry)*
+*Model link: [Thermochimica Steady-State Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/thermochemistry)*
 
 !tag name=MSFR Griffin-Pronghorn-Thermochimica Steady State Model
      description=Coupled multiphysics model of the MSFR core with neutronics, fluid dynamics and salt thermochemistry using Thermochimica
