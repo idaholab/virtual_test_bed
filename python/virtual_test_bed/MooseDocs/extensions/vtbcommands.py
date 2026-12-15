@@ -24,6 +24,9 @@ OBJECT_URLS = {
 # A plain <div> that holds the label and content of a box
 VtbContactBoxToken = tokens.newToken("VtbContactBoxToken")
 
+# Holds the (inline markdown) acknowledgment statement of the model summary box
+VtbAcknowledgmentToken = tokens.newToken("VtbAcknowledgmentToken")
+
 # Placeholder for the model summary box; filled in at render time from the page's "!tag"
 VtbModelSummaryToken = tokens.newToken(
     "VtbModelSummaryToken", github_url=None, contact_names=[], contact_emails=[]
@@ -158,6 +161,7 @@ class VtbCommandsExtension(command.CommandExtension):
         self.addCommand(reader, VtbObjectLinkCommand())
         renderer.add("VtbPageNavToken", RenderVtbPageNavToken())
         renderer.add("VtbContactBoxToken", RenderVtbContactBoxToken())
+        renderer.add("VtbAcknowledgmentToken", RenderVtbContactBoxToken())
         renderer.add("VtbModelSummaryToken", RenderVtbModelSummaryToken())
 
 
@@ -267,6 +271,12 @@ class VtbModelSummaryCommand(command.CommandComponent):
             "(use '\\=' for a literal '='). Inline markdown may be used. If omitted, a bullet "
             "states that no V&V has been documented.",
         )
+        settings["acknowledgment"] = (
+            None,
+            "Acknowledgment statement for the model, which may be several sentences. Inline "
+            "markdown may be used. Unlike other settings, ';' is not a separator here. If "
+            "omitted, no acknowledgment is shown.",
+        )
         settings["contact_names"] = (
             None,
             "Required. Contact name(s). Separate multiple contacts with ';'.",
@@ -321,6 +331,12 @@ class VtbModelSummaryCommand(command.CommandComponent):
         for vv_item in vv_items:
             item = core.ListItem(items)
             self.reader.tokenize(item, vv_item, page, MarkdownReader.INLINE)
+
+        # Optional acknowledgment; whitespace (including line breaks) is collapsed
+        acknowledgment = " ".join((settings["acknowledgment"] or "").split())
+        if acknowledgment:
+            ack = VtbAcknowledgmentToken(box)
+            self.reader.tokenize(ack, acknowledgment, page, MarkdownReader.INLINE)
         return parent
 
 class RenderVtbModelSummaryToken(components.RenderComponent):
@@ -399,10 +415,19 @@ class RenderVtbModelSummaryToken(components.RenderComponent):
             html.String(html.Tag(item, "a", href="mailto:" + email), content=email)
             html.String(item, content=")")
 
-        # V&V is the only child of the token
+        # The children of the token are the V&V content and, optionally, the acknowledgment
         vv_column = add_column("Verification and validation", "vtb-summary-wide")
         for child in token.children:
-            self.renderer.render(vv_column, child, page)
+            if child.name == "VtbAcknowledgmentToken":
+                # Its own row below the columns
+                ack_row = html.Tag(box, "div", class_="vtb-summary-row")
+                html.String(
+                    html.Tag(ack_row, "span", class_="vtb-summary-label"),
+                    content="Acknowledgment",
+                )
+                self.renderer.render(ack_row, child, page)
+            else:
+                self.renderer.render(vv_column, child, page)
 
         return None
 

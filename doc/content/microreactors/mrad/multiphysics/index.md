@@ -20,6 +20,7 @@
   contact_names=Nicolas Stauff;Yinbin Miao
   contact_emails=nstauff@anl.gov;ymiao@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/mrad
+  acknowledgment=This HP-MR model was built upon earlier work performed under ARPA-E MEITNER project and reported in the journal paper [!citep](matthews2021coupled), and some parts of the inputs are coming from these original models.
 
 !vtb_model_nav
     [K-HPMR Model](mrad/multiphysics/mrad_model.md)

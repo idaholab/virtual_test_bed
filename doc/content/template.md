@@ -29,6 +29,7 @@ Follow this with the `!vtb_model_summary` command; remove the following example 
                    contact_emails=model_developer@institute.com;second_developer@institute.com
                    vv_summary=Verified against the analytical solution in [the verification page](index.md);
                               Validated against the experimental data of [!citep](Hu2017)
+                   acknowledgment=This work was supported by the Example Program. Computing resources were provided by the Example Cluster.
 ```
 
 This has the following parameters:
@@ -38,6 +39,8 @@ This has the following parameters:
 - `vv_summary` (optional): list of verification and validation (V&V) efforts that have been performed
   on the model and documented. Items are separated with `;`. If not provided, a default message
   is printed declaring a lack of documented V&V.
+- `acknowledgment` (optional): acknowledgment statement for the model, which may be several
+  sentences. Unlike the other lists, `;` is not a separator. If not provided, no acknowledgment is shown.
 
 Do not use quotes in any of the values, even if spaces are used (such as in author names and V&V items).
 

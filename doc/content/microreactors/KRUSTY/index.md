@@ -23,6 +23,7 @@
   vv_summary=Simplified MCNP6 model verified against the ICSBEP benchmark HEU-MET-FAST-101, and Serpent against MCNP6, in [the Monte Carlo model](Simplified_KRUSTY_Monte_Carlo_Model.md);
              Griffin k-eff, fuel Doppler reactivity and axial power density verified against Serpent reference results in [the neutronic results](Neutronic_Multiphysics_Steady_State_Results.md);
              Validated against the measured power of the KRUSTY warm critical experiments, for the [15 cent](Griffin-BISON_Multiphysics_15C_Reactivity_Insertion_Test.md) and [30 cent](Griffin-BISON_Multiphysics_30C_Reactivity_Insertion_Test.md) reactivity insertion tests
+  acknowledgment=This VTB model was developed based on the International Criticality Safety Benchmark Evaluation Project (ICSBEP) benchmark model HEU-MET-FAST-101 [!citep](Smith2019) and has also referenced the prior multiphysics modeling work by B. Wilkerson, J. Galloway and C. Matthews.
 
 !vtb_model_nav
     KRUSTY/Model_Description.md
