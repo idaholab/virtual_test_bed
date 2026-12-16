@@ -1,8 +1,4 @@
-# HTTF 3-D MultiApp Model Description
-
-*Contact: Thomas Freyman, Lise Charlot (lcharlot.at.sawtoothsim.com), Joshua Hansel (joshua.hansel.at.inl.gov)*
-
-*Model link: [HTTF MultiApp Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httf)*
+# HTTF RELAP-7 MultiApp Model
 
 !tag name=HTTF Core Model
      description=Multiphysics simulation of the HTTF core using a 3D homogenized approach
@@ -20,6 +16,11 @@
            sponsor:NEAMS
            institution:INL
 
+!vtb_model_summary
+  contact_names=Thomas Freyman;Lise Charlot;Joshua Hansel
+  contact_emails=thomas.freyman@inl.gov;lcharlot@sawtoothsim.com;joshua.hansel@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httf
+
 The MOOSE MultiApp system was used to model the PG-26 transient utilizing 3-D heat conduction within the core and 1-D
 fluid flow for each coolant and bypass channel. Due to radial variations in the HTTF core, the 3-D model allowed for high fidelity
 analysis of ceramic core block and coolant temperatures during the transient which a 2-D radially averaged model might not capture.
@@ -33,9 +34,7 @@ fluid flow, and the coupling of the two phenomena with the MultiApp system.
 Note this model could be easily extended to include a larger 1-D model of the entire primary and secondary systems. This would allow
 system-level transient analysis of the entire HTTF while also obtaining high-fidelity temperature profiles within the HTTF core.
 
-
-
-# Heat Conduction
+## Heat Conduction
 
 !alert note
 The mesh for the heat conduction model is hosted on LFS.
@@ -62,18 +61,16 @@ along the core heater channel the heat flux was present. To apply the heat flux 
 condition on the side sets representing each heater bank. In reality, some heat loss between the heating elements and the core
 occurred, however due to the compact nature of the system this was assumed to be negligible and was ignored.
 
+## Fluid Flow
 
-
-# Fluid Flow
-
-## Fluid Properties and Closures
+### Fluid Properties and Closures
 
 RELAP-7 contains fluid properties and built-in closures. These allow for compressible flow in both single and
 two-phase for a number of fluids typically used in nuclear applications. Specifically, `HeliumSBTLFluidProperties` with
 `Closures1PhaseHighTempGas` were used for all primary system RELAP-7 input files. For the single-phase water filled RCCS
 `IAPWS95LiquidFluidProperties` and `Closures1PhaseTRACE` were used.
 
-## Components
+### Components
 
 RELAP-7 was used to calculate 1-D fluid flow of the helium coolant in the HTTF core and water in the RCCS. A total of 7
 input files were created accounting for each type of coolant channel, bypass channel, the upcomer, and the RCCS. In the HTTF there
@@ -93,7 +90,7 @@ the coolant and bypass channels, except heat transfer was applied to their corre
 each file used different flow areas, hydraulic diameters, and heated perimeters. Also, different variables were transferred between
 these sub apps and the main app than the coolant and bypass channels (discussed later).
 
-## Control Logic
+### Control Logic
 
 Control Logic within RELAP-7 allowed for changing component parameters and setting conditions for given transients.
 Using `TimeFunctionComponentControl`, recorded primary pressure from the PG-26 transient was applied to the pressure variable in
@@ -103,11 +100,9 @@ Using `TimeFunctionComponentControl`, recorded primary pressure from the PG-26 t
 used to apply the mass flow rate, however the `ParsedFunctionControl` was used to shutoff mass flow once the transient began. Similar
 to the outlet pressure, `TimeFunctionComponentControl` was used to apply the inlet conditions of the `upcomer.i` and `RCCS.i`.
 
+## MultiApp Execution
 
-
-# MultiApp Execution
-
-## MultiApps
+### MultiApps
 
 Within the `heat_conduction` main app, 3 sub apps were specified in the `MultiApps` block. The block titled `relap` was used to
 identify the input files for each type of coolant and bypass channel. These input files only solve for individual flow channels,
@@ -119,7 +114,7 @@ file at every location in the mesh defined by the supplied `positions_file`.
 The upcomer and RCCS were solved in the same manner as the coolant and bypass channels with a single entry in their supplied
 `positions_file`.
 
-## Transfers
+### Transfers
 
 Within the `Transfers` block, all variables which were "shared" between the `heat_conduction` main app and RELAP-7 sub
 apps were defined. For example, the RELAP-7 sub apps required a flow channel wall temperature to solve the component
@@ -136,3 +131,50 @@ was then passed "upwards" to the main app with the block titled `upcomer_outlet_
 `Postprocessor` in the main app. Finally, the transfer block `upcomer_to_relap` sends the newly formed main app `Postprocessor` to the
 `relap` sub app. To ensure this method works, `RCCS` is specified before `relap` in the `MultiApps` so it is solved first, and the
 variable can be passed properly.
+
+## PG-26 Results
+
+The main variables of interest in this model were the temperatures recorded in the ceramic core block and helium coolant channels. The
+following plots and figure represent results obtained from the MultiApp HTTF model.
+
+Note: many thermocouples were not able to handle the temperatures experienced in the HTTF during the experiment and temporarily failed. This
+resulted in large vertical variations in the experimental data which were unrealistic. However, these failures were brief enough for the
+overall trend to still be visible. Also, during the heat up, a slow coolant leak occurred in the primary system which caused a decrease in
+primary coolant inventory. HTTF operators were able to fix the leak during the test, however, the amount of coolant lost, amount of
+make-up coolant added, temperature of the make-up coolant, and the time of the make-up coolant addition were unknown during the
+making of this model.
+
+### Radial Temperature Distributions
+
+Radial temperature distributions were plotted for core block 5 which is the mid-plane of the HTTF core. The core was divided into 3 radial
+sections, the inner ring (IR), middle ring (MR), and outer ring (OR). The temperatures in these plots represent the average of all
+`Postprocessor` temperature values within each radial region.
+
+!media /httf/T_avg_5_comp.png
+    style=width:50%
+    caption=Radially averaged ceramic core temperatures in core block 5.
+
+
+!media /httf/Tf_avg_5_comp.png
+    style=width:50%
+    caption=Radially averaged helium coolant temperatures in core block 5.
+
+### Axial Temperature Distributions
+
+These plots represent temperatures recorded by `Postprocessors` located in the same `x` and `y` positions but at the 3 varying axial core block heights. These `Postprocessors` carry the same naming convention as their corresponding thermocouples in the HTTF core.
+
+!media /httf/TS_05_comp.png
+    style=width:50%
+    caption=Axial distribution of ceramic core temperature at instrumentation position 05.
+
+!media /httf/TF_18_comp.png
+    style=width:50%
+    caption=Axial distribution of helium coolant temperature at instrumentation position 18.
+
+### 3-D Model Temperature Distribution
+
+The 3-D model allowed for visualization of the temperature profile across the entire HTTF model. Below is an image of the HTTF model during the hottest point of the PG-26 transient.
+
+!media /httf/httf_3D.png
+    style=width:50%
+    caption=Cutaway of the HTTF model during the hottest point of the PG-26 transient.

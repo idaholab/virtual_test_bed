@@ -16,6 +16,11 @@
            sponsor:ART;NRIC
            institution:INL
 
+!vtb_model_summary
+  contact_names=Mustafa Jaradat
+  contact_emails=mustafa.jaradat@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/generic-pbr-tutorial
+
 ## Setting up your environment
 
 Navigate to the right virtual test bed directory
@@ -38,18 +43,12 @@ instead of
 !listing
 ./pronghorn-opt -i step1.i
 
-[Step 1: An axisymmetric flow channel with porosity](generic-pbr-tutorial/step1.md)
-
-[Step 2: Adding pressure drop](generic-pbr-tutorial/step2.md)
-
-[Step 3: Adding a cavity above the bed](generic-pbr-tutorial/step3.md)
-
-[Step 4: Adding a solid conduction equation and a heat source in the pebble-bed](generic-pbr-tutorial/step4.md)
-
-[Step 5: Adding reflectors](generic-pbr-tutorial/step5.md)
-
-[Step 6: Adding plenums and riser](generic-pbr-tutorial/step6.md)
-
-[Step 7: Adding control rod bypass](generic-pbr-tutorial/step7.md)
-
-[Step 8: Adding the outer parts of the reactor](generic-pbr-tutorial/step8.md)
+!vtb_model_nav
+    [Step 1: An axisymmetric flow channel with porosity](generic-pbr-tutorial/step1.md)
+    [Step 2: Adding pressure drop](generic-pbr-tutorial/step2.md)
+    [Step 3: Adding a cavity above the bed](generic-pbr-tutorial/step3.md)
+    [Step 4: Adding a solid conduction equation and a heat source in the pebble-bed](generic-pbr-tutorial/step4.md)
+    [Step 5: Adding reflectors](generic-pbr-tutorial/step5.md)
+    [Step 6: Adding plenums and riser](generic-pbr-tutorial/step6.md)
+    [Step 7: Adding control rod bypass](generic-pbr-tutorial/step7.md)
+    [Step 8: Adding the outer parts of the reactor](generic-pbr-tutorial/step8.md)

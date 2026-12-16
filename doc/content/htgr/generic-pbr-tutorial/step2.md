@@ -1,4 +1,4 @@
-## Step 2
+# Step 2
 
 Step 2 modifies the input for Step 1 by adding a pressure drop in the bed.
 The pressure drop in the bed physically originates from the interaction of the fluid with the coexisting solid, which is essentially a transfer of momentum from the

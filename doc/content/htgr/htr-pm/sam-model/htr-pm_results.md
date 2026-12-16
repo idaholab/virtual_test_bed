@@ -8,7 +8,7 @@ There are three types of output files:
 
 3. `ExodusII` file that has all mesh and solution data. Users can use Paraview to open this .e file to visualize, plot, and analyze the data.
 
-# Steady-state
+## Steady-state
 
 The steady-state simulation results are presented in this section. The power density profile imposed on the multi-D model is shown in [ss_power_profile]. The power density profile is obtained from the Pronghorn/Griffin model by [!citep](htrpm_jaradat2023). Radially, the core has a bi-modal profile with a peak at the inner region of the core and the outer region near the side reflector. The peak at the outer region is because a considerable amount of neutrons that escape the bed are thermalized and scattered back into the pebble bed. Axially, the power density peaks at the top half of the reflector slightly above the centerline.
 
@@ -53,7 +53,7 @@ Some key parameters during steady-state normal operating condition are summarize
         id=ss_summary
         caption=Summary of the SAM HTR-PM model during steady-state normal operating condition.
 
-# Pressurized Loss of Forced Cooling Transient
+## Pressurized Loss of Forced Cooling Transient
 
 The pressurized loss of forced cooling (PLOFC) transient is simulated and presented in this section. The sequence of events of the simulated PLOFC is shown in [PLOFC_sequence]. The model is first simulated until steady-state is achieved. At the start of the transient, the reactor is SCRAM and a decay heat curve is used to determine the reactor power level throughout the accident. At the same time, the helium flow rate is reduced linearly from the nominal value to zero over 13 seconds. During the accident, the pressure boundary is assumed to be intact where the system pressure is able to maintain at 7 MPa.
 
@@ -102,6 +102,6 @@ The temperature increase of the water in the RCCS across the riser is shown in [
         id=heat_rccs
         caption=RCCS heat removal rate and decay heat during the PLOFC transient.
 
-# Acknowledgements
+## Acknowledgements
 
 This report was prepared as an account of work sponsored by an agency of the U.S. Government. Neither the U.S. Government nor any agency thereof, nor any of their employees, makes any warranty, expressed or implied, or assumes any legal liability or responsibility for any third party’s use, or the results of such use, of any information, apparatus, product, or process disclosed in this report, or represents that its use by such third party would not infringe privately owned rights. The views expressed in this paper are not necessarily those of the U.S. Nuclear Regulatory Commission. This work is supported by the U.S. Nuclear Regulatory Commission, under Task Order Agreement No. 31310021F0005. The authors would like to acknowledge the support and assistance from Dr. Mustafa Jaradat, Dr. Sebastian Schunert, and Dr. Javier Ortensi of Idaho National Laboratory in the completion of this work.

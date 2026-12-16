@@ -1,9 +1,5 @@
 # MHTGR SAM Model
 
-*Contact: Thanh Hua, hua.at.anl.gov*
-
-*Model link: [MHTGR SAM Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/mhtgr_sam)*
-
 The input file (MHTGR.i) is a model for the General Atomic’s 600-MWt Modular
 High Temperature Gas-Cooled Reactor. Interested readers are referred
 to the technical summary [!citep](Vollman2010) for more details about the
@@ -48,7 +44,6 @@ their values which are subsequently used in the input model.  For example,
 rad_R-1		    =	0  		    # the radius of Ring 1
 w_R-1		    =	1.48		# the thickness of Ring 1
 power_total     =   600e6		# the total power
-
 
 In SAM, comments are entered after the `#` sign
 

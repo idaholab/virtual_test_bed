@@ -1,7 +1,5 @@
 # Model Inputs
 
-*Model link: [MHTGR Griffin Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/mhtgr_griffin)*
-
 The Griffin neutronics input file for Exercise 1 is described below.
 
 !listing htgr/mhtgr_griffin/benchmark/griffin.i
@@ -205,7 +203,6 @@ the computational run time.
 # How to run the model
 
 The model can be run with Griffin in serial or parallel respectively with:
-
 
  `griffin-opt -i griffin.i`
 

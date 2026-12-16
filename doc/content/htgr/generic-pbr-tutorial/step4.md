@@ -1,4 +1,4 @@
-## Step 4
+# Step 4
 
 In this step, a heat source representing fission is added in the pebble-bed region.
 Neutrons cause fission in the fuel kernels dispersed in the pebbles. The pebbles conduct the heat to the outside of the pebble where it is

@@ -1,5 +1,7 @@
 # SAM Generic PBR Model
 
+## Overview
+
 This is a SAM [!citep](Hu2021) reference plant model for the 250 MWth HTR-PM reactor. The model consists of three individual models namely the core, primary loop, and reactor cavity cooling system (RCCS). The schematic of the reference plant model is shown in [htr-pm/ss-loop-schematic]. The core is modeled using SAM's multi dimensional flow model in 2-D RZ geometry while the primary loop and RCCS are modeled with SAM's 0-D and 1-D components. The MOOSE MultiApp system [!citep](multiapp_gaston2015) is used to couple the three models.
 
 !media htrpm_sam/loop-schematics-VTB.png
@@ -30,9 +32,9 @@ The domain-overlapping approach [!citep](domain_overlap_huxford2023) is used to 
         id=DomainOverlap
         caption=Domain overlapping approach used to model fluid flow.
 
-# Problem Description
+## Problem Description
 
-## Steady-state
+### Steady-state
 
 A steady-state normal operating condition is simulated with the SAM HTR-PM reference plant model. The operating conditions during steady-state are tabulated in [ss-condition]. The reactor has a power output of 250 MWth and operates at 7 MPa. It is helium cooled with a system mass flow rate of 96 kg/s where the helium enters and leaves the reactor at 523.15 K and 1023.15 K, respectively. The core contains about 420,000 fuel pebbles that are 6 cm in diameter with an average packing fraction of 0.61 [!citep](htrpm_jaradat2023). In this model, neutronics calculations are not performed. Instead, a power density distribution obtained from the work by Jaradat et al. [!citep](htrpm_jaradat2023) is imposed to the 2-D core.
 
@@ -41,7 +43,7 @@ A steady-state normal operating condition is simulated with the SAM HTR-PM refer
         id=ss-condition
         caption=Steady-state normal operating condition of HTR-PM [!citep](htrpm_jaradat2023).
 
-## Pressurized Loss of Forced Cooling (PLOFC) Transient
+### Pressurized Loss of Forced Cooling (PLOFC) Transient
 
 The Pressurized Loss of Forced Cooling (PLOFC) transient is simulated. The sequence of events of the simulated PLOFC is shown in [PLOFC_sequence]. The model is first simulated until steady-state is achieved. At the start of the transient, the reactor is SCRAM and a decay heat curve is used to determine the reactor power level throughout the accident. At the same time, the helium flow rate is reduced linearly from the nominal value to zero over 13 seconds. During the accident, the pressure boundary is assumed to be intact where the system pressure is maintained at 7 MPa. Given the absence of forced flow, decay heat from the core is transferred first to the surrounding reflector, and then the graphite blocks, core barrel, and RPV. Heat is ultimately radiated from the outer surface of the RPV to the RCCS panel where it is ultimately removed by the water flow in the RCCS. Simultaneously, natural circulation is also established within the core due to density differences of helium at different elevations.
 
@@ -52,27 +54,27 @@ It should be pointed out that for PLOFC, a reduced primary loop model is used. G
         id=PLOFC_sequence
         caption=Sequence of events during PLOFC.
 
-# Input File Descriptions - Steady-state Normal Operating Condition
+## Input File Descriptions - Steady-state Normal Operating Condition
 
 SAM uses a block-structured input syntax. Each block begins with square brackets which contain the type of input and ends with empty square brackets. Each block may contain sub-blocks. The blocks in the input file are described in the order as they appear. In the subsequent sections, the input file for the 2-D porous medium core model is first described, followed by the 0-D/1-D primary loop model and the RCCS model.
 
-## 2-D Porous Medium Core Model
+### 2-D Porous Medium Core Model
 
 Parameters and variables that are used repeatedly in the input file are first defined. Some of these include the block names, sideset names, geometry information, boundary conditions, etc.
 
-### Global parameters
+#### Global parameters
 
 Parameters that are globally true are defined in this block. Some of these include the direction of gravity, the name of Equation of State (eos) used, and the name of parameters such as velocity (in x and y directions), pressure, temperature, and density. By doing so, users can avoid defining these parameters in the subsequent blocks where the definitions of these parameters are required. However, it should be pointed out that the global definition can be overwritten by simply defining them separately in a block. Note that the velocity in x and y directions are defined as `u` and `v` here, respectively.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=GlobalParams language=cpp
 
-### Mesh
+#### Mesh
 
 The mesh file is specified in this block. In this model, the mesh file is in Exodus (.e) format. If R-Z coordinate is used, the direction of the vertical axis also needs to be specified.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=Mesh language=cpp
 
-### Problem
+#### Problem
 
 This block specifies the type of problem being solved by SAM. The type of coordinate system used in the model is also specified here. Note that if not provided, SAM assumes a Cartesian coordinate by default.
 
@@ -84,7 +86,7 @@ To restart a simulation, the location of the checkpoint file is specified with t
   restart_file_base = '<location_of_checkpoint_file>/LATEST'
 ```
 
-### Functions
+#### Functions
 
 Functions are defined in this block. Some examples of function types are `PieceWiseLinear`, `CompositeFunction`, and `ParsedFunction`. The `PieceWiseLinear` function is used to define the change of a parameter with respect to position or time. Below is an example of a time-dependent `PieceWiseLinear` function:
 
@@ -102,31 +104,31 @@ A `ParsedFunction` allows operations to be performed on a variable. The variable
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=T_reactor_in T_core_out language=cpp
 
-### EOS
+#### EOS
 
 This block specifies the Equation of State. The user can choose from built-in fluid library for common fluids like air, nitrogen, helium, sodium, molten salts, etc. The user can also input the properties of the fluid as constants or function of temperature. This model uses a combination of constant and temperature-dependent values for helium properties:
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=EOS language=cpp
 
-### MaterialProperties
+#### MaterialProperties
 
 Material properties are input in this block. The values can be constants or temperature dependent as defined in the Functions block. In this model, constant material properties are used
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=MaterialProperties language=cpp
 
-### Variables
+#### Variables
 
 This block is used to input the variables in the model, namely velocities in the $x$ and $y$ (or $r$ and $z$) directions, pressure, fluid temperature, and solid temperature, with each variable defined in an individual sub-block. In the sub-block, the scaling factor and initial condition are defined for each variable. Additionally, the `block` parameter is used to specify the block names at which the variable exists. For instance, fluid temperature is only defined in the fluid blocks and not solid blocks.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=Variables language=cpp
 
-### AuxVariables
+#### AuxVariables
 
 This block is used to input auxiliary variables, which are used to compute or store intermediate quantities that are not the main variables (the ones being solved for) of the equation system. Similar to `Variables`, initial condition and block can be specified for `AuxVariables`. Users can also set the order and family of the `AuxVariables` to fit their needs. For instance, porosity is defined as an `AuxVariable` with a `CONSTANT` order and a `MONOMIAL` family.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=AuxVariables language=cpp
 
-### Materials
+#### Materials
 
 This block is used to set material properties of solid and porous blocks using the input from the `MaterialProperties` block defined earlier. For components where heat conduction is modeled, `SAMHeatConductionMaterial` is used such as:
 
@@ -140,7 +142,7 @@ Heat transfer in the pebble bed is a complex phenomenon that involves pebble-peb
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=pebble_keff language=cpp
 
-### Kernels
+#### Kernels
 
 The block is used to define the physics of the model. In SAM, the governing equations are essentially divided into the time derivative and spatial terms. The mass equation is modeled using `PINSFEFluidPressureTimeDerivative` and `MDFluidMassKernel` as below:
 
@@ -162,7 +164,7 @@ Heat conduction in pure solid regions is modeled with `HeatConductionTimeDerivat
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=transient_term_reflector diffusion_term_reflector language=cpp
 
-### AuxKernels
+#### AuxKernels
 
 The AuxKernel system mimics the kernels system but compute values that can be defined explicitly with a known function. In SAM, density is modeled using `DensityAux` as:
 
@@ -176,7 +178,7 @@ Lastly, the power density is modeled using `FunctionAux` as:
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=power_density language=cpp
 
-### BCs
+#### BCs
 
 This block sets the boundary conditions of the model. The inlet conditions are set using `MDFluidMassBC` as below where the `boundary` parameter is set to the inlet of the model.
 
@@ -212,7 +214,7 @@ The radiation heat transfer between the RPV outer surface and the RCCS panel in 
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=HeatTransfer_bypass_inner_wall RPV_out language=cpp
 
-### Postprocessors
+#### Postprocessors
 
 In this block, postprocessors are set up to obtain simulation results from the model. Below are some examples of postprocessors from the input file.
 
@@ -222,13 +224,13 @@ Furthermore, using `Receiver` type postprocessors, values of postprocessors from
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=2Dreceiver_temperature_in language=cpp
 
-### MultiApps
+#### MultiApps
 
 The MultiApp system is set up in this block. Two sub blocks are included here - one for each of the SubApps.  `TransientMultiApp` is used here as all of the models are set up to perform transient analyses. The `catch_up` parameter is set to `True` to allow failed solves to attempt to 'catch up' using smaller timesteps.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=MultiApps language=cpp
 
-### Transfers
+#### Transfers
 
 This block is used to control the transfer of information between the `MainApp` and the `SubApps`.  `MultiAppPostprocessorTransfer` is used to transfer postprocessor values between the `Apps`. The example below shows the transfer of postprocessor (`2Dsource_temperature_in`) value in the 2-D model to another postprocessor (`1Dreceiver_temperature_in`) in the primary loop model.
 
@@ -244,7 +246,7 @@ This block is used to control the transfer of information between the `MainApp` 
 
 In this example, temperature is transferred from the primary loop model (`SubApp`) to the 2-D model (`MainApp`), hence, the `direction` is set to `from_multiapp` with the `multi_app` being the primary loop model. `source_variable` is used to set the variable in the `SubApp` that is to be transferred to the `MainApp`. On the other hand, `variable` is the name of the variable in the `MainApp` to receive the transferred value. Since the transfer mechanism is based on the positions of the models, there is a possibility that the wrong field data may be transferred. To avoid that, the `from_blocks` and `to_blocks` options are set to make sure that the data transfer only involves the correct blocks.
 
-### UserObjects
+#### UserObjects
 
 This `UserObjects` system is used to perform custom algorithms or calculations that may not fit well within any other system in MOOSE.
 
@@ -252,7 +254,7 @@ This `UserObjects` system is used to perform custom algorithms or calculations t
 
 In this model, `LayeredSideAverage` is used to obtain the layered average field data such as the wall temperatures on the riser and bypass channels and the radiative heat flux on the RPV outer wall. The `num_layers` option is used to set the number of layers over which a field data is averaged and the `direction` option is used to set the averaging direction.
 
-### Preconditioning
+#### Preconditioning
 
 This block describes the preconditioner to be used by the preconditioned JFNK
 solver (available through PETSc). Two options are currently available,
@@ -262,7 +264,7 @@ New users can leave this block unchanged.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=Preconditioning language=cpp
 
-### Executioner
+#### Executioner
 
 This block describes the calculation process flow. The user can specify the
 start time, end time, time step size for the simulation. The user can also choose
@@ -272,13 +274,13 @@ quadrature for elements, etc.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=Executioner language=cpp
 
-### Outputs
+#### Outputs
 
 This block is used to control the information to be output by the model. Users can choose the output format as `Exodus` and/or `CSV` files. Checkpoint files can also be produced. User can set the output frequency via the `interval` option.
 
 !listing htgr/htr-pm/sam-htrpm/ss-main.i block=Outputs language=cpp
 
-## 0-D/1-D Primary Loop Model
+### 0-D/1-D Primary Loop Model
 
 The input file of the 0-D/1-D primary loop model is described here. Some of the blocks in this file are similar to the input file of the porous media model and will not be repeated here. These include the `[GlobalParams], [Functions], [EOS], [MaterialProperties], [Postprocessors], [Preconditioning], [Executioner]` and `[Outputs]` blocks. Instead, this section focuses on the `[Components]` block to describe the actual model.
 
@@ -370,7 +372,7 @@ The `HeatTransferWithExternalHeatStructure` is used to model the heat transfer b
 
 !listing htgr/htr-pm/sam-htrpm/ss-primary-loop-full.i block=from_main_app_riser from_main_app_bypass language=cpp
 
-## 0-D/1-D RCCS Model
+### 0-D/1-D RCCS Model
 
 The input file of the 0-D/1-D model is described here. Similarly, blocks that are repeated in other input files will not be discussed here. Note that the RCCS model is loosely based on the actual system whose information is obtained from multiple sources in the public domain and the geometry information is not representative of the actual system.
 
@@ -410,7 +412,7 @@ The flow channels are connected to each other with `PBVolumeBranch`.
 
 !listing htgr/htr-pm/sam-htrpm/ss-rccs-water.i block=junc-riser-chimney junc-horizontal-riser junc-downcomer-horizontal language=cpp
 
-# Input File Descriptions - Pressurized Loss of Forced Cooling (PLOFC) Transient
+## Input File Descriptions - Pressurized Loss of Forced Cooling (PLOFC) Transient
 
 The transient PLOFC simulation is a restart from the steady-state simulation with some minor modifications in the input files. As mentioned earlier, a simplified primary loop model is used in the PLOFC simulation. As a result, the full coupled model needs to be re-run with the simplified primary loop in lieu of the full primary loop model whose output is then used to restart the PLOFC simulation.  The `[Problem]` block in all three input files are modified where the path of the restart file is specified using the `restart_file_base` parameter. The `LATEST` keyword is used to specify the latest checkpoint as the restart time stamp. Alternatively, the restart time stamp  can be set to another time step by specifying the time-step number.
 
@@ -433,7 +435,7 @@ Lastly, as discussed previously, the primary loop is simplified where components
 
 !listing htgr/htr-pm/sam-htrpm/plofc-primary-loop-transient.i block=inlet outlet language=cpp
 
-# Running the Simulation
+## Running the Simulation
 
 SAM can be run on Linux, Unix, and MacOS.  Due to its dependence on MOOSE, SAM
 is not compatible with Windows. Given that this is a MultiApp simulation, only the MainApp, i.e. `ss-main.i` needs to be run. The SubApps will be called and executed automatically by the MainApp. The model can be run from the shell prompt as shown below using SAM
@@ -469,6 +471,6 @@ blue_crab-opt -i plofc-main-transient.i --app SamApp
 ```
 
 
-# Acknowledgements
+## Acknowledgements
 
 This report was prepared as an account of work sponsored by an agency of the U.S. Government. Neither the U.S. Government nor any agency thereof, nor any of their employees, makes any warranty, expressed or implied, or assumes any legal liability or responsibility for any third party’s use, or the results of such use, of any information, apparatus, product, or process disclosed in this report, or represents that its use by such third party would not infringe privately owned rights. The views expressed in this paper are not necessarily those of the U.S. Nuclear Regulatory Commission. This work is supported by the U.S. Nuclear Regulatory Commission, under Task Order Agreement No. 31310021F0005. The authors would like to acknowledge the support and assistance from Dr. Mustafa Jaradat, Dr. Sebastian Schunert, and Dr. Javier Ortensi of Idaho National Laboratory in the completion of this work.

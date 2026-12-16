@@ -1,9 +1,5 @@
 # High Temperature Engineering Test Reactor (HTTR) Steady State Multiphysics Model Description
 
-*Contact: Joshua Hanophy, Joshua.Hanophy.at.inl.gov*
-
-*Model link: [HTTR Steady State Multiphysics](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr)*
-
 Introduced below is the steady-state multiphysics HTTR model, which includes neutronics, homogenized full core heat transfer, heterogeneous single pin heat transfer, and thermal-hydraulics channel simulations.
 
 ## Neutronics id=neutronics
@@ -81,7 +77,6 @@ The 'Mesh' block loads a homogenized mesh from an Exodus file.
     style=width:60%
     caption=Figure 2: Radial cut of the 3D homogenized coarse mesh loaded in [full_core_ht_steady.i](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr/steady_state_and_null_transient/full_core_ht_steady.i). The reactor pressure vessel exchanges heat with the core via radiation and conduction.
 
-
 #### Boundary Conditions (BCs)
 
 The 'BCs' block imposes boundary conditions that are all applied to the temperature variable.
@@ -125,7 +120,6 @@ A term that accounts for the heat extracted by fluid convection in the fuel and 
 !listing httr/steady_state_and_null_transient/full_core_ht_steady.i block=Kernels/heat_loss_convection_outer
 
 !listing httr/steady_state_and_null_transient/full_core_ht_steady.i block=Kernels/heat_gain_convection_outer
-
 
 #### Thermal Contact
 
@@ -173,7 +167,6 @@ The 'Mesh' block loads a mesh to simulate the 5 fuel pins within the fuel column
     style=width:100%
     caption=Figure 3: The 2D heterogeneous mesh in RZ geometry loaded in [fuel_elem_steady.i](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr/steady_state_and_null_transient/fuel_elem_steady.i). Shown is one of the five fuel pins from the mesh; composed of a fuel block, in grey, a graphite sleeve, in red, and a graphite moderator block, in green. Areas 1, 2, and 3 contain the thermal contact boundaries and will be described in greater detail in the next section.
 
-
 #### Thermal Contact
 
 The `ThermalContact` block solves for the heat conduction and radiation in the gap between the graphite sleeve and the top of the fuel compact, the gap between the side of graphite sleeve and side of the fuel compact, and the gap between the side of the graphite sleeve and the side of the moderator block.
@@ -190,14 +183,11 @@ The `ThermalContact` block solves for the heat conduction and radiation in the g
     style=width:100%
     caption=Figure 5: A close up of the fuel pin mesh, Area 2, showing the 'Sleeve_side' (the section of the graphite sleeve at the top, in red) and the 'Fuel_side' (the section of the fuel pin at the bottom, in grey), which contains a very slight gap in which heat transfer takes place. The boundaries are shown as faint blue and yellow lines.
 
-
 !listing httr/steady_state_and_null_transient/fuel_elem_steady.i block=ThermalContact/cooling_channel
 
 !media media/htgr/httr/fuelpinmesh3.png
     style=width:100%
     caption=Figure 6: A close up of the fuel pin mesh, Area 3, showing the gap between the 'Inner_outer_ring' (the outer wall of the graphite sleeve, in red) and the 'Relap7_Tw' (the inner wall of the graphite block, in green) where heat transfer takes place. The boundaries are shown as faint teal and black lines.
-
-
 
 #### Boundary Conditions (BCs)
 
@@ -219,14 +209,11 @@ The 'convective_outer' block specifies a heat transfer coefficient for the outer
 
 !listing httr/steady_state_and_null_transient/fuel_elem_steady.i block=BCs/convective_outer
 
-
 #### Kernels
 
 The 'Kernels' block defines a steady-state heat conduction equation. A source term is defined using the 'CoupledForce' kernel to model how much power is deposited in the fuel compact.
 
 !listing httr/steady_state_and_null_transient/fuel_elem_steady.i block=Kernels
-
-
 
 ## Thermal-Hydraulics
 
@@ -259,7 +246,6 @@ The 'outlet' block defines the cooling channel outlet and imposes the value of t
 The 'ht_ext' block defines a convective boundary condition using the 'HeatTransferFromExternalAppTemperature1Phase'. This heat structure is attached to the flow channel by specifying the 'flow_channel' parameter.
 
 !listing httr/steady_state_and_null_transient/thermal_hydraulics_CR_steady.i block=Components/ht_ext
-
 
 #### Fluid Properties
 
@@ -321,7 +307,6 @@ The HTTR model released is a multiphysics model that combines 3-D full core supe
     style=width:70%
     caption=Figure 2: Workflow of the steady-state coupling, from [!cite](osti_1893099).
 
-
 #### Coupling Neutronics and Heat Conduction
 
 The homogeneous full core heat conduction solve is a child application of the neutronics application. This is selected because the neutronics
@@ -338,7 +323,6 @@ The neutronics data (local power) is sent to the homogenized heat conduction mod
 !media media/htgr/httr/MultiphysicsCoupling.png
     style=width:70%
     caption=Figure 4: Relationship between various sub-models, from [!cite](INL/CON-18-52202-Revision-0).
-
 
 Distributed heterogeneous single pin heat transfer simulations and distributed thermal-hydraulics cooling channel calculations are created using MultiApps.
 
@@ -383,7 +367,6 @@ Inner wall temperatures and outer wall temperatures of the fuel cooling channels
 Fluid temperature, homogenized outer wall heat transfer coefficient, outlet temperature, and enthalpy difference are then sent back from the RELAP7 Thermal-Hydraulics application. The heat transfer coefficients and fluid temperatures can be used to compute the heat flux to verify conservation. The temperature fields are
 also gathered to the parent application for output of the fluid temperature on the core scale.
 
-
 !listing httr/steady_state_and_null_transient/full_core_ht_steady.i block=Transfers/tfluid_from_relap
 
 !listing httr/steady_state_and_null_transient/full_core_ht_steady.i block=Transfers/hw_inner_from_relap
@@ -395,7 +378,6 @@ also gathered to the parent application for output of the fluid temperature on t
 !listing httr/steady_state_and_null_transient/full_core_ht_steady.i block=Transfers/tout_from_relap
 
 !listing httr/steady_state_and_null_transient/full_core_ht_steady.i block=Transfers/deltaH_from_relap
-
 
 ## Files
 
@@ -463,7 +445,6 @@ conda activate sabertooth
 
 mpirun -n 6 sabertooth-opt -i neutronics_eigenvalue.i
 ```
-
 
 ### If using or modifying this model, please cite:
 

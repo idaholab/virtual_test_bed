@@ -1,9 +1,5 @@
 # Conjugate Heat Transfer Simulation of a 67-Pebble Core
 
-*Contact: John Acierno (Penn State), Dillon Shaver (dshaver.at.anl.gov), and April Novak (anovak.at.anl.gov)*
-
-*Model link: [67-Pebble Core Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/pb67_cardinal)*
-
 !tag name=Conjugate Heat Transfer Simulation of a 67-Pebble Core
      description=High fidelity simulations of conjugate heat transfer in a pebble bed using MOOSE and NekRS for heat conduction and CFD respectively.
      image=https://mooseframework.inl.gov/virtual_test_bed/media/pb67_cardinal/pb67_3D_renderings.png
@@ -19,6 +15,11 @@
            fiscal_year:2023
            institution:PSU;ANL
            sponsor:NEAMS
+
+!vtb_model_summary
+  contact_names=Dillon Shaver;April Novak
+  contact_emails=dshaver@anl.gov;anovak@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/pb67_cardinal
 
 In this tutorial we are going to set up and simulate a simple [!ac](CHT) case using a helium (Pr=0.71) cooled 67-pebble bed.
 This tutorial was developed from an example case provided with NekRS and couples to MOOSE's [!ac](CHT) module using Cardinal as a wrapper.
@@ -102,7 +103,6 @@ This results in flow moving around the chamfered area without an additional heat
 
 !listing /htgr/pb67_cardinal/pb67.usr language=fortran start=subroutine usrdat2() end=subroutine usrdat3
 
-
 ## MOOSE setup
 
 As previously stated, we strongly recommend completing the CHT tutorials on Cardinal, which fully describe every aspect of the MOOSE setup. Here, we will only cover case specific necessities.
@@ -145,5 +145,3 @@ Below are 3D renderings done in VisIt of the velocity (left) and temperature (ri
   style=width:70%;margin-left:auto;margin-right:auto
   id=pb673D
   caption=3D volumetric renderings done in VisIt of the velocity (left) and the temperature (right) fields.
-
-

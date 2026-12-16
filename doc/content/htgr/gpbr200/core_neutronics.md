@@ -1,9 +1,5 @@
 # GPBR200 Equilibrium Core Neutronics with Griffin
 
-*Contact: Zachary M. Prince, zachary.prince@inl.gov*
-
-*Model link: [GPBR200 Griffin Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/gpbr200/core_neutronics)*
-
 Here the input for the Griffin-related physics [!citep](wang2025Griffin) of the GPBR200 model is
 presented. These physics include the core-wide neutronics along with the
 equilibrium-core pebble depletion. This stand-alone input will be modified later
@@ -63,7 +59,6 @@ Global parameters are also useful for propagating a certain parameter shared
 across many objects. Here, `is_meter` is used to tell Griffin objects that the
 mesh units are in meters (versus centimeters) for proper conversion of
 cross-section values.
-
 
 !listing gpbr200/core_neutronics/gpbr200_ss_gfnk_reactor.i
     block=GlobalParams
@@ -193,7 +188,6 @@ is desired at output.
 
 !listing gpbr200/core_neutronics/gpbr200_ss_gfnk_reactor.i
     block=PebbleBed
-
 
 ## Transport Systems
 

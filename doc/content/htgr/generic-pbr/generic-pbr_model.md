@@ -1,8 +1,6 @@
 # SAM Generic PBR Model
 
-*Contact: Zhiee Jhia Ooi, zooi@anl.gov*
-
-*Model link: [Generic PBR SAM Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/generic-pbr)*
+## Overview
 
 The input file (pbr.i) is a model for the generic 200 MW pebble bed reactor
 developed using SAM [!citep](Hu2021). The model focuses only on the core of the
@@ -110,7 +108,7 @@ also has all mesh and solution data. Users can use Paraview to visualize the
 solution and analyze the data. This tutorial describes the content of the input
 file, the output files and how the model can be run using the SAM code.
 
-# Input Description
+## Input Description
 
 SAM uses a block-structured input syntax. Each block begins with square brackets
 which contain the type of input and ends with empty square brackets. Each block
@@ -125,7 +123,7 @@ V_in         = 7.186055         # Coolant inlet velocity
 
 In SAM, comments are entered after the `#` sign
 
-## Global parameters
+### Global parameters
 
 This block contains the parameters such as global initial pressure, velocity,
 and temperature conditions, the scaling factors for primary variable residuals,
@@ -141,7 +139,7 @@ This block also contains a sub-block `PBModelParams` which specifies the modelin
 parameters associated with the primitive-variable based fluid model. New users
 should leave this sub-block unchanged.
 
-## EOS
+### EOS
 
 This block specifies the Equation of State. The user can choose from built-in
 fluid library for common fluids like air, nitrogen, helium, sodium, molten salts,
@@ -150,7 +148,7 @@ of temperature. For example, the built-in eos for helium can be input as
 
 !listing htgr/generic-pbr/pbr.i block=eos language=cpp
 
-## Functions
+### Functions
 
 Users can define functions for parameters used in the model. These include
 temporal, spatial, and temperature dependent functions. For example, users
@@ -164,7 +162,7 @@ the thermal conductivity of fuel pebbles as a function of temperature (in K).
 
 !listing htgr/generic-pbr/pbr.i block=k_TRISO language=cpp
 
-## MaterialProperties
+### MaterialProperties
 
 Material properties are input in this block. The values can be constants or
 temperature dependent as defined in the Functions block. For example, the
@@ -175,7 +173,7 @@ properties of fuel pebbles are input as
 The thermal conductivity is defined by the function `k_TRISO` which appears
 under the `Functions` block.
 
-## ComponentInputParameters
+### ComponentInputParameters
 
 This block is used to input common features for `Components` (section below) so
 that these common features do not need to be repeated in the inputs for
@@ -186,7 +184,7 @@ in the model.
 
 !listing htgr/generic-pbr/pbr.i block=ComponentInputParameters
 
-## Components
+### Components
 
 This block provides the specifications for all components that make up the core.
 The components consist of: reactor, core channels, coolant channels, heat
@@ -282,7 +280,7 @@ needed as,
 Detailed descriptions of these parameters are available in the SAM Theory Manual
 [!citep](Hu2021) and the TINTE report [!citep](TINTE2010).
 
-## Postprocessors
+### Postprocessors
 
 This block is used to specify the output quantities written to a `csv` file that
 can be further processed in Excel or other processing tools such as Python and
@@ -294,7 +292,7 @@ and the mass flow rate in `F-1`
 
 !listing htgr/generic-pbr/pbr.i block=TotalMassFlowRateInlet_1
 
-## Preconditioning
+### Preconditioning
 
 This block describes the preconditioner to be used by the preconditioned JFNK
 solver (available through PETSc). Two options are currently available,
@@ -304,7 +302,7 @@ New users can leave this block unchanged.
 
 !listing htgr/generic-pbr/pbr.i block=Preconditioning
 
-## Executioner
+### Executioner
 
 This block describes the calculation process flow. The user can specify the
 start time, end time, time step size for the simulation. The user can also choose
@@ -314,7 +312,7 @@ quadrature for elements, etc. which can be left unchanged.
 
 !listing htgr/generic-pbr/pbr.i block=Executioner
 
-# Running the Simulation
+## Running the Simulation
 
 SAM can be run on Linux, Unix, and MacOS.  Due to its dependence on MOOSE, SAM
 is not compatible with Windows. SAM can be run from the shell prompt as shown
@@ -325,13 +323,3 @@ below
 sam-opt -i pbr.i
 
 ```
-
-# Acknowledgements
-
-This work is supported by U.S. DOE Office of Nuclear Energy’s Nuclear Energy
-Advanced Modeling and Simulation (NEAMS) program. The submitted manuscript has
-been created by UChicago Argonne LLC, Operator of Argonne National Laboratory
-(“Argonne”). Argonne, a U.S. Department of Energy Office of Science laboratory,
-is operated under Contract No. DE-AC02-06CH11357. The authors would like to
-acknowledge the support and assistance from Dr. Ryan Stewart and Dr. Paolo
-Balestra of Idaho National Laboratory in the completion of this work.

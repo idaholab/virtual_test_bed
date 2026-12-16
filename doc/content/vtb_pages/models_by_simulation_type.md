@@ -22,7 +22,7 @@ help creating it.
 
 - 67 pebbles conjugate heat transfer [documentation](pb67_cardinal/index.md) and [inputs](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/pb67_cardinal)
 
-- 1D TRISO fuel depletion [documentation](htgr/triso/triso_model.md) and [inputs](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/triso_fuel)
+- 1D TRISO fuel depletion [documentation](htgr/triso/index.md) and [inputs](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/triso_fuel)
 
 
 ### Assembly multiphysics calculation
@@ -140,7 +140,7 @@ help creating it.
 
 ### Fuel depletion
 
-- 1D TRISO fuel depletion [documentation](htgr/triso/triso_model.md) and [inputs](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/triso_fuel)
+- 1D TRISO fuel depletion [documentation](htgr/triso/index.md) and [inputs](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/triso_fuel)
 
 - Generic Molten Salt Fast Reactor Depletion [documentation](msr/generic_msr/depletion/model.md) and [inputs](https://github.com/idaholab/virtual_test_bed/tree/main/msr/generic_msr/depletion)
 
