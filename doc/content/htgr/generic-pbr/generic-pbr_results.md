@@ -1,4 +1,6 @@
-# Running the Input File
+# SAM Generic PBR Results
+
+## Running the Input File
 
 SAM can be run on Linux, Unix, and MacOS.  Due to its dependence on MOOSE, SAM
 is not compatible with Windows. SAM can be run from the shell prompt as shown
@@ -10,7 +12,7 @@ sam-opt -i pbr.i
 
 ```
 
-# Results
+## Results
 
 There are three types of output files:
 
@@ -20,7 +22,7 @@ There are three types of output files:
 
 3. +pbr_out.displaced.e+: this is an `ExodusII` file that has all mesh and solution data. Users can use Paraview to open this .e file to visualize, plot, and analyze the data.
 
-# Steady-state
+## Steady-state
 
 The steady-state simulation results are presented in this section. A qualitative
 comparison of the reflector temperature distribution between the SAM and
@@ -73,7 +75,7 @@ and Griffin/Pronghorn show good agreement where they have similar trend as the
 solid temperatures. Lastly, SAM predicts an average coolant outlet temperature
 of 1020 K, which is 4 K lower than Griffin/Pronghorn’s prediction of 1024 K
 [!citep](Stewart2021). The discrepancy is likely because the SAM model predicts a higher
-heat transfer from the core to the side reflectors and subsequently a higher heat 
+heat transfer from the core to the side reflectors and subsequently a higher heat
 loss via the RCCS panels.
 
 !media generic-pbr/T_solid_mean_axial_combined.svg
@@ -86,7 +88,7 @@ loss via the RCCS panels.
         id=T_channel_axial_combined
         caption=Comparison of the steady-state coolant temperature axial profiles between SAM and Griffin/Pronghorn.
 
-# Transient
+## Transient
 
 For the transient analysis, a load-following case with a varying inlet mass flow
 rate is selected, similar to the 100-40-100 load following exercise of PBMR-400
@@ -179,7 +181,7 @@ in this stage, resulting in a decrease of reflector reactivity. Overall, the tot
 reactivity shows a sharp initial increase before dropping gradually as the flow rate
 is increased back to the nominal level. During the course of the transient, the
 total reactivity is shown to be primarily influenced by the reactivity feedback
-of the moderator.  
+of the moderator.
 
 The mean fuel and kernel temperatures, moderator temperature, and reflector
 temperature predicted by SAM are shown in [Tfuel_avg], [Tmoderator_avg], and
@@ -209,9 +211,9 @@ largely constant and produce a total reactivity of approximately zero.
 Finally, during the ramp up stage, the fuel and kernel temperatures increase and
 cause the reactivity of the fuel to decrease. Conversely, the increased coolant
 flow reduces the moderator temperature and leads to an increase of moderator
-reactivity. Similarly, the reflector temperature decreases in this stage due to 
-the improved cooling. However, given that the reactivity coefficients of the reflectors 
-are positive, a decrease in reflector temperature results in a decrease in 
+reactivity. Similarly, the reflector temperature decreases in this stage due to
+the improved cooling. However, given that the reactivity coefficients of the reflectors
+are positive, a decrease in reflector temperature results in a decrease in
 reflector reactivity. Lastly, the resultant total reactivity shows a
 sharp initial increase before dropping gradually as the flow rate is increased
 back to the nominal level.
@@ -304,7 +306,7 @@ SAM's prediction.
         id=delta_T_reflector
         caption=Comparison of the reflector temperature change predicted by SAM and Griffin/Pronghorn.
 
-# Acknowledgements
+## Acknowledgements
 
 This work is supported by U.S. DOE Office of Nuclear Energy’s Nuclear Energy
 Advanced Modeling and Simulation (NEAMS) program. The submitted manuscript has

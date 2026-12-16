@@ -1,9 +1,5 @@
 # Griffin MHTGR Benchmark Model, Model Inputs, and Results
 
-*Contact: Olin Calvin, olin.calvin@inl.gov*
-
-*Model link: [MHTGR Griffin Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/mhtgr_griffin)*
-
 !tag name=MHTGR Griffin Benchmark
      description=Neutronics benchmark of the MHTGR using one-sixth assembly homogenization and 26-group diffusion
      image=https://mooseframework.inl.gov/virtual_test_bed/media/mhtgr/radial_core_layout.png
@@ -19,9 +15,12 @@
                        institution:INL
                        sponsor:ART
 
-[Griffin MHTGR benchmark model](mhtgr_griffin/mhtgr350_model.md)
+!vtb_model_summary
+  contact_names=Olin Calvin
+  contact_emails=olin.calvin@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/mhtgr_griffin
 
-[Griffin MHTGR benchmark model inputs](mhtgr_griffin/mhtgr350_model_inputs.md)
-
-[Griffin MHTGR benchmark results](mhtgr_griffin/mhtgr350_results.md)
-
+!vtb_model_nav
+    [Benchmark Model](mhtgr_griffin/mhtgr350_model.md)
+    [Model Inputs](mhtgr_griffin/mhtgr350_model_inputs.md)
+    [Results](mhtgr_griffin/mhtgr350_results.md)

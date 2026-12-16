@@ -1,7 +1,5 @@
 # LEU Fuel Pulse Results
 
-*Contact: Adam Zabriskie, Adam.Zabriskie@inl.gov*
-
 ## Results
 
 Each of the input files outputs a .csv (CSV) and a .e (ExodusII) file containing various calculated values for power, temperature, power density, and so on.

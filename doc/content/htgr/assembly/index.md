@@ -1,9 +1,5 @@
 # Multiphysics Coupling of OpenMC, MOOSE, and THM for a prismatic HTGR
 
-*Contact: April Novak, anovak.at.anl.gov*
-
-*Model link: [Coupled HTGR Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/assembly)*
-
 !tag name=Multiphysics Coupling of OpenMC, MOOSE, and THM for a prismatic HTGR
      description=Prismatic HTGR multiphysics steady state study
      image=https://mooseframework.inl.gov/virtual_test_bed/media/htgr/assembly.png
@@ -20,6 +16,11 @@
            fiscal_year:2022
            sponsor:NEAMS
            institution:ANL
+
+!vtb_model_summary
+  contact_names=April Novak
+  contact_emails=anovak@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/assembly
 
 In this tutorial, we couple OpenMC Monte Carlo transport to the MOOSE heat transfer module
 and the MOOSE [!ac](THM), a set of 1-D systems-level thermal-hydraulics kernels in MOOSE

@@ -1,9 +1,5 @@
 # General Pebble Bed Reactor with Stochastic Analyses
 
-*Contact: Zachary M. Prince, zachary.prince@inl.gov*
-
-*Model link: [GPBR200 Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/gpbr200)*
-
 !tag name=General Pebble Bed Reactor with Stochastic Analyses
      description=This 2D model of a pebble-bed HTGR reactor core studies multiphysics coupling and stochastic analyses.
      image=https://mooseframework.inl.gov/virtual_test_bed/media/gpbr200/gpbr200_geometry.png
@@ -20,6 +16,19 @@
            fiscal_year:2024;2025
            sponsor:NEAMS;ART
            institution:INL
+
+!vtb_model_summary
+  contact_names=Zachary M. Prince
+  contact_emails=zachary.prince@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/gpbr200
+
+!vtb_model_nav
+    [Equilibrium Core Neutronics with Griffin](gpbr200/core_neutronics.md)
+    [Thermal Hydraulics with Pronghorn](gpbr200/core_thermal_hydraulics.md)
+    [Pebble Thermomechanics with Bison](gpbr200/pebble_thermomechanics.md)
+    [Multiphysics Coupling](gpbr200/coupling.md)
+    [Pebble Surrogate Modeling](gpbr200/pebble_surrogate_modeling.md)
+    [Design-Space Sensitivity Analysis](gpbr200/sensitivity_analysis.md)
 
 ## Purpose and Background
 
@@ -76,16 +85,3 @@ analyses.
 | He inlet temperature    | 260   | °C          |
 | He outlet pressure      | 5.8   | MPa         |
 | RCCS temperature        | 70    | °C          |
-
-## Outline
-
-The remainder of this model description dives deeply into the inputs and a
-presentation of results, which are mostly showcased in
-[!cite](prince2024Sensitivity).
-
-1. [Equilibrium Core Neutronics with Griffin](gpbr200/core_neutronics.md)
-1. [Thermal Hydraulics with Pronghorn](gpbr200/core_thermal_hydraulics.md)
-1. [Pebble Thermomechanics with Bison](gpbr200/pebble_thermomechanics.md)
-1. [Multiphysics Coupling](gpbr200/coupling.md)
-1. [Pebble Surrogate Modeling](gpbr200/pebble_surrogate_modeling.md)
-1. [Design-Space Sensitivity Analysis](gpbr200/sensitivity_analysis.md)

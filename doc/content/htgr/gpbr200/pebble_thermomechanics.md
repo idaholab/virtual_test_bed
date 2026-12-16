@@ -1,10 +1,5 @@
 # GPBR200 Pebble Thermomechanics with Bison
 
-
-*Contact: Zachary M. Prince, zachary.prince@inl.gov*
-
-*Model link: [GPBR200 Bison Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/gpbr200/pebble_thermomechanics)*
-
 Here the input for the Bison-related physics [!citep](BISON) of the GPBR200 model is presented.
 These physics include the heat conduction within a representative TRISO particle
 and a representative pebble matrix. This stand-alone input will be utilized
@@ -54,7 +49,6 @@ power density comes from the `porous_media_power_density` postprocessor. The
 postprocessor is a constant value for now, but will eventually be populated by
 the neutronics model. The power density is scaled such that integration over
 just the fueled regions obtains the full power.
-
 
 !listing gpbr200/pebble_thermomechanics/gpbr200_ss_bsht_pebble_triso.i
     block=Kernels Postprocessors/porous_media_power_density

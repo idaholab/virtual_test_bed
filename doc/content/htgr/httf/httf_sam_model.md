@@ -1,9 +1,5 @@
 # 2D Ring Model for the High Temperature Test Facility (HTTF)
 
-*Contact: Thanh Hua, hua.at.anl.gov*
-
-*Model link: [HTTF SAM 2D Ring Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httf)*
-
 !tag name=2D Ring Model for the High Temperature Test Facility
      description=2D ring-homogenized multiphysics model of HTTF using SAM
      image=https://mooseframework.inl.gov/virtual_test_bed/media/httf/httf_sam_model/F2_RingModel.png
@@ -17,6 +13,11 @@
                        fiscal_year:2024
                        sponsor:NEAMS
                        institution:ANL
+
+!vtb_model_summary
+  contact_names=Thanh Hua
+  contact_emails=hua@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httf
 
 ## Problem Description
 
@@ -49,7 +50,6 @@ In the model, it is assumed that the HTTF was operated at full power of 2.2 MW a
 | RCCS water pressure   | $MPa$ | 0.1  |
 | RCCS cavity air flow rate  | $kg/s$ | 0.025  |
 | RCCS air inlet temperature   | $K$ | 300  |
-
 
 ## Input File Description
 
@@ -130,7 +130,6 @@ This block describes the preconditioner used by the solver.  New users can leave
 ### Executioner style=font-size:125%
 
 This block describes the calculation process flow. The users can specify the start time, end time, time step size for the simulation. Other inputs in this block include +PETSc+ solver options, convergence tolerance, quadrature for elements, etc which can be left unchanged.
-
 
 ## Output Files Description and Results
 

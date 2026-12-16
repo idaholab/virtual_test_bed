@@ -1,9 +1,5 @@
 # GPBR200 Thermal Hydraulics with Pronghorn
 
-*Contact: Zachary M. Prince, zachary.prince@inl.gov*
-
-*Model link: [GPBR200 Pronghorn Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/gpbr200/core_thermal_hydraulics)*
-
 Here the input for the Pronghorn-related physics [!citep](novak2021Pronghorn) of the GPBR200 model is
 presented. These physics include the core-wide coolant flow, coolant heat
 transfer, and solid heat transfer. This stand-alone input will be modified later
@@ -40,7 +36,6 @@ material objects.
 
 !listing gpbr200/core_thermal_hydraulics/gpbr200_ss_phth_reactor.i
     block=GlobalParams
-
 
 ## Mesh
 
@@ -105,7 +100,6 @@ they are added independently.
 !listing gpbr200/core_thermal_hydraulics/gpbr200_ss_phth_reactor.i
     block=FVBCs
 
-
 ## Auxiliary Variables and Kernels
 
 Three auxiliary variables are specified in the input: power density and the x
@@ -125,7 +119,6 @@ executed before the `ParsedAux`, the `force_preaux` parameter is necessary.
 !listing gpbr200/core_thermal_hydraulics/gpbr200_ss_phth_reactor.i
     block=Postprocessors/volume
 
-
 ## Materials
 
 The input specifies various `FunctorMaterials` to define the material properties
@@ -135,7 +128,6 @@ properties are assumed temperature independent.
 
 !listing gpbr200/core_thermal_hydraulics/gpbr200_ss_phth_reactor.i
     block=FluidProperties FunctorMaterials UserObjects
-
 
 ## Executioner
 

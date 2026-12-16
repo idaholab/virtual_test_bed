@@ -1,12 +1,9 @@
 # HTR-10 Griffin Neutronics Results
 
-*Contact: Joshua Hanophy, Joshua.Hanophy.at.inl.gov*
-
 This section is a short summary of the results section of [!citep](HTR-10Benchmark)
 and looks at the various results carried out by Griffin for various HTR-10 calculations.
 The two main input files are the *htr-10-critical.i* and the *htr-10-full.i* which are
 documented in detail in the Griffin Neutronics Model Section.
-
 
 ## Running an Input File
 
@@ -28,7 +25,6 @@ via PBS as seen here [Binary Access with INL-HPC](mooseframework.inl.gov/help/in
 mpirun -n 4 griffin-opt -i htr-10-critical.i
 
 ```
-
 
 ## *Initial Critical* Core Results
 
@@ -128,7 +124,6 @@ The ARO and ARI have symmetric solutions whereas the 1RI has the asymmetric solu
 due to only one region where the flux is depressed due to the insertion of only one control rod.
 The thermal peak at the reflector interface is present for the ARO configuration and still slightly
 visible for the 1RI along the line out plot as well.
-
 
 !media /htr10/comparison_core_level_slices_flux10.png
       style=width:80%

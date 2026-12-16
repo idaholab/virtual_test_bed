@@ -1,11 +1,5 @@
 # 3D mesh of the mHTGR
 
-*Contact: Olin Calvin, olin.calvin.at.inl.gov*
-
-*Model summarized and documented by Kylee Swanson*
-
-*Model link: [3D Mesh of the modular HTGR](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/3D_mesh/)*
-
 !tag name=3D-MHTGR Mesh
      description=3D mesh of the mHTGR
      image=https://mooseframework.inl.gov/virtual_test_bed/media/htgr/mhtgr/3D_mesh/ring_boundary.png
@@ -20,6 +14,13 @@
             institution:INL
             simulation_type:mesh-only
 
-[3D-MHTGR 350MW Model Reactor Description](3D_mhtgr_reactor_description.md)
+!vtb_model_summary
+  contact_names=Olin Calvin
+  contact_emails=olin.calvin@inl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/3D_mesh
 
-[3D-MHTGR 350MW Model Mesh](3D_mhtgr_mesh.md)
+!vtb_model_nav
+    [Reactor Description](3D_MHTGR/3D_mhtgr_reactor_description.md)
+    [Mesh](3D_MHTGR/3D_mhtgr_mesh.md)
+
+*Model summarized and documented by Kylee Swanson*

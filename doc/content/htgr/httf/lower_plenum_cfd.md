@@ -1,9 +1,5 @@
 # Nek5000/RS CFD Modeling of HTTF Lower Plenum Flow Mixing Phenomenon
 
-*Contact: Jun Fang, fangj.at.anl.gov*
-
-*Model link: [HTTF Lower Plenum CFD Model](https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httf/lower_plenum_mixing)*
-
 !tag name=Nek5000 CFD Modeling of HTTF Lower Plenum Flow Mixing Phenomenon
      description=CFD simulation of the plenum using unsteady RANS
      image=https://mooseframework.inl.gov/virtual_test_bed/media/httf/lower_plenum_cfd/httf_mesh.png
@@ -19,6 +15,11 @@
                        fiscal_year:2023
                        sponsor:NEAMS
                        institution:ANL
+
+!vtb_model_summary
+  contact_names=Jun Fang
+  contact_emails=fangj@anl.gov
+  github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httf/lower_plenum_mixing
 
 ## Overview
 
@@ -39,7 +40,6 @@ No foreseeable compatibility issues are expected. In rare situations where there
 issue, please reach out to the Nek5000 developer team
 via [Nek5000 Google Group](https://groups.google.com/g/nek5000). Meanwhile, nekRS code is still under active
 development, and there is only a beta version of [nekRS online tutorial](https://nekrsdoc.readthedocs.io/en/latest/index.html).
-
 
 ## Geometry and Meshing
 
@@ -76,7 +76,6 @@ Inlet channels within a specific ring are assumed to have fixed inflow velocity 
        style=width:80%
        id=lp_bcs
        caption=Inlet boundary conditions of the five inlet rings/groups: temperature (left) and velocity (right).
-
 
 !table id=lp_bcs_table caption=Boundary conditions specified for the HTTF lower plenum CFD simulations.
 |  Boundary | BC Type | Value  |
@@ -115,7 +114,6 @@ The $k-\tau$ URANS model is specified in the following code block
 The specific inlet temperature and mass flow rates are implemented in +userbc+ with the non-dimensionalized values
 
 !listing htgr/httf/lower_plenum_mixing/httf.usr start=if(id_face.eq.3) end=endif include-end=True
-
 
 ### Nek5000 simulation results style=font-size:125%
 
