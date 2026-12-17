@@ -17,8 +17,8 @@
            institution:INL
 
 !vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/hpmr_assembly
-                   contact_names=Joshua Hansel
-                   contact_emails=joshua.hansel@inl.gov
+                   contributor_names=Joshua Hansel
+                   contributor_emails=joshua.hansel@inl.gov
 
 ## Problem Description
 

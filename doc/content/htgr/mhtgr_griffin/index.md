@@ -16,6 +16,7 @@
                        sponsor:ART
 
 !vtb_model_summary
+  contributor_names=Javier Ortensi
   contact_names=Olin Calvin
   contact_emails=olin.calvin@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/mhtgr_griffin

@@ -1,8 +1,5 @@
 # SNAP 8 Experimental Reactor (S8ER) Multiphysics Results
 
-!alert note
-For citing purposes, please cite [!citep](s8er_garcia2022) and [!citep](s8er_naupa2022).
-
 ## Results
 
 Plots of the power density and temperature spatial profile are reported in [griffin_pd] [bison_pd], respectively. It is noticeable that both power and temperature peak in the center. This is expected based on the uniform enrichment in the core. The Griffin results were also compared in standalone fashion (i.e., no thermal feedback) with the Serpent results that are validated against experimental results showing agreement within ~300 pcm.

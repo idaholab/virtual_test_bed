@@ -18,8 +18,8 @@
            institution:INL
 
 !vtb_model_summary
-  contact_names=Zachary M. Prince
-  contact_emails=zachary.prince@inl.gov
+  contributor_names=Zachary M. Prince
+  contributor_emails=zachary.prince@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/gpbr200
 
 !vtb_model_nav

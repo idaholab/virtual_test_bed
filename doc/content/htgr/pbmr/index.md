@@ -17,8 +17,8 @@
                        institution:INL
 
 !vtb_model_summary
-  contact_names=Lise Charlot;Joshua Hansel
-  contact_emails=lcharlot@sawtoothsim.com;joshua.hansel@inl.gov
+  contributor_names=Lise Charlot;Joshua Hansel
+  contributor_emails=lcharlot@sawtoothsim.com;joshua.hansel@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/pbmr400
 
 !vtb_model_nav

@@ -17,9 +17,10 @@
            institution:INL
 
 !vtb_model_summary
-  contact_names=Isaac Naupa;Stefano Terlizzi
-  contact_emails=iaguirre6@gatech.edu;sbt5572@psu.edu
+  contributor_names=Isaac Naupa;Stefano Terlizzi
+  contributor_emails=iaguirre6@gatech.edu;sbt5572@psu.edu
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/s8er
+  citation=s8er_garcia2022;s8er_naupa2022
 
 !vtb_model_nav
     [Reactor Description](s8er/s8er_reactor_description.md)

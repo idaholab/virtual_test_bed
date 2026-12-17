@@ -1,8 +1,5 @@
 # MRAD K-HPMR Multiphysics Model
 
-!alert note title=Acknowledgement
-This HP-MR model was built upon earlier work performed under ARPA-E MEITNER project and reported in the journal paper [!citep](matthews2021coupled), and some parts of the inputs are coming from these original models.
-
 ## Mesh File
 
 As a series of powerful reactor-focused mesh generators have been implemented into MOOSE as the [Reactor Module](https://mooseframework.inl.gov/modules/reactor/index.html) [!citep](shemon2022moose), the meshing tool used for the HP-MR simulation has been moved from [Cubit](https://cubit.sandia.gov/) to MOOSE's intrinsic mesh generator set.

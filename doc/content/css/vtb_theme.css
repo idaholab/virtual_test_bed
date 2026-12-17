@@ -148,6 +148,11 @@ h2, h3, h4, h5, h6 {
     opacity: 0.75;
 }
 
+/* Second heading within a column, e.g., the contacts below the contributors */
+.vtb-summary-label.vtb-summary-sublabel {
+    margin-top: 0.5rem;
+}
+
 .vtb-summary-column ul {
     margin: 0;
     padding: 0;

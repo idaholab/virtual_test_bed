@@ -17,8 +17,8 @@
                        institution:ANL
 
 !vtb_model_summary
-  contact_names=Zhiee Jhia Ooi
-  contact_emails=zooi@anl.gov
+  contributor_names=Zhiee Jhia Ooi
+  contributor_emails=zooi@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/generic-pbr
 
 !vtb_model_nav

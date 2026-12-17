@@ -15,8 +15,8 @@
                        sponsor:NEAMS
 
 !vtb_model_summary
-  contact_names=Ryan Stewart
-  contact_emails=ryan.stewart@inl.gov
+  contributor_names=Ryan Stewart
+  contributor_emails=ryan.stewart@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/open-xe100
 
 !vtb_model_nav
