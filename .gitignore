@@ -262,3 +262,7 @@ doc/content/media/htgr/open-xe100/iqs_vs_pke/*.png
 
 # resource tracking
 *.testharness_time
+
+# Required pin-power profiles for the seven-assembly bowing case
+!/sfr/7_assembly_bowing/pin_power_profile_asym.txt
+!/sfr/7_assembly_bowing/pin_power_profile_uni.txt
