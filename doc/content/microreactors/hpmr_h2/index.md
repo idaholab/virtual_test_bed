@@ -16,8 +16,8 @@
            sponsor:INL-LDRD
 
 !vtb_model_summary
-  contact_names=Stefano Terlizzi;Mustafa Jaradat
-  contact_emails=sbt5572@psu.edu;Mustafa.Jaradat@inl.gov
+  contributor_names=Stefano Terlizzi;Mustafa Jaradat
+  contributor_emails=sbt5572@psu.edu;Mustafa.Jaradat@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/hpmr_h2
   vv_summary=Verified Griffin neutronics against Serpent for a fixed temperature profile, in the [neutronics verification](hpmr_h2/hpmr_h2_results.md)
 

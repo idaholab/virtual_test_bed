@@ -15,8 +15,8 @@
            institution:INL
 
 !vtb_model_summary
-  contact_names=Adam Zabriskie
-  contact_emails=adam.zabriskie@inl.gov
+  contributor_names=Adam Zabriskie
+  contributor_emails=adam.zabriskie@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/leu_pulse
 
 !vtb_model_nav

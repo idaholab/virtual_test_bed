@@ -25,24 +25,35 @@ Follow this with the `!vtb_model_summary` command; remove the following example 
 
 ```
 !vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/<reactor_type>/<model_directory>
-                   contact_names=Model Developer;Second Developer
-                   contact_emails=model_developer@institute.com;second_developer@institute.com
+                   contributor_names=Model Developer;Second Developer
+                   contributor_emails=model_developer@institute.com;-
+                   contributor_roles=-;Meshing
                    vv_summary=Verified against the analytical solution in [the verification page](index.md);
                               Validated against the experimental data of [!citep](Hu2017)
+                   citation=Hu2017;Gaston2015
                    acknowledgment=This work was supported by the Example Program. Computing resources were provided by the Example Cluster.
 ```
 
 This has the following parameters:
 
-- `contact_names` and `contact_emails` (required): contact names and email addresses for the model, separated with `;`.
 - `github_url` (optional): GitHub URL for the model directory.
 - `vv_summary` (optional): list of verification and validation (V&V) efforts that have been performed
   on the model and documented. Items are separated with `;`. If not provided, a default message
   is printed declaring a lack of documented V&V.
+- `contributor_names` (required): names of the contributors to the model, separated with `;`.
+- `contributor_roles` and `contributor_emails` (optional): the role and the email address of each contributor,
+  in the same order as `contributor_names`, separated with `;`. If not provided, no roles or email addresses are
+  shown. If either is provided, it needs one entry per contributor; use `-` to skip one (no role, or no
+  email address), e.g., `contributor_roles=Meshing;-;Neutronics`.
 - `acknowledgment` (optional): acknowledgment statement for the model, which may be several
-  sentences. Unlike the other lists, `;` is not a separator. If not provided, no acknowledgment is shown.
+  sentences. If not provided, no acknowledgment is shown.
+- `contact_names` and `contact_emails` (optional, but required if no contributor has an email address): contact
+  names and email addresses, separated with `;`. They are shown after the contributors, under "Contacts". List a
+  person in only one of the two: use these for contacts who are not contributors.
+- `citation` (optional): bibtex database key(s) of the reference(s) that should be cited when using the model,
+  separated with `;`. They are shown under "To cite this work".
 
-Do not use quotes in any of the values, even if spaces are used (such as in author names and V&V items).
+Do not use quotes in any of the values, even if spaces are used (such as in contributor names and V&V items).
 
 ### Models with multiple pages style=font-size:125%
 

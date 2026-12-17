@@ -16,8 +16,8 @@
                        institution:ANL
 
 !vtb_model_summary
-  contact_names=Thanh Hua
-  contact_emails=hua@anl.gov
+  contributor_names=Thanh Hua
+  contributor_emails=hua@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/mhtgr_sam
 
 !vtb_model_nav

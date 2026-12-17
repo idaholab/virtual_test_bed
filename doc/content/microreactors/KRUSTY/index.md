@@ -17,8 +17,8 @@
            institution:ANL
 
 !vtb_model_summary
-  contact_names=Yan Cao;Yinbin Miao;Kun Mo;Nicolas Stauff;
-  contact_emails=ycao@anl.gov;ymiao@anl.gov;kunmo@anl.gov;nstauff@anl.gov
+  contributor_names=Yan Cao;Yinbin Miao;Kun Mo;Nicolas Stauff
+  contributor_emails=ycao@anl.gov;ymiao@anl.gov;kunmo@anl.gov;nstauff@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/KRUSTY
   vv_summary=Simplified MCNP6 model verified against the ICSBEP benchmark HEU-MET-FAST-101, and Serpent against MCNP6, in [the Monte Carlo model](Simplified_KRUSTY_Monte_Carlo_Model.md);
              Griffin k-eff, fuel Doppler reactivity and axial power density verified against Serpent reference results in [the neutronic results](Neutronic_Multiphysics_Steady_State_Results.md);

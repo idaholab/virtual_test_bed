@@ -1,8 +1,5 @@
 # SNAP 8 Experimental Reactor (S8ER) Multiphysics Model
 
-!alert note
-For citing purposes, please cite [!citep](s8er_garcia2022) and [!citep](s8er_naupa2022).
-
 ## Introduction
 
 The SNAP8ER is a good stress test for the MOOSE-based computational tools, specifically GRIFFIN due to its small size, high leakage, sensitivity to few group parameters, and material composition.

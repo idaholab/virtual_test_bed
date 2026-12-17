@@ -17,8 +17,8 @@
                        institution:ANL
 
 !vtb_model_summary
-  contact_names=Jun Fang
-  contact_emails=fangj@anl.gov
+  contributor_names=Jun Fang
+  contributor_emails=fangj@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httf/lower_plenum_mixing
 
 ## Overview

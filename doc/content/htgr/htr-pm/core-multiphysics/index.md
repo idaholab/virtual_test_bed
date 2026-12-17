@@ -17,8 +17,8 @@
            institution:INL
 
 !vtb_model_summary
-  contact_names=Mustafa Jaradat
-  contact_emails=mustafa.jaradat@inl.gov
+  contributor_names=Mustafa Jaradat
+  contributor_emails=mustafa.jaradat@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/htr-pm/core-multiphysics
 
 !vtb_model_nav

@@ -148,12 +148,9 @@ h2, h3, h4, h5, h6 {
     opacity: 0.75;
 }
 
-/* Full-width row below the columns, e.g., the acknowledgment */
-.vtb-summary-row {
-    display: flex;
-    flex-direction: column;
-    margin: 8px 0;
-    overflow-wrap: anywhere;
+/* Second heading within a column, e.g., the contacts below the contributors */
+.vtb-summary-label.vtb-summary-sublabel {
+    margin-top: 0.5rem;
 }
 
 .vtb-summary-column ul {

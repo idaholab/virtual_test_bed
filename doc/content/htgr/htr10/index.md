@@ -16,6 +16,7 @@
            institution:INL
 
 !vtb_model_summary
+  contributor_names=Javier Ortensi
   contact_names=Joshua Hanophy
   contact_emails=joshua.hanophy@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/htr10

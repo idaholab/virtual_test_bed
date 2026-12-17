@@ -27,9 +27,22 @@ VtbContactBoxToken = tokens.newToken("VtbContactBoxToken")
 # Holds the (inline markdown) acknowledgment statement of the model summary box
 VtbAcknowledgmentToken = tokens.newToken("VtbAcknowledgmentToken")
 
+# Entry of "contributor_roles" and "contributor_emails" that skips the contributor: no role, or no
+# email address
+SKIP_ENTRY = "-"
+
+# Holds the citations of the model summary box, one child per citation
+VtbCitationToken = tokens.newToken("VtbCitationToken")
+
 # Placeholder for the model summary box; filled in at render time from the page's "!tag"
 VtbModelSummaryToken = tokens.newToken(
-    "VtbModelSummaryToken", github_url=None, contact_names=[], contact_emails=[]
+    "VtbModelSummaryToken",
+    github_url=None,
+    contributor_names=[],
+    contributor_roles=[],
+    contributor_emails=[],
+    contact_names=[],
+    contact_emails=[],
 )
 
 
@@ -162,6 +175,7 @@ class VtbCommandsExtension(command.CommandExtension):
         renderer.add("VtbPageNavToken", RenderVtbPageNavToken())
         renderer.add("VtbContactBoxToken", RenderVtbContactBoxToken())
         renderer.add("VtbAcknowledgmentToken", RenderVtbContactBoxToken())
+        renderer.add("VtbCitationToken", RenderVtbContactBoxToken())
         renderer.add("VtbModelSummaryToken", RenderVtbModelSummaryToken())
 
 
@@ -277,35 +291,101 @@ class VtbModelSummaryCommand(command.CommandComponent):
             "markdown may be used. Unlike other settings, ';' is not a separator here. If "
             "omitted, no acknowledgment is shown.",
         )
+        settings["citation"] = (
+            None,
+            "Bibtex database key(s) of the reference(s) to cite when using the model. Separate "
+            "multiple keys with ';'. If omitted, no citation is shown.",
+        )
+        settings["contributor_names"] = (
+            None,
+            "Required. Contributor name(s), who are also the contacts for the model. Separate "
+            "multiple contributors with ';'.",
+        )
+        settings["contributor_roles"] = (
+            None,
+            "Role of each contributor, in the same order as 'contributor_names'. Separate "
+            "multiple roles with ';'. Use '" + SKIP_ENTRY + "' for a contributor without a "
+            "role. If omitted, no roles are shown.",
+        )
         settings["contact_names"] = (
             None,
-            "Required. Contact name(s). Separate multiple contacts with ';'.",
+            "Contact name(s), shown after the contributors, for contacts who are not "
+            "contributors; do not repeat a contributor. Required if no contributor has an email "
+            "address. Separate multiple contacts with ';'.",
         )
         settings["contact_emails"] = (
             None,
-            "Required. Contact email address(es), in the same order as 'contact_names'. "
-            "Separate multiple addresses with ';'.",
+            "Contact email address(es), in the same order as 'contact_names'. Required with "
+            "'contact_names'. Separate multiple addresses with ';'.",
+        )
+        settings["contributor_emails"] = (
+            None,
+            "Email address of each contributor, in the same order as 'contributor_names'. "
+            "Separate multiple addresses with ';'. Use '" + SKIP_ENTRY + "' for a contributor "
+            "without an email address. If omitted, no email addresses are shown.",
         )
         return settings
 
     def createToken(self, parent, info, page, settings):
-        names = _split(settings["contact_names"])
-        emails = _split(settings["contact_emails"])
-
-        if not names:
+        contributors = _split(settings["contributor_names"])
+        roles = _split(settings["contributor_roles"])
+        contributor_emails = _split(settings["contributor_emails"])
+        if not contributors:
             LOG.error(
-                "%s: No 'contact_names' provided for '!vtb_model_summary'; check markdown file.",
+                "%s: No 'contributor_names' provided for '!vtb_model_summary'; check markdown "
+                "file.",
                 page.name,
             )
             return parent
-        if len(emails) != len(names):
+        for setting, values in (
+            ("contributor_roles", roles),
+            ("contributor_emails", contributor_emails),
+        ):
+            if values and len(values) != len(contributors):
+                LOG.error(
+                    "%s: '!vtb_model_summary' has %d 'contributor_names' entries but %d "
+                    "'%s' entries; each contributor needs exactly one entry (use '%s' to skip "
+                    "one), and ';' must separate each entry.",
+                    page.name,
+                    len(contributors),
+                    len(values),
+                    setting,
+                    SKIP_ENTRY,
+                )
+                return parent
+        roles = roles or [SKIP_ENTRY] * len(contributors)
+        roles = [None if role == SKIP_ENTRY else role for role in roles]
+        contributor_emails = contributor_emails or [SKIP_ENTRY] * len(contributors)
+        contributor_emails = [None if email == SKIP_ENTRY else email for email in contributor_emails]
+
+        contacts = _split(settings["contact_names"])
+        contact_emails = _split(settings["contact_emails"])
+        if not contacts and not any(contributor_emails):
+            LOG.error(
+                "%s: '!vtb_model_summary' requires 'contact_names' and 'contact_emails' when no "
+                "contributor has an email address.",
+                page.name,
+            )
+            return parent
+        if len(contact_emails) != len(contacts):
             LOG.error(
                 "%s: '!vtb_model_summary' has %d 'contact_names' entries but %d "
                 "'contact_emails' entries; each contact needs exactly one email, and ';' "
                 "must separate each entry.",
                 page.name,
-                len(names),
-                len(emails),
+                len(contacts),
+                len(contact_emails),
+            )
+            return parent
+
+        repeated = {c.lower() for c in contacts} & {c.lower() for c in contributors}
+        if repeated:
+            LOG.error(
+                "%s: '!vtb_model_summary' lists %s in both 'contributor_names' and "
+                "'contact_names'; list each person once. Use 'contact_names' only for contacts "
+                "who are not contributors.",
+                page.name,
+                ", ".join(sorted(repeated)),
             )
             return parent
 
@@ -314,8 +394,11 @@ class VtbModelSummaryCommand(command.CommandComponent):
             parent,
             class_="nric-media-box vtb-model-summary",
             github_url=settings["github_url"],
-            contact_names=names,
-            contact_emails=emails,
+            contributor_names=contributors,
+            contributor_roles=roles,
+            contributor_emails=contributor_emails,
+            contact_names=contacts,
+            contact_emails=contact_emails,
         )
 
         # The V&V content is a child of the token so that inline markdown is tokenized; the
@@ -337,6 +420,15 @@ class VtbModelSummaryCommand(command.CommandComponent):
         if acknowledgment:
             ack = VtbAcknowledgmentToken(box)
             self.reader.tokenize(ack, acknowledgment, page, MarkdownReader.INLINE)
+
+        # Optional citations, one list item per bibtex key
+        keys = _split(settings["citation"])
+        if keys:
+            cite = VtbCitationToken(box)
+            items = core.UnorderedList(cite)
+            for key in keys:
+                item = core.ListItem(items)
+                self.reader.tokenize(item, "[!citet](" + key + ")", page, MarkdownReader.INLINE)
         return parent
 
 class RenderVtbModelSummaryToken(components.RenderComponent):
@@ -358,8 +450,8 @@ class RenderVtbModelSummaryToken(components.RenderComponent):
         # styled in doc/content/css/vtb_theme.css
         columns = html.Tag(box, "div", class_="vtb-summary-columns")
 
-        def add_column(title, class_=""):
-            column = html.Tag(columns, "div", class_="vtb-summary-column " + class_)
+        def add_column(title, class_="", row=None):
+            column = html.Tag(row or columns, "div", class_="vtb-summary-column " + class_)
             html.String(html.Tag(column, "span", class_="vtb-summary-label"), content=title)
             return column
 
@@ -397,7 +489,7 @@ class RenderVtbModelSummaryToken(components.RenderComponent):
                 CODES_PAGE, throw_on_zero=False, warn_on_zero=True
             )
             url = str(codes_page.relativeDestination(page)) if codes_page else None
-            code_list = html.Tag(add_column("Codes used"), "ul")
+            code_list = html.Tag(add_column("Codes used"), "ul", class_="browser-default")
             for code in codes:
                 item = html.Tag(code_list, "li")
                 if url:
@@ -405,29 +497,59 @@ class RenderVtbModelSummaryToken(components.RenderComponent):
                 else:
                     html.String(item, content=code)
 
-        names = token["contact_names"]
-        contacts = html.Tag(
-            add_column("Contact" if len(names) == 1 else "Contacts", "vtb-summary-wide"), "ul"
-        )
-        for name, email in zip(names, token["contact_emails"]):
-            item = html.Tag(contacts, "li")
-            html.String(item, content=name + " (")
-            html.String(html.Tag(item, "a", href="mailto:" + email), content=email)
-            html.String(item, content=")")
-
         # The children of the token are the V&V content and, optionally, the acknowledgment
         vv_column = add_column("Verification and validation", "vtb-summary-wide")
+        ack = None
+        cite = None
         for child in token.children:
             if child.name == "VtbAcknowledgmentToken":
-                # Its own row below the columns
-                ack_row = html.Tag(box, "div", class_="vtb-summary-row")
-                html.String(
-                    html.Tag(ack_row, "span", class_="vtb-summary-label"),
-                    content="Acknowledgment",
-                )
-                self.renderer.render(ack_row, child, page)
+                ack = child
+            elif child.name == "VtbCitationToken":
+                cite = child
             else:
                 self.renderer.render(vv_column, child, page)
+
+        # Second row: the contributors and the acknowledgment, if provided
+        second = html.Tag(box, "div", class_="vtb-summary-columns")
+        names = token["contributor_names"]
+        people = html.Tag(
+            add_column(
+                "Contributor" if len(names) == 1 else "Contributors", "vtb-summary-wide", second
+            ),
+            "ul",
+            class_="browser-default",
+        )
+        for name, role, email in zip(
+            names, token["contributor_roles"], token["contributor_emails"]
+        ):
+            item = html.Tag(people, "li")
+            html.String(item, content=name)
+            if email:
+                html.String(item, content=" (")
+                html.String(html.Tag(item, "a", href="mailto:" + email), content=email)
+                html.String(item, content=")")
+            if role:
+                html.String(item, content=": " + role)
+        if token["contact_names"]:
+            # Same column as the contributors, after them
+            column = people.parent
+            html.String(
+                html.Tag(column, "span", class_="vtb-summary-label vtb-summary-sublabel"),
+                content="Contacts" if len(token["contact_names"]) > 1 else "Contact",
+            )
+            contact_list = html.Tag(column, "ul", class_="browser-default")
+            for name, email in zip(token["contact_names"], token["contact_emails"]):
+                item = html.Tag(contact_list, "li")
+                html.String(item, content=name + " (")
+                html.String(html.Tag(item, "a", href="mailto:" + email), content=email)
+                html.String(item, content=")")
+        if ack is not None:
+            self.renderer.render(
+                add_column("Acknowledgment", "vtb-summary-wide", second), ack, page
+            )
+        # Last column
+        if cite is not None:
+            self.renderer.render(add_column("To cite this work", "", second), cite, page)
 
         return None
 

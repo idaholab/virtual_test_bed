@@ -17,6 +17,7 @@
            institution:ANL
 
 !vtb_model_summary
+  contributor_names=Ahmed Amin Abdelhameed
   contact_names=Yinbin Miao;Nicolas Stauff
   contact_emails=ymiao@anl.gov;nstauff@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/mrad/3D_core_drum_rotation_tr

@@ -16,8 +16,8 @@
            institution:ANL
 
 !vtb_model_summary
-  contact_names=Nicolas Stauff
-  contact_emails=nstauff@anl.gov
+  contributor_names=Nicolas Stauff
+  contributor_emails=nstauff@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/mrad/legacy
 
 !vtb_model_nav

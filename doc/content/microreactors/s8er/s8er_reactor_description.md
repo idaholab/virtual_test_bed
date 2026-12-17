@@ -1,8 +1,5 @@
 # SNAP 8 Experimental Reactor (S8ER) Description
 
-!alert note
-For citing purposes, please cite [!citep](s8er_garcia2022) and [!citep](s8er_naupa2022).
-
 ## Introduction
 
 The S8ER was part of a fleet of reactors built during the Systems for Nuclear Auxiliary Power (SNAP) program. These reactors were space-based aiming to be used as auxiliary power for components such as satellites.

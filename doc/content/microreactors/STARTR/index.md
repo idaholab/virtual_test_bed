@@ -16,8 +16,8 @@
            sponsor:NRIC
 
 !vtb_model_summary
-  contact_names=Travis Lange;Daniel Grammer
-  contact_emails=Travis.Lange@inl.gov;grammer_daniel@berkeley.edu
+  contributor_names=Travis Lange;Daniel Grammer
+  contributor_emails=Travis.Lange@inl.gov;grammer_daniel@berkeley.edu
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/STARTR
 
 !vtb_model_nav

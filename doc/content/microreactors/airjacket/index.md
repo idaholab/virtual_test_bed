@@ -16,8 +16,8 @@
            sponsor:NRIC
 
 !vtb_model_summary
-  contact_names=Anshuman Chaube;April Novak;Dillon Shaver
-  contact_emails=achaube@anl.gov;anovak@anl.gov;dshaver@anl.gov
+  contributor_names=Anshuman Chaube;April Novak;Dillon Shaver
+  contributor_emails=achaube@anl.gov;anovak@anl.gov;dshaver@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/gcmr/airjacket
 
 ## High Level Summary of Model

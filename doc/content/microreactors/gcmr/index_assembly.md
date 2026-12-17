@@ -15,6 +15,7 @@
                        sponsor:NEAMS
 
 !vtb_model_summary
+  contributor_names=Ahmed Abdelhameed
   contact_names=Yinbin Miao;Nicolas Stauff
   contact_emails=ymiao@anl.gov;nstauff@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/gcmr/assembly

@@ -18,8 +18,8 @@
            institution:ANL
 
 !vtb_model_summary
-  contact_names=April Novak
-  contact_emails=anovak@anl.gov
+  contributor_names=April Novak
+  contributor_emails=anovak@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/assembly
 
 In this tutorial, we couple OpenMC Monte Carlo transport to the MOOSE heat transfer module

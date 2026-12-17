@@ -151,15 +151,3 @@ mpirun -n 6 sabertooth-opt -i neutronics_eigenvalue.i
 mpirun -n 6 sabertooth-opt -i neutronics_null.i
 
 ```
-
-## Citing and credits
-
-If using or modifying this model, please cite:
-
-```language=cpp
-Vincent Labouré, Javier Ortensi, Nicolas Martin, Paolo Balestra, Derek Gaston, Yinbin Miao, Gerhard Strydom, "Improved multiphysics model of the High Temperature Engineering Test Reactor for the simulation of loss-of-forced-cooling experiments", Annals of Nuclear Energy, Volume 189, 2023, 109838, ISSN 0306-4549, https://doi.org/10.1016/j.anucene.2023.109838. (https://www.sciencedirect.com/science/article/pii/S0306454923001573)
-
-Vincent M Laboure, Matilda A Lindell, Javier Ortensi, Gerhard Strydom and Paolo Balestra, "FY22 Status Report on the ART-GCR CMVB and CNWG International Collaborations." INL/RPT-22-68891-Rev000 Web. doi:10.2172/1893099.
-```
-
-Documentation written by Kylee Swanson.
