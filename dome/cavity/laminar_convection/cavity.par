@@ -1,0 +1,43 @@
+# Ra = 1e8
+# Pr = 0.71
+# Re = sqrt(Ra/Pr)
+# Pe = sqrt(RaPr)
+# Ri = Ra/(Re^2*Pr) = 1
+# Re = sqrt(Ra/Pr) = 1.1868e+04
+# Pe = sqrt(RaPr) = 8.4261e+03 
+
+userSections = CASEDATA
+
+[GENERAL]
+  polynomialOrder = 5
+  redirectOutputTo = "logfile"
+  scalars = temperature
+  dt = targetCFL=2.0 + initial=1e-6
+  stopAt = numSteps
+  numSteps = 10000
+  checkPointControl = steps
+  checkPointInterval = 10000
+
+[OCCA]
+  backend = CPU
+
+[PROBLEMTYPE]
+  equation = navierStokes
+
+[FLUID VELOCITY]
+  residualTol = 1e-08
+  rho = 1
+  mu = 1/1.1868e+04
+  boundaryTypeMap = zeroDirichlet, zeroDirichlet, zeroDirichlet, zeroDirichlet, zeroDirichletZ/zeroNeumann, zeroDirichletZ/zeroNeumann, zeroDirichlet
+
+[FLUID PRESSURE]
+  residualTol = 1e-06
+
+[SCALAR TEMPERATURE]
+  residualTol = 1e-08
+  transportcoeff = 1
+  diffusionCoeff = 1/8.4261e+03
+  boundaryTypeMap = udfDirichlet, udfDirichlet, zeroNeumann, zeroNeumann, ZeroNeumann, ZeroNeumann, udfNeumann   
+  
+[CASEDATA]
+  T_cold = 0
