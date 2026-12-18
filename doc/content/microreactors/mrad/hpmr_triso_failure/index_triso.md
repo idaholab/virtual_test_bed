@@ -16,9 +16,10 @@
                        institution:ANL
 
 !vtb_model_summary
-  contact_names=Soon Lee
-  contact_emails=soon.lee@anl.gov
+  contributor_names=Soon Lee
+  contributor_emails=soon.lee@anl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/mrad/triso_failure
+  acknowledgment=This HP-MR model was built upon earlier work performed under ARPA-E MEITNER project and reported in the journal paper [!citep](matthews2021coupled), and some parts of the inputs are coming from these original models. The TRISO failure analysis BISON input files were adapted from inputs available in the BISON repository and reported in [!citep](bison_triso_model).
 
 !vtb_model_nav
     [Problem Description](mrad/hpmr_triso_failure/problem_description.md)

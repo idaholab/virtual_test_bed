@@ -15,8 +15,8 @@
            institution:INL
 
 !vtb_model_summary
-  contact_names=Wen Jiang
-  contact_emails=wjiang8@ncsu.edu
+  contributor_names=Wen Jiang
+  contributor_emails=wjiang8@ncsu.edu
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/triso_fuel
 
 The input file of `triso_1d.i` is a 1D TRISO model with perfectly spherical geometry. The input files of `triso_2d_aspherical.i` and `triso_2d_ipyc_cracking.i` are 2D RZ-symmetric TRISO models with spherical geometry and IPyC cracking, respectively. The input file of `triso_3d` is a one-eighth 3D TRISO model with perfectly spherical geometry. Interested readers are referred to [!citep](bison_triso_model) for more details about TRISO modeling capability in Bison.

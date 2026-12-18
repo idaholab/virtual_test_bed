@@ -17,9 +17,10 @@
            institution:INL
 
 !vtb_model_summary
-  contact_names=Robby Kile
-  contact_emails=robert.kile@inl.gov
+  contributor_names=Robby Kile
+  contributor_emails=robert.kile@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr/lofc_transient
+  citation=epiney2022httf;laboure2023httr;osti_1893099
 
 This steady-state and transient multiphysics model of the HTTR includes neutronics, homogenized full-core thermal hydraulics, and heterogeneous single-rod heat transfer. For background on the reactor, see the [HTTR description](httr_reactor_description.md).
 
@@ -523,20 +524,8 @@ Around 40,000–45,000 s, enough Xe-135 has been removed for positive reactivity
 
 This model supports analysis of loss-of-forced-cooling events, an important design-basis accident scenario for high-temperature gas-cooled reactors. Simulation can help engineers evaluate the reactor response and assess safety measures without modifying or testing an operating reactor.
 
-## Citing and Credits
+## Credits
 
-If using or modifying this model, please cite:
-
-1.
-Epiney, A., Strydom, G., Kile, R., Tano Retamales, M., Yoon, S., Mueller, C., Gutowska, I., Zou, L., Hua, T., & Fang, J. (2022). Overview of HTTF Modeling and Benchmark Efforts for Code Validation for Gas-Cooled Reactor Applications. In Proc. 4th Int. Conf. Generation IV Small Reactors (G4SR-4) (pp. 3-6)
-
-2.
-Vincent Labouré, Javier Ortensi, Nicolas Martin, Paolo Balestra, Derek Gaston, Yinbin Miao, Gerhard Strydom, "Improved multiphysics model of the High Temperature Engineering Test Reactor for the simulation of loss-of-forced-cooling experiments", Annals of Nuclear Energy, Volume 189, 2023, 109838, ISSN 0306-4549, https://doi.org/10.1016/j.anucene.2023.109838. (https://www.sciencedirect.com/science/article/pii/S0306454923001573)
-
-3.
-Vincent M Laboure, Matilda A Lindell, Javier Ortensi, Gerhard Strydom and Paolo Balestra, "FY22 Status Report on the ART-GCR CMVB and CNWG International Collaborations." INL/RPT-22-68891-Rev000 Web. doi:10.2172/1893099.
-
-4.
 See the [VTB citing page](vtb_pages/citing.md) for additional HTTR references.
 
 Documentation written by Ben Pillsbury.

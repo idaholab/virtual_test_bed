@@ -17,7 +17,11 @@
 !vtb_model_summary
   contact_names=Joshua Hanophy
   contact_emails=joshua.hanophy@inl.gov
+  contributor_names=Vincent Laboure;Javier Ortensi;Kylee Swanson
+  contributor_emails=-;-;-
+  contributor_roles=Model development;Model development;Documentation
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/httr
+  citation=laboure2023httr;osti_1893099
 
 !vtb_model_nav
     [Steady-State Model Description](httr/httr_steady_state_model_description.md)

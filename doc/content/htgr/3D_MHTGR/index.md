@@ -15,12 +15,11 @@
             simulation_type:mesh-only
 
 !vtb_model_summary
-  contact_names=Olin Calvin
-  contact_emails=olin.calvin@inl.gov
+  contributor_names=Olin Calvin;Kylee Swanson
+  contributor_emails=olin.calvin@inl.gov;-
+  contributor_roles=Model development;Documentation
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/htgr/mhtgr/3D_mesh
 
 !vtb_model_nav
     [Reactor Description](3D_MHTGR/3D_mhtgr_reactor_description.md)
     [Mesh](3D_MHTGR/3D_mhtgr_mesh.md)
-
-*Model summarized and documented by Kylee Swanson*

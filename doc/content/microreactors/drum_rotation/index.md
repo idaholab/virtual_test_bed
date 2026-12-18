@@ -18,6 +18,7 @@
                        institution:INL
 
 !vtb_model_summary
+  contributor_names=Vincent Labouré;Javier Ortensi
   contact_names=Zachary Prince;Yaqi Wang
   contact_emails=zachary.prince@inl.gov;yaqi.wang@inl.gov
   github_url=https://github.com/idaholab/virtual_test_bed/tree/main/microreactors/drum_rotation
