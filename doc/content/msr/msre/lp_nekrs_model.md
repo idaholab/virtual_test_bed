@@ -66,13 +66,18 @@ For the MSRE lower plenum CFD simulations, the choice of salt composition is Sal
 
 ### Diving into nekRS case files style=font-size:125%
 
-Readers can access the nekRS case files and the corresponding mesh files in the VTB repository via GitHub Large File Storage (LFS). The mesh data is contained in two files: +msre.re2+ (which includes grid coordinates and sideset ids) and +msre.co2+ (containing mesh cell connectivity information).
-Regarding the nekRS case files, there are four basic files:
+The MSRE lower plenum case was tested on Aurora with nekRS v26.1.1. For general setup instructions, see the [nekRS tutorial](https://nekrs.readthedocs.io/en/latest/index.html).
 
-- +msre.udf+ serves as the primary nekRS kernel file and encompasses algorithms executed on the hosts. It's responsible for configuring CFD models when needed, collecting time-averaged statistics, and determining the frequency of calls to +userchk+, which is defined in the +usr+ file.
-- +msre.oudf+ is a supplementary file housing kernel functions for devices and also plays a role in specifying boundary conditions.
-- +msre.usr+ is a legacy file inherited from Nek5000 and can be utilized to specify initial conditions and define post-processing capabilities.
-- +msre.par+  is employed to input simulation parameters, including material properties, time step size, and Reynolds number, etc.
+Retrieve the mesh archives with Git LFS and unpack them as described in the case README. The file +msre.re2+ contains grid coordinates and sideset IDs, and +msre.co2+ contains mesh connectivity.
+
+The four main input files control the simulation.
+
+- +msre.udf+ collects time-averaged statistics and writes them at checkpoints.
+- +msre.oudf+ defines the inlet velocity and outlet pressure conditions.
+- +msre.usr+ contains the Nek5000 routines that initialize the flow, prepare the mesh, and check the CFL number.
+- +msre.par+ sets the fluid properties, time step, and checkpoint interval.
+
+By default, +useric+ in +msre.usr+ initializes the fluid at rest. To start from the original checkpoint, supply +msre.run10+ separately and uncomment +startFrom+ in +msre.par+. This option resets the simulation time to zero.
 
 There are also supportive scripts in the case folder. +linearize_bad_elements.f+ and +BAD_ELEMENTS+ are used to fix the mesh cells that potentially have negative Jacobian values from the quadratic tet-to-hex conversion.
 
@@ -89,35 +94,24 @@ The intended LES simulations can be readily configured in the simulation input f
 
 ```language=bash
 regularization = hpfrt + nModes=1 + scalingCoeff=10
-subCyclingSteps = 2
+advectionSubCyclingSteps = 2
 
 ```
 
-To maintain a balance between numerical stability and simulation efficiency, a variable time step sizing is implemented. The simulation utilizes an Operator-Integration-Factor Splitting (OIFS) scheme to mitigate the CFL restrictions arising from the small-size mesh cells that are created by unstructured meshing and tet-to-hex conversion. A minimum time step of $2.0e-5$ is specified with the target CFL number at around 3.0.
+The simulation uses Operator-Integration-Factor Splitting (OIFS) to relax the CFL restriction imposed by small mesh cells. The time step starts at $2.0 \times 10^{-5}$ and adapts to target a CFL number of 3.
 
 ```language=bash
 dt = targetCFL=3 + initial=2e-5
 
 ```
 
-A constant inflow velocity is given to the downcomer annulus surface.
+The +udfDirichlet+ function sets a uniform downward velocity at the downcomer inlet and applies a pressure condition to stabilize backflow at the outlets.
 
-!listing msr/msre/lp_cfd/msre.oudf start=void velocityDirichletConditions(bcData *bc) end=void pressureDirichletConditions(bcData *bc) include-end=False
+!listing msr/msre/lp_cfd/msre.oudf language=cpp
 
-Time averaged statistics is collected using the following lines in +msre.udf+
+The +nrs_t::tavg+ object accumulates statistics after each converged time step. The default checkpoint interval is 2.0 nondimensional time units.
 
-```language=bash
-  5 #include "plugins/tavg.hpp"
-
- 19   tavg::setup(nrs);
-
- 24   tavg::run(time);
- 25
- 26   if (nrs->isOutputStep) {
- 27     tavg::outfld();
- 28   }
-
-```
+!listing msr/msre/lp_cfd/msre.udf start=void UDF_Setup language=cpp
 
 ## Results
 

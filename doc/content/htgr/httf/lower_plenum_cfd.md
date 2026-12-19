@@ -9,7 +9,7 @@
                        simulation_type:CFD
                        transient:steady_state
                        V_and_V:demonstration
-                       codes_used:Nek5000
+                       codes_used:Nek5000;NekRS
                        computing_needs:HPC
                        open_source:fully
                        fiscal_year:2023
@@ -38,8 +38,9 @@ The specific Nek5000 version used here is v19.0. Although Nek5000 input files ar
 in the Moose CI test suite, Nek5000 does offer reliable backward compatibility.
 No foreseeable compatibility issues are expected. In rare situations where there is indeed a compatibility
 issue, please reach out to the Nek5000 developer team
-via [Nek5000 Google Group](https://groups.google.com/g/nek5000). Meanwhile, nekRS code is still under active
-development, and there is only a beta version of [nekRS online tutorial](https://nekrsdoc.readthedocs.io/en/latest/index.html).
+via [Nek5000 Google Group](https://groups.google.com/g/nek5000). Meanwhile, nekRS is under active
+development; readers can refer to the official [nekRS online tutorial](https://nekrs.readthedocs.io/en/latest/index.html).
+The nekRS model files have most recently been tested and verified with nekRS v26.1.1.
 
 ## Geometry and Meshing
 
