@@ -4,7 +4,7 @@
 #include "RANSktau.hpp"
 #include "tavg.hpp"
 
-std::unique_ptr<nrs_t::tavgLegacy_t> avg;
+std::unique_ptr<nrs_t::tavg> avg;
 
 #ifdef __okl__
 
@@ -35,7 +35,7 @@ void UDF_LoadKernels(deviceKernelProperties& kernelInfo)
 
 void UDF_Setup()
 {
-  avg = std::make_unique<nrs_t::tavgLegacy_t>();
+  avg = std::make_unique<nrs_t::tavg>();
 
   auto mesh = nrs->meshV;
 
@@ -44,13 +44,15 @@ void UDF_Setup()
 
   RANSktau::setup(nrs->scalar->nameToIndex.find("k")->second);
 
-  //Inlet condition
+  // Nek5000 registers doubles even when nekRS uses single precision.
   auto& o_usrwrk = platform->app->bc->o_usrwrk;
-  o_usrwrk.resize(4*nrs->fieldOffset);
-  o_usrwrk.copyFrom(nek::ptr<double>("vin"), mesh->Nlocal, 0*nrs->fieldOffset);
-  o_usrwrk.copyFrom(nek::ptr<double>("t1in"), mesh->Nlocal, 1*nrs->fieldOffset);
-  o_usrwrk.copyFrom(nek::ptr<double>("t2in"), mesh->Nlocal, 2*nrs->fieldOffset);
-  o_usrwrk.copyFrom(nek::ptr<double>("t3in"), mesh->Nlocal, 3*nrs->fieldOffset);
+  o_usrwrk.resize(4 * nrs->fieldOffset);
+  const char *fields[] = {"vin", "t1in", "t2in", "t3in"};
+  for (int slot = 0; slot < 4; ++slot) {
+    const auto *values = nek::ptr<double>(fields[slot]);
+    const std::vector<dfloat> inlet(values, values + mesh->Nlocal);
+    o_usrwrk.copyFrom(inlet, mesh->Nlocal, slot * nrs->fieldOffset);
+  }
 }
 
 void UDF_ExecuteStep(double time, int tstep)
