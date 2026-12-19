@@ -28,6 +28,7 @@ c-----------------------------------------------------------------------
       include 'SIZE'
       include 'TOTAL'
 
+      ntot = lx1*ly1*lz1*nelv
       dt = 1e-5
       call compute_cfl(cfl,vx,vy,vz,dt)
 

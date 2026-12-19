@@ -3,7 +3,7 @@
 //
 #include "tavg.hpp"
 
-std::unique_ptr<nrs_t::tavgLegacy_t> avg;
+std::unique_ptr<nrs_t::tavg> avg;
 
 #ifdef __okl__
 
@@ -17,7 +17,7 @@ void UDF_LoadKernels(deviceKernelProperties& kernelInfo)
 
 void UDF_Setup()
 {
-  avg = std::make_unique<nrs_t::tavgLegacy_t>();
+  avg = std::make_unique<nrs_t::tavg>();
 }
 
 void UDF_ExecuteStep(double time, int tstep)
