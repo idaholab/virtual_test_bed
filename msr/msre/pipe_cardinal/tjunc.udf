@@ -63,6 +63,6 @@ void UDF_Setup()
 
 void UDF_ExecuteStep(double time, int tstep)
 {
-  auto mesh = nrs->meshV;
+  auto mesh = nrs->scalar->mesh("temperature");
   cliptOKL(mesh->Nelements, nrs->scalar->o_solution("temperature"));
 }
