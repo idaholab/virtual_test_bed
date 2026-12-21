@@ -1,10 +1,10 @@
-[GENERAL] 
+[GENERAL]
 startFrom = tjunc.old+u+p
 polynomialOrder = 5
 
 numSteps = 50000
 dt = 1e-04
-writeInterval = 5000
+checkpointInterval = 5000
 
 timeStepper = tombo2
 regularization = hpfrt + nModes = 1 + scalingCoeff = 20
