@@ -20,7 +20,7 @@
                    contributor_names=Guillaume Giudicelli;Mustafa Jaradat;Samuel Walker
                    contributor_emails=guillaume.giudicelli@inl.gov;Mustafa.Jaradat@inl.gov;samuel.walker@inl.gov
                    contributor_roles=Model development;Documentation;Documentation
-                   acknowledgment=This work was sponsored by Dr. Steve Bajorek (NRC).
+                   acknowledgment=The pebble model work was sponsored by Dr. Steve Bajorek (NRC).
 
 These input files may be used to perform a coupled multiphysics steady state simulation of the
 Mk1-FHR. Each physics is solved by the relevant MOOSE application: the [neutronics](steady/griffin.md) by Griffin, the

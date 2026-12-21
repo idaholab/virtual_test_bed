@@ -17,7 +17,7 @@
 !vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/research_reactors/agn
                    contributor_names=Olin Calvin;Kylee Swanson
                    contributor_emails=Olin.Calvin@inl.gov;-
-                   contributor_roles=-;Documentation
+                   contributor_roles=Mesh Creation;Documentation
 
 !vtb_model_nav
     [AGN-201 Model Reactor Description](agn/agn_reactor_description.md)
