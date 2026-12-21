@@ -1,9 +1,5 @@
 # MK1-FHR Plant Model
 
-*Contact: Guillaume Giudicelli, guillaume.giudicelli.at.inl.gov*
-
-*Model link: [FHR Plant Model](https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/plant)*
-
 !tag name=FHR Plant Model
      description=Steady state multiphysics model of the Mk1-FHR using Griffin and Pronghorn in 2D-RZ geometry
      image=https://mooseframework.inl.gov/virtual_test_bed/media/pbfhr/steady/thermal_flux.png
@@ -17,6 +13,11 @@
                        sponsor:NRIC;NEAMS
                        institution:INL
                        fiscal_year:2022
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/plant
+                   contributor_names=Guillaume Giudicelli;Daniel Nunez;Cole Mueller
+                   contributor_emails=guillaume.giudicelli@inl.gov;-;-
+                   contributor_roles=-;Model support;Model support
 
 The [multiphysics core model](pbfhr/mark_1/steady/griffin_pgh_model.md), which uses Griffin for neutronics and Pronghorn for
 coarse mesh porous media CFD, is coupled with the [balance of plant model](pbfhr/mark_1/pbfhr_sam/pbfhr_sam.md),
@@ -129,9 +130,3 @@ between SAM and Pronghorn, ensured by the boundary conditions.
 !media media/pbfhr/plant/pressure.png
        caption=Pressure through the Mk1-FHR plant model
        style=width:100%
-
-## Acknowledgements
-
-The model was created with support from Daniel Nunez at ANL and Cole Mueller at INL.
-
-!bibtex bibliography

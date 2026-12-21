@@ -1,9 +1,5 @@
 # ATR Butterfly-Valve Model using coarse mesh thermal hydraulics
 
-*Contact: Daniel Yankura, daniel.yankura@inl.gov
-
-*Model link: [ATR Butterfly-Valve Model](https://github.com/idaholab/virtual_test_bed/tree/main/research_reactors/atr/butterfly_valve)*
-
 !tag name=ATR Butterfly-Valve Model
      description=3D Steady state coarse mesh CFD model of a butterfly-vale used at ATR, using the Navier-Stokes module
      image=https://mooseframework.inl.gov/virtual_test_bed/media/atr/42deg_coarse_zoom_mesh.png
@@ -16,20 +12,24 @@
            fiscal_year:2024;2025
            institution:INL
 
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/research_reactors/atr/butterfly_valve
+                   contributor_names=Daniel Yankura
+                   contributor_emails=daniel.yankura@inl.gov
+
 The advanced test reactor (ATR) at INL employs a butterfly-valve to control pressure drop across the reactor core.
 The simulations of this valve utilized the Navier-Stokes module in MOOSE for all simulations.
 Running this model will require HPC resources, and the simulation's setup will be described below. Simulations of this valve
 have been performed before using STAR-CCM+ [!cite](ECAR6453). The motivation for performing additional simulations in MOOSE, is its open-source nature
 as well as its ability to easily couple with other modules to create complex multiphysics simulations.
 
-# Physics Models
+## Physics Models
 
 All simulations used the finite volume discretization of the incompressible Navier-Stokes equations.
 The following sections go into greater detail on how the simulations were carried out including meshing, simulation parameters,
 and computational resources used. Detailed documentation on the MOOSE Navier-Stokes module, the mixing-length turbulence method, as
 well as the other parameters used, see the [Navier-Stokes module page](https://mooseframework.inl.gov/modules/navier_stokes/index.html)
 
-# Simulation Setup
+## Simulation Setup
 
 The valve was simulated for 5 different angles (between 0$^\circ$ and 42.7$^\circ$) where fully open is 90$^\circ$.
 Due to the highly turbulent nature of the simulations, the mixing-length turbulence model was used. For each valve configuration and
@@ -58,9 +58,9 @@ to download them.
        id=42deg_bf_valve
        caption=A coarse mesh for a butterfly-valve in use at ATR. In this particular mesh the valve is opened to $42.7^\circ$.
 
-# Butterfly-Valve Input
+## Butterfly-Valve Input
 
-## Parameters
+### Parameters
 
 The viscosity and density were set to match experimental values for water at the pressure levels measured in earlier experiments.
 The simulations each begin with the viscosity set at a relatively higher value, but it is ramped-down with each successful timestep.
@@ -74,7 +74,7 @@ The von-karman constant is a dimensionless constant used in turbulence modeling.
  von_karman_const = 0.41
 ```
 
-## Mesh
+### Mesh
 
 
 Because of the complex geometries involved, Cubit was used to generate meshes for all angles tested. All meshes used are included with the input file provided.
@@ -129,7 +129,7 @@ function was used to quickly bring the viscosity down to `5.4e-4 PaS`.
 
 !listing /research_reactors/atr/butterfly_valve/input_file/bf_valve_mixing_length_test.i block=Materials language=cpp
 
-# Results
+## Results
 
 Shown below are velocity and pressure profiles for each angle and for select inlet velocities. These profiles were all taken from the finer mesh simulations. They display expected features
 such as pressure and velocity peaks in the correct regions.

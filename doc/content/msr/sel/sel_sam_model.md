@@ -1,9 +1,5 @@
 # SAM System Model for the Molten Salt Separate Effects Loop (SEL)
 
-*Contact: Thanh Hua, thua.at.anl.gov; Jun Fang, fangj.at.anl.gov*
-
-*Model link: [SEL SAM System Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/sel)*
-
 !tag name=SEL SAM System Model
      description=A system-level SAM model representing the Molten Salt Separate Effects Loop (SEL)
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/sel/sel_loop_temp.png
@@ -18,6 +14,10 @@
                        fiscal_year:2025
                        sponsor:ARPA-E
                        institution:ANL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/sel
+                   contributor_names=Thanh Hua;Jun Fang
+                   contributor_emails=hua@anl.gov;fangj@anl.gov
 
 ## Model Overview
 

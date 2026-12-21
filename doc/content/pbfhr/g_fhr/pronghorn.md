@@ -1,11 +1,5 @@
 # Pronghorn thermal hydraulics steady state for gFHR
 
-*Contact: Dr. Mustafa Jaradat, Mustafa.Jaradat\@inl.gov*
-
-*Sponsor: Dr. Steve Bajorek (NRC)*
-
-*Model summarized, documented, and uploaded by Dr. Mustafa Jaradat and Dr. Samuel Walker*
-
 Pronghorn is the thermal hydraulics solver we use to simulate fluid flow and conjugate heat transfer in the gFHR core. In the same input file, we model the heat transfer in the solid phase in the core and heat conduction in the solid components around the core, for a total of five equations: conservation of mass, x- and y-momentum (in RZ coordinates),
 fluid and solid energy.
 

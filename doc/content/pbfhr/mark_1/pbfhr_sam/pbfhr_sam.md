@@ -1,8 +1,4 @@
-# Introduction
-
-*Contact: Jun Fang, fangj.at.anl.gov*
-
-*Model link: [FHR SAM Model](https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/sam_model)*
+# Mark 1 PB-FHR Core SAM Model
 
 !tag name=FHR Core SAM Model
      description=Thermal hydraulics simulation of the Mk1-FHR reactor including the primary loop and passive heat exchanger systems. A normal operation and a loss of flow model are included
@@ -18,6 +14,12 @@
                        fiscal_year:2021
                        sponsor:NEAMS
                        institution:ANL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/sam_model
+                   contributor_names=Jun Fang
+                   contributor_emails=fangj@anl.gov
+
+## Introduction
 
 The SAM [!citep](Hu2017) input files (`PBFHR-SS.i` for steady state and
 `PBFHR-TR.i` for loss of flow transient) were built to model the +Mark 1+
@@ -45,14 +47,14 @@ the input file, the output files and how the model can be run using the SAM code
        id=pbfhr_model
        caption=Mk-1 PB-FHR schematic (used with permission, [!cite](Andreades2014)).
 
-# Input File Description
+## Input File Description
 
 SAM uses a block-structured input syntax. Each block begins with
 square brackets which contain the type of input and ends with
 empty square brackets. Each block may contain sub-blocks. The blocks in
 the input file are described in the order as they appear in the input file.
 
-## Global Parameters
+### Global Parameters
 
 This block contains the parameters such as global initial pressure,
 velocity, and temperature conditions, the scaling factors for
@@ -67,7 +69,7 @@ This block also contains a sub-block `PBModelParams` which specifies
 the modeling parameters associated with the primitive-variable based fluid model.
 New users should leave this sub-block unchanged.
 
-## EOS
+### EOS
 
 This block specifies the Equation(s) of State. The user can choose from
 built-in fluid libraries for common fluids like air, nitrogen, helium, sodium,
@@ -77,7 +79,7 @@ the built-in eos for FLIBE can be input as
 
 !listing pbfhr/mark1/sam_model/pbfhr-ss.i block=eos language=cpp
 
-## MaterialProperties
+### MaterialProperties
 
 Material properties are input in this block. The values can be constants or
 temperature dependent as defined in the Functions block. For example,
@@ -87,7 +89,7 @@ the properties of stainless steel are input as
 
 Note that all units are in SI by default.
 
-## Functions
+### Functions
 
 Users can define functions for parameters used in the model.
 These include temporal, spatial, and temperature dependent functions.
@@ -97,7 +99,7 @@ The input below specifies decay heat as a function of time
 
 !listing pbfhr/mark1/sam_model/pbfhr-ss.i block=shutdownPower language=cpp
 
-## Components
+### Components
 
 This is the main block in the input file. It provides the specifications
 for all components that make up the DRACS and primary loops. The primary loop,
@@ -201,7 +203,7 @@ are included in [fhr_components].
        id=pbfhr_dracs
        caption=Nodalization of the DRACS loop model in SAM model (used with permission, [!cite](Zweibaum2015)).
 
-## Postprocessors
+### Postprocessors
 
 This block is used to specify the output variables written to a `csv` file
 that can be further processed in Excel. For example, to output
@@ -215,17 +217,17 @@ To output the velocity and density of the flow exiting the core:
         start=Corev
         end=Bypassv
 
-## Preconditioning
+### Preconditioning
 
 This block describes the preconditioner used by the solver.  New users can leave this block unchanged.
 
-## Executioner
+### Executioner
 
 This block describes the calculation process flow. The user can specify the start time,
 end time, time step size for the simulation. Other inputs in this block include PETSc solver options,
 convergence tolerance, quadrature for elements, etc. which can be left unchanged.
 
-## Restart
+### Restart
 
 A new run can be restarted from a previous run. For example,
 input file `PBFHR-TR.i` simulates a transient that starts from
@@ -237,7 +239,7 @@ the steady state results after running `PBFHR-SS.i`.
 []
 ```
 
-# Output Files Description and Results
+## Output Files Description and Results
 
 There are three types of output files:
 
@@ -276,7 +278,7 @@ through pipe 2 then enters path 3-4-5, so that DHX behaves as a countercurrent h
        id=pbfhr_temp2
        caption=Coolant temperature during loss of forced flow transient (at t = 1400s).
 
-# Running the Input File
+## Running the Input File
 
 SAM can be run in Linux, Unix, and MacOS.  Due to its dependence on MOOSE,
 SAM is not compatible with Windows machine.  SAM can be run from the shell prompt as shown below

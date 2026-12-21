@@ -1,11 +1,5 @@
 # Metallic HCF BISON Model: 3D cycle fuel performance
 
-*Contact: Youyeon Choi (MIT), yychoi@mit.edu*
-
-*This model also includes contributions by Guillaume Giudicelli (INL), Daniel Levario (UNM), Kyle Gamble (INL) and Koroush Shirvan (MIT)*
-
-*Model link: [Metallic HCF BISON Model](https://github.com/idaholab/virtual_test_bed/tree/main/lwr/hcf)*
-
 ## High Level Summary of Model
 
 This model aims to simulate a cycle fuel performance of Helical Cruciform Fuel (HCF) under water-cooled Small Modular Reactor (SMR) conditions using BISON. As shown in [!ref](hcf_geometry), HCF design is composed of three different regions: the central displacer, fuel and cladding. From a materials perspective, the fuel material is U-50 wt.% Zr (U-50Zr) alloy, whose primary phase is $\delta$-UZr$_2$, which is different from conventional U-rich metallic fuels used in fast reactor applications. A Zr-based M5 alloy is used for the cladding, and the displacer region is expected to be filled with pure Zr or burnable absorber for neutronic core design.

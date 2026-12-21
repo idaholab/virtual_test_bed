@@ -1,9 +1,5 @@
 # Versatile Test Reactor (VTR)
 
-*Contact: Nicolas Martin, nicolas.martin.at.inl.gov*
-
-*Model link: [VTR Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/vtr)*
-
 ## VTR core description
 
 The VTR conceptual design presented in the works by [!citep](heidet2020)[!citep](heidet2022)[!citep](nelson_vtr) is used for this study.
@@ -129,9 +125,9 @@ The VTR model captures the predominant feedback mechanisms and consists of 4 ind
        id=vtr_scheme
        caption=The coupling scheme used for the SFR model.
 
-# Griffin Neutronics Model
+## Griffin Neutronics Model
 
-## Griffin Calculation Scheme
+### Griffin Calculation Scheme
 
 The Griffin neutronics computational model relies on the two-step approach:
 
@@ -198,7 +194,7 @@ These reference fluxes $\phi_{m,g}^{\rm ref}$ and cross-section sets $\Sigma_{m,
 different combinations of perturbations for the selected cross-section variables (burnup, fuel temperature, etc.), which
 are also referred to as parameters. The combinations of these parameters define statepoints.
 
-## Cross-Section Model id=cross-section_model
+### Cross-Section Model id=cross-section_model
 
 There exists an intermediate step in the two step method that allows for the cross section evaluation at an arbitrary state point.
 This is typically considered as a cross-section parametrization, which depends on the type of analysis to perform and reactor type.
@@ -521,7 +517,7 @@ The Young's modulus in Pa is computed using:
 
 The thermal expansion coefficient is based on data extracted from [!cite](asme2010).
 
-# How to run the model
+## Running the model
 
 The neutronics-only model can be run with Griffin.
 
@@ -534,9 +530,3 @@ The multi-physics model relies on the BlueCrab app, which incorporates the diffe
 Run it via:
 
  `mpirun -n 48 blue_crab-opt -i griffin_multiphysics.i`
-
-## Acknowledgments
-
-This model is adapted from [!citep](vtr_martin) and prepared for the VTB by Thomas Folk.
-
-!bibtex bibliography

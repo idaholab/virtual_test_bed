@@ -1,9 +1,5 @@
 # Effect of Partial Blockages in Simulated LMFBR Fuel Assemblies
 
-*Contact: Vasileios Kyriakopoulos, vasileios.kyriakopoulos.at.inl.gov*
-
-*Model link: [THORS edge blockage Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/thors)*
-
 !tag name=Effect of Partial Blockages in Simulated LMFBR Fuel Assemblies
      description=Study of the partial blockage in sodium fast reactor assemblies using a subchannel discretization of the thermal hydraulics. The new flow distribution is computed and analyzed
      image=https://mooseframework.inl.gov/virtual_test_bed/media/subchannel/thors/thors2.png
@@ -17,6 +13,10 @@
                        fiscal_year:2024
                        sponsor:NEAMS
                        institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/thors
+                   contributor_names=Vasileios Kyriakopoulos
+                   contributor_emails=vasileios.kyriakopoulos@inl.gov
 
 Information on the THORS facility and experiments can be found in the following sources: [!citep](fontana1973effect),[!citep](han1977blockages),
 [!citep](jeong2005modeling). The SCM model's geometry and subchannel/rod index notation is shown in [fig:hex_index].
@@ -84,4 +84,3 @@ The input file to run the edge blockage case is presented below:
 
 SCM is a MOOSE module. The user can run the input files by compiling their copy of SCM in MOOSE.
 ```
-

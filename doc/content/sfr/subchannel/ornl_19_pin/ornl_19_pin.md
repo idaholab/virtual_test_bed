@@ -1,9 +1,5 @@
 # Subchannel Model for the Oak Ridge National Laboratory (ORNL) 19-Pin Benchmark
 
-*Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
-
-*Model link: [ORNL 19-Pin Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/ornl_19_pin)*
-
 !tag name=Subchannel Model for the ORNL 19-Pin Benchmark
      description=Subchannel Model for the ORNL 19-Pin Benchmark
      image=https://mooseframework.inl.gov/virtual_test_bed/media/subchannel/ornl_19_pin/ORNL_19_configuration.png
@@ -17,6 +13,10 @@
                        fiscal_year:2023
                        sponsor:NEAMS
                        institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/ornl_19_pin
+                   contributor_names=Mauricio Tano
+                   contributor_emails=mauricio.tanoretamales@inl.gov
 
 ## Benchmark description
 

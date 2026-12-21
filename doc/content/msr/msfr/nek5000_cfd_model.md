@@ -1,9 +1,5 @@
 # MSFR Nek5000 CFD Modeling
 
-*Contact: Jun Fang, fangj.at.anl.gov*
-
-*Model link: [MSFR CFD Models](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/core_cfd)*
-
 !tag name=MSFR Nek5000 CFD Modeling
      description=High fidelity computational fluid dynamics model of the MSFR core using several modeling approaches, from LES to RANS
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/msfr/Nek_Re1M_vfield.png
@@ -18,6 +14,10 @@
                        fiscal_year:2022
                        sponsor:NEAMS
                        institution:ANL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/core_cfd
+                   contributor_names=Jun Fang
+                   contributor_emails=fangj@anl.gov
 
 Computational Fluid Dynamics (CFD) plays a unique role in the research and development (R&D) of
 Molten Salt Fast Reactor (MSFR). As a great complement to experiments, it offers a cost effective

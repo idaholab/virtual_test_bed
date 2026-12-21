@@ -1,9 +1,5 @@
 # Phase 0 Model: Steady State Single Physics
 
-*Contact: Mustafa Jaradat, Mustafa.Jaradat\@inl.gov*
-
-*Model summarized and documented by Dr. Khaldoon Al-Dawood*
-
 This exercise is comprised of three steady state single physics steps.
 The inputs provided in this step will be gradually improved as the complexity of
 the steps will improve.

@@ -1,9 +1,5 @@
 # Thermal coupling of multiple SCM assemblies
 
-*Contact: Vasileios Kyriakopoulos, vasileios.kyriakopoulos.at.inl.gov*
-
-*Model link: [Multiple SCM assemblies in a wrapper/inter-wrapper configuration](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/multiple_SCM_assemblies)*
-
 !tag name=Thermal coupling of SCM assemblies
      description=Multiple SCM assemblies coupled thermally in a wrapper/inter-wrapper configuration
      image=https://mooseframework.inl.gov/virtual_test_bed/media/subchannel/multiple_SCM_assemblies/19SCM.png
@@ -16,6 +12,10 @@
                        fiscal_year:2025
                        sponsor:NEAMS
                        institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/multiple_SCM_assemblies
+                   contributor_names=Vasileios Kyriakopoulos
+                   contributor_emails=vasileios.kyriakopoulos@inl.gov
 
 We include two example cases of coupling multiple subchannel models (`SCM`) with a 3D heat conduction model (`MOOSE`) of the wrapper and inter-wrapper. The wrapper is the hexagonal duct that contains the subchannel assemblies and the inter-wrapper is the space in-between the ducts. A picture of the wrapper and inter-wrapper for the case of 19 assemblies is shown in [inter-wrapper]
 

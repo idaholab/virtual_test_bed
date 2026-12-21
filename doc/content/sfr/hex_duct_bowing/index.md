@@ -15,6 +15,10 @@
           sponsor:NEAMS
           institution:ANL
 
-[Hexagonal Duct Bowing - Linear Thermal Gradient (IAEA VP1)](/hex_duct_linear.md)
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/hex_duct_bowing
+                   contributor_names=Nick Wozniak
+                   contributor_emails=nwozniak@anl.gov
 
-[Symmetric Sector Bowing - Linear Thermal Gradient (IAEA VP3A)](/iaea_vp3a_symmetric_sector.md)
+!vtb_model_nav
+    [Hexagonal Duct Bowing - Linear Thermal Gradient (IAEA VP1)](hex_duct_bowing/hex_duct_linear.md)
+    [Symmetric Sector Bowing - Linear Thermal Gradient (IAEA VP3A)](hex_duct_bowing/iaea_vp3a_symmetric_sector.md)

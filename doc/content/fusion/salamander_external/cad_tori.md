@@ -1,9 +1,5 @@
 # CAD-based Workflow for Multiphysics modeling of a simplified tokamak model
 
-*Contact: Mahmoud Eltawila (tawila@illinois.edu), Pierre-Clément Simon (pierreclement.simon@inl.gov)*
-
-*Model link: [CAD Multiphysics example workflow](https://github.com/idaholab/salamander/tree/main/test/tests/neutronics/cad_workflow)*
-
 *Documentation link: [CAD Multiphysics example workflow](https://salamander.inl.gov/verification_validation_examples/cad_workflow/cad_workflow.html)*
 
 !tag name=Divertor Monoblock
@@ -20,6 +16,10 @@
             fiscal_year:2024
             sponsor:LDRD
             institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/salamander/tree/main/test/tests/neutronics/cad_workflow
+                   contributor_names=Mahmoud Eltawila;Pierre-Clement Simon
+                   contributor_emails=tawila@illinois.edu;pierreclement.simon@inl.gov
 
 This model and its documentation is externally hosted on the [Salamander repository](https://salamander.inl.gov/index.html). It is maintained
 similarly as models on the Virtual Test Bed.

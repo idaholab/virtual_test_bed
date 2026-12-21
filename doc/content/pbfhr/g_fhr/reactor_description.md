@@ -1,13 +1,5 @@
 # Description of the generic fluoride-cooled high-temperature reactor (gFHR)
 
-*Contact: Dr. Mustafa Jaradat (INL), Mustafa.Jaradat\@inl.gov*
-
-*Sponsor: Dr. Steve Bajorek (NRC)*
-
-*Model summarized, documented, and uploaded by Dr. Mustafa Jaradat and Dr. Samuel Walker*
-
-*Model link: [Griffin-Pronghorn Steady-State Model](https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/gFHR/steady_state)*
-
 The gFHR is a pre-conceptual design of a fluoride salt cooled high temperature reactor based on material publish by Kairos Power [!citep](gFHR). The geometry is shown in [gFHR_geometry].
 
 !media gFHR/gFHR_geometry.png

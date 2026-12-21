@@ -1,11 +1,5 @@
 # Light-Water Reactor Pressure Vessel Model: 3D Probabilistic Fracture Mechanics Model
 
-*Contact: Ben Spencer, benjamin.spencer@inl.gov*
-
-*Model was co-developed by Ben Spencer and Will Hoffman
-
-*Model link: [Grizzly RPV PFM Model](https://github.com/idaholab/virtual_test_bed/tree/main/lwr/rpv_fracture/thermomechanical)*
-
 ## High Level Summary of Model
 
 Probabilistic fracture mechanics (PFM) analysis assesses the probability of fracture at the location of any flaw in the population of flaws introduced in the RPV during the manufacturing process. PFM relies on the results of a thermomechanical model of the RPV that does not consider flaws to provide local stress and temperature conditions for each of the flaws considered.

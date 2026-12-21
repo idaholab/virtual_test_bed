@@ -1,11 +1,5 @@
 # Wear analysis
 
-*Contact: V Prithivirajan, <veerappan.prithivirajan@inl.gov>*
-
-*Model was co-developed by V Prithivirajan and Ben Spencer*
-
-*Model link: [Models for wear effects on graphite behavior](https://github.com/idaholab/virtual_test_bed/tree/main/msr/graphite_model/wear)*
-
 !tag name=Wear effects on graphite in MSR
      description=Wear effects on graphite in MSR
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/graphite_model/wear/4_block.png
@@ -19,6 +13,15 @@
            fiscal_year:2025
            sponsor:NRC
            institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/graphite_model/wear
+                   contributor_names=V Prithivirajan;Ben Spencer
+                   contributor_emails=veerappan.prithivirajan@inl.gov;benjamin.spencer@inl.gov
+
+!vtb_model_nav
+    [Baseline simulation with combined thermal and radiation effects](graphite_model/baseline.md)
+    [Simulation with a pit profile](graphite_model/pit_profile.md)
+    [Simulation with a groove profile](graphite_model/groove_profile.md)
 
 Wear of graphite components used in MSRs can occur due to abrasion and erosion mechanisms. In
 the pebble-bed MSRs design, graphite fuel pebbles can rub against each other and reactor structures due to
@@ -39,9 +42,3 @@ In pebble-bed MSRs, the graphite reflector is composed of numerous modular block
       id=block
       style=width:50%
       caption= (a) A top section view of the side reflector, and (b) a schematic of a single reflector block with geometrical parameters.
-
-[Baseline simulation with combined thermal and radiation effects](baseline.md)
-
-[Simulation with a pit profile](pit_profile.md)
-
-[Simulation with a groove profile](groove_profile.md)

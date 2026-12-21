@@ -1,7 +1,5 @@
 # MSR Depletion Method and Results
 
-*Contact: Olin Calvin Olin.Calvin@inl.gov*
-
 ## Governing Equations
 
 The main equations for this problem are the Bateman equations.

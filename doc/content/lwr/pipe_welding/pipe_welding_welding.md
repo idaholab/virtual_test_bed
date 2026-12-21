@@ -1,13 +1,5 @@
 # Multi-Pass Pipe Welding Model: Stage 1, 3D Welding
 
-*Contact: Bipul Barua, barau.at.anl.gov; Cheng-Hau Yang, chenghau.yang.at.anl.gov*
-
-*Sponsor: U.S. Nuclear Regulatory Commission (NRC), Office of Nuclear Regulatory Research (RES)*
-
-*Model developed by Bipul Barua (Argonne National Laboratory); VTB integration and validation by Cheng-Hau Yang (Argonne National Laboratory)*
-
-*Model link: [Pipe Welding Model](https://github.com/idaholab/virtual_test_bed/tree/main/lwr/pipe_welding)*
-
 ## Computational Model Description
 
 The model uses length in mm, time in s and temperature in K. The solid mechanics part uses force

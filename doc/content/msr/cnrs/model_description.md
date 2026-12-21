@@ -1,12 +1,6 @@
 # CNRS Model
 
-*Contact: Mustafa Jaradat, (mustafa.jaradat.at.inl.gov), Namjae Choi (namjae.choi.at.inl.gov), Abdalla Abou-Jaoude (abdalla.aboujaoude.at.inl.gov)*
-
-*Model summarized and documented by Dr. Khaldoon Al-Dawood
-
-*Model link: [CNRS Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/cnrs)*
-
-CNRS molten salt reactor (MSR) benchmark is a coupled-physics numerical benchmark created to establish a verification
+The CNRS molten salt reactor (MSR) benchmark is a coupled-physics numerical benchmark created to establish a verification
 problem for coupled-physics (i.e. neutronics and thermal-hydraulics) simulation. It was originally
 developed by French National Center for Scientific Research (CNRS) [!citep](aufiero2015serpent).
 The problem is a 2x2 lid-driven cavity filled with molten salt fuel with homogeneous composition at
@@ -64,13 +58,4 @@ Following is a brief presentation of the phases:
 
 - Phase 2: A single step phase for the modeling of a transient coupled multiphysics
            model of the CNRS.
-
-
-# References
-
-Aufiero, M. (2015). Serpent-OpenFOAM coupling for criticality accidents modelling--Definition of a benchamrk
-for MSRs multiphysics modelling. SERPENT and Multiphysics Workshop.
-
-Jaradat, M. K., Choi, N., & Abou-Jaoude, A. (2024). Verification of Griffin-Pronghorn-Coupled Multiphysics
-Code System Against CNRS Molten Salt Reactor Benchmark. Nuclear Science and Engineering, 1-34.
 

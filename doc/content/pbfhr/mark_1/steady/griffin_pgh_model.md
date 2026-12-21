@@ -1,9 +1,5 @@
 # FHR Steady-State Model
 
-*Contact: Guillaume Giudicelli, guillaume.giudicelli.at.inl.gov*
-
-*Model link: [FHR Steady-State Multiphysics Model](https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/steady)*
-
 !tag name=FHR Core Steady-State Model
        description=Steady state multiphysics model of the Mk1-FHR using Griffin and Pronghorn in 2D-RZ geometry
        image=https://mooseframework.inl.gov/virtual_test_bed/media/pbfhr/steady/thermal_flux.png
@@ -20,6 +16,12 @@
                        sponsor:NRIC
                        institution:INL
 
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/steady
+                   contributor_names=Guillaume Giudicelli;Mustafa Jaradat;Samuel Walker
+                   contributor_emails=guillaume.giudicelli@inl.gov;Mustafa.Jaradat@inl.gov;samuel.walker@inl.gov
+                   contributor_roles=Model development;Documentation;Documentation
+                   acknowledgment=This work was sponsored by Dr. Steve Bajorek (NRC).
+
 These input files may be used to perform a coupled multiphysics steady state simulation of the
 Mk1-FHR. Each physics is solved by the relevant MOOSE application: the [neutronics](steady/griffin.md) by Griffin, the
 [thermal hydraulics](steady/pronghorn.md) by Pronghorn and the [fuel performance](steady/pebble.md) by the combined usage of Pronghorn and the MOOSE heat conduction module. A
@@ -35,20 +37,13 @@ iterated, and fully-coupled if a single calculation/matrix was used to solve the
        style=width:70%;margin-left:15%
        caption=Figure 1: Current multiphysics computation scheme for the Mk1-FHR model steady state model
 
-Results for the steady state solution are shown [here](steady/griffin_pgh_results.md).
-
 !alert note
 To request access to Direwolf, Pronghorn or Griffin, please submit a request on the
 [INL modeling and software website](https://inl.gov/ncrc/).
 
-## Quick links:
-
-[neutronics - Griffin](steady/griffin.md)
-
-[thermal hydraulics - Pronghorn](steady/pronghorn.md)
-
-[pebble heat conduction](steady/pebble.md)
-
-[TRISO heat conduction](steady/triso.md)
-
-[Griffin-Pronghorn steady state results](steady/griffin_pgh_results.md)
+!vtb_model_nav
+    [Griffin Model](steady/griffin.md)
+    [Pronghorn Model](steady/pronghorn.md)
+    [Pebble Heat Conduction Model](steady/pebble.md)
+    [TRISO Heat Conduction Model](steady/triso.md)
+    [Griffin-Pronghorn Results](steady/griffin_pgh_results.md)

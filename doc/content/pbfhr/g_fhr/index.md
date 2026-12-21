@@ -16,12 +16,15 @@
            institution:INL
            fiscal_year:2024
 
-[Description of the reactor](pbfhr/g_fhr/reactor_description.md)
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/gFHR/steady_state
+                   contributor_names=Mustafa Jaradat;Samuel Walker
+                   contributor_emails=Mustafa.Jaradat@inl.gov;samuel.walker@inl.gov
+                   contributor_roles=Documentation;Documentation
+                   acknowledgment=This work was sponsored by Dr. Steve Bajorek (NRC).
 
-[Griffin steady state neutronics model](pbfhr/g_fhr/griffin.md)
-
-[Pronghorn steady state thermal hydraulics model](pbfhr/g_fhr/pronghorn.md)
-
-[Pebble - Triso steady state heat conduction model](pbfhr/g_fhr/pebble_triso.md)
-
-[Griffin-Pronghorn Results](pbfhr/g_fhr/griffin_pgh_results.md)
+!vtb_model_nav
+    [Description of the reactor](g_fhr/reactor_description.md)
+    [Griffin steady state neutronics model](g_fhr/griffin.md)
+    [Pronghorn steady state thermal hydraulics model](g_fhr/pronghorn.md)
+    [Pebble - Triso steady state heat conduction model](g_fhr/pebble_triso.md)
+    [Griffin-Pronghorn Results](g_fhr/griffin_pgh_results.md)
