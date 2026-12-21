@@ -74,11 +74,8 @@ c-----------------------------------------------------------------------
 
       do iel=1,nelt
       do ifc=1,2*ndim
-         boundaryIDt(ifc,iel) = 0
-         if (cbc(ifc,iel,2) .eq. 't  ') boundaryIDt(ifc,iel) = 1
-         if (cbc(ifc,iel,2) .eq. 'I  ') boundaryIDt(ifc,iel) = 2
-         if (cbc(ifc,iel,2) .eq. 'I  ') boundaryIDt(ifc,iel) = 3
-         if (cbc(ifc,iel,2) .eq. 'fH  ') boundaryIDt(ifc,iel) = 4
+c        Same mesh. Preserve separate IDs for outlet and side wall.
+         boundaryIDt(ifc,iel) = boundaryID(ifc,iel)
       enddo
       enddo
 
