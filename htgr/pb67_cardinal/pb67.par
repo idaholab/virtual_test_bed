@@ -8,8 +8,8 @@ dt = 1.0e-05
 timeStepper = tombo2
 advectionSubCyclingSteps = 2
 
-writeControl = steps
-writeInterval = 500
+checkpointControl = steps
+checkpointInterval = 500
 
 regularization = hpfrt + nModes=2 + scalingCoeff=0.2/${dt}
 
