@@ -92,6 +92,9 @@ duct_inside = '${fparse duct_outside - 2 * duct_thickness}'
   compute_power = true
   P_tol = 1.0e-4
   T_tol = 1.0e-3
+  # A tight monolithic linear tolerance limits how much round-off in the linear solves
+  # changes the result of a few Picard iterations
+  rtol = 1e-8
   implicit = true
   segregated = false
   verbose_multiapps = true
