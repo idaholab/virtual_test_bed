@@ -19,7 +19,9 @@
 !vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/lwr/pipe_welding
                    contributor_names=Bipul Barua;Cheng-Hau Yang
                    contributor_emails=barau@anl.gov;chenghau.yang@anl.gov
+                   contributor_roles=Model development;VTB integration and validation
                    vv_summary=Through-thickness axial residual stresses compared with the measurements and analysis of the R5 sample problem by Barua and Messner (2024), see [the welding page](pipe_welding_welding.md)
+                   acknowledgment=This work was sponsored by the U.S. Nuclear Regulatory Commission (NRC), Office of Nuclear Regulatory Research (RES).
 
 ## High Level Summary of Model
 
@@ -55,6 +57,6 @@ analysis. The heat input of the welding torch is represented by a moving ellipso
 that follows the torch path, and the deposition of weld metal by progressively activating the
 elements of each weld pass as the torch passes over them.
 
-[Stage 1: 3D Multi-Pass Welding Model](pipe_welding_welding.md)
-
-[Stage 2: 3D Cooldown Model](pipe_welding_cooldown.md)
+!vtb_model_nav
+    [Stage 1: 3D Multi-Pass Welding Model](pipe_welding/pipe_welding_welding.md)
+    [Stage 2: 3D Cooldown Model](pipe_welding/pipe_welding_cooldown.md)

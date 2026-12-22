@@ -1,9 +1,5 @@
 # EBR-II, SHRT-17 Subchannel model Validation
 
-*Contact: Vasileios Kyriakopoulos, vasileios.kyriakopoulos.at.inl.gov*
-
-*Model link: [EBR-II SHRT Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/EBR-II)*
-
 !tag name=Subchannel Model for the EBR-II SHRT-17/SHRT-45R
      description=Subchannel Model for the EBR-II Shutdown Heat Removal Tests
      image=https://mooseframework.inl.gov/virtual_test_bed/media/subchannel/EBR-II/EBR-II_primary_tank.png
@@ -18,6 +14,10 @@
                        fiscal_year:2024
                        sponsor:NEAMS
                        institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/EBR-II
+                   contributor_names=Vasileios Kyriakopoulos
+                   contributor_emails=vasileios.kyriakopoulos@inl.gov
 
 ## Test Description
 

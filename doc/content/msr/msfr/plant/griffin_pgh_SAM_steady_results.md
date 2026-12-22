@@ -1,3 +1,5 @@
+# Griffin-Pronghorn-SAM Steady-State Results
+
 ## Steady state fields
 
 The power density at steady state is shown in [pd_begin].

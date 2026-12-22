@@ -16,5 +16,9 @@
             sponsor:NEUP
             V_and_V:demonstration
 
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/lwr/hcf
+                   contributor_names=Youyeon Choi;Guillaume Giudicelli;Daniel Levario;Kyle Gamble;Koroush Shirvan
+                   contributor_emails=yychoi@mit.edu;-;-;-;-
 
-[3D metallic HCF cycle fuel performance](hcf_bison_model.md)
+!vtb_model_nav
+    [3D metallic HCF cycle fuel performance](hcf/hcf_bison_model.md)

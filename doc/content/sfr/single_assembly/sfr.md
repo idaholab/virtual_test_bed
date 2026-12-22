@@ -1,9 +1,5 @@
 # Sodium Fast Reactor (SFR) Single Assembly Model
 
-*Contact: Nicholas Martin, nicolas.martin.at.inl.gov*
-
-*Model link: [SFR Single Assembly Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/single_assembly)*
-
 !tag name=Sodium Fast Reactor Single Assembly Model
      description=Coupled multiphysics simulation of a sodium fast reactor assembly, using homogenized diffusion neutronics, 1D thermal hydraulics and a homogeneous radial support plate expansion model
      image=https://mooseframework.inl.gov/virtual_test_bed/media/sfr_minicore/griffin_mesh.png
@@ -18,6 +14,10 @@
                        fiscal_year:2021
                        institution:INL
                        sponsor:VTR
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/single_assembly
+                   contributor_names=Nicolas Martin
+                   contributor_emails=nicolas.martin@inl.gov
 
 ## SFR model description
 

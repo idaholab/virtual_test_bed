@@ -1,4 +1,4 @@
-# Pronghorn thermal hydraulics steady state for Mark 1
+# Pronghorn Thermal Hydraulics Steady-State Model for Mark 1
 
 Pronghorn is the thermal hydraulics solver we use to simulate fluid flow and conjugate heat transfer in the FHR
 core. In the same input file, we model the heat transfer in the solid phase in the core and heat conduction

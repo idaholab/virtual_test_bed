@@ -1,9 +1,5 @@
 # VTR Core Model and Results
 
-*Contact: Nicolas Martin, nicolas.martin.at.inl.gov*
-
-*Model link: [VTR Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/vtr)*
-
 !tag name=Versatile Test Reactor Core model
      description=Coupled multiphysics model of the VTR  core using homogenized diffusion neutronics, a homogenized support plate thermal expansion model and distributed thermal-hydraulics channels
      image=https://mooseframework.inl.gov/virtual_test_bed/media/vtr/vtr_core.png
@@ -20,9 +16,13 @@
            institution:INL
            sponsor:VTR
 
-[VTR Model Description](vtr/vtr_model.md)
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/vtr
+                   contributor_names=Nicolas Martin;Thomas Folk
+                   contributor_emails=nicolas.martin@inl.gov;-
+                   contributor_roles=-;Model import
+                   acknowledgment=This model is adapted from [!citep](vtr_martin).
 
-[VTR Model Inputs](vtr/vtr_model_inputs.md)
-
-[VTR Results](vtr/vtr_results.md)
-
+!vtb_model_nav
+    [VTR Model Description](vtr/vtr_model.md)
+    [VTR Model Inputs](vtr/vtr_model_inputs.md)
+    [VTR Results](vtr/vtr_results.md)

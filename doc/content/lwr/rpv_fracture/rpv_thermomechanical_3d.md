@@ -1,11 +1,5 @@
 # Light-Water Reactor Pressure Vessel Model: 3D Thermomechanical Model
 
-*Contact: Ben Spencer, benjamin.spencer@inl.gov*
-
-*Model was co-developed by Ben Spencer and Will Hoffman
-
-*Model link: [Grizzly RPV PFM Model](https://github.com/idaholab/virtual_test_bed/tree/main/lwr/rpv_fracture)*
-
 ## High Level Summary of Model
 
 The core of a light water reactor (LWR) is contained within a reactor pressure vessel (RPV), which is the key component of the primary pressure-containing system in such reactors. Ensuring the integrity of the RPV during a variety of operating conditions is essential for the safe operation of a LWR. A major failure mode of concern for RPVs is the propagation of brittle fracture, initiating at flaws introduced during the manufacturing process. RPVs are generally at the highest risk of such failures during off-normal transient events, such as rapid cooling during reactor re-flooding due to a loss of coolant accident, which could result in a phenomenon known as pressurized thermal shock (PTS). Susceptibility to fracture during PTS conditions increases with age of the RPV because long-term irradiation makes the steel from which RPVs are constructed more brittle.

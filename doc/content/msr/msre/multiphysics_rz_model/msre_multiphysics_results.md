@@ -1,9 +1,5 @@
 # Molten Salt Reactor Experiment (MSRE) Multiphysics Model Results
 
-*Contact: Mauricio Tano, mauricio.tanoretamales\@inl.gov*
-
-*Model summarized, documented, and uploaded by Andres Fierro, Dr. Samuel Walker, and Dr. Mauricio Tano*
-
 This section will cover both the Steady State and Transient Results from the MSRE multiphysics model.
 
 ## Steady State Results

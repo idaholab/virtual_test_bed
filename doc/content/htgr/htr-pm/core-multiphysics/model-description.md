@@ -1,13 +1,6 @@
 #  Gas-Cooled High-Temperature Pebble-Bed Reactor Reference Plant Model
 
-# Authorship:
-
-1. Mustafa Jaradat: neutronics model development and Multiphysics analysis (INL).
-2. Sebastian Schunert: conceptual development, code development, thermal fluids model development (INL).
-3. Javier Ortensi: conceptual development, cross sections, Principal Investigator (INL).
-
-
-# Design Description
+## Design Description
 
 The HTR-PM design is based on the combined experience from the German pebble-bed reactor program from the 1960s through the 1990s and the HTR-10 experience in China [!citep](zhang2016shandong).
 The HTR-PM is a 250 MWth reactor with the main characteristics including a cylindrical pebble-bed region surrounded by radial, lower, and upper reflectors made of graphite, and it is cooled through gas forced convection.

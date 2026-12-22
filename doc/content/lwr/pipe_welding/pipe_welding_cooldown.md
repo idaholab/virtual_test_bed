@@ -1,13 +1,5 @@
 # Multi-Pass Pipe Welding Model: Stage 2, 3D Cooldown
 
-*Contact: Bipul Barua, barau.at.anl.gov; Cheng-Hau Yang, chenghau.yang.at.anl.gov*
-
-*Sponsor: U.S. Nuclear Regulatory Commission (NRC), Office of Nuclear Regulatory Research (RES)*
-
-*Model developed by Bipul Barua (Argonne National Laboratory); VTB integration and validation by Cheng-Hau Yang (Argonne National Laboratory)*
-
-*Model link: [Pipe Welding Model](https://github.com/idaholab/virtual_test_bed/tree/main/lwr/pipe_welding)*
-
 ## High Level Summary of Model
 
 The second stage continues the [welding simulation](pipe_welding_welding.md) after the last pass.

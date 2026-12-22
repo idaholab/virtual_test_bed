@@ -1,9 +1,5 @@
 # Advanced Burner Test Reactor (ABTR)
 
-*Contact: Rui Hu, rhu.at.anl.gov*
-
-*Model link: [ABTR Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/abtr)*
-
 !tag name=Advanced Burner Test Reactor Loss of Flow Accident
      description=Thermal hydraulics simulation of a loss of flow accident in the Advanced Burner Test Reactor
      image=https://mooseframework.inl.gov/virtual_test_bed/media/abtr/assembly_and_power.png
@@ -17,6 +13,10 @@
                        fiscal_year:2022
                        sponsor:NEAMS;NRC
                        institution:ANL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/abtr
+                   contributor_names=Rui Hu
+                   contributor_emails=rhu@anl.gov
 
 ## ABTR description
 

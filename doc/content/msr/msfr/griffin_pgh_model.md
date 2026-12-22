@@ -1,11 +1,7 @@
-# MSFR Griffin-Pronghorn Model
+# MSFR Griffin-Pronghorn Steady-State Model
 
-*Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
-
-*Model link: [Griffin-Pronghorn Steady-State Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/steady)*
-
-!tag name=MSFR Griffin-Pronghorn Steady State Model
-     description=Steady state multiphysics model of the MSFR core in 2D-RZ geometry
+!tag name=MSFR Griffin-Pronghorn Steady-State Model
+     description=Steady-state multiphysics model of the MSFR core in 2D-RZ geometry
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/msfr/msfr_mesh.png
      pairs=reactor_type:MSR
                        reactor:MSFR
@@ -20,6 +16,10 @@
                        fiscal_year:2021
                        sponsor:NRIC
                        institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/steady
+                   contributor_names=Mauricio Tano
+                   contributor_emails=mauricio.tanoretamales@inl.gov
 
 The MultiApp system is used to separate the neutronics and the fluid dynamics
 problems. The fluid system is solved by the subapp and it uses the `run_ns.i`

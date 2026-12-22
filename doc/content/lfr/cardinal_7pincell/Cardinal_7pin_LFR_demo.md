@@ -1,11 +1,5 @@
 # Cardinal Model of a 7-Pin Lead-cooled Fast Reactor (LFR) Assembly
 
-*Contact: Hansol Park, hansol.park@anl.gov*
-
-*Model was co-developed by Yiqi Yu, Emily Shemon, and it was documented and uploaded by Jun Fang*
-
-*Model link: [7-Pin Cardinal Model](https://github.com/idaholab/virtual_test_bed/tree/main/lfr/7pin_cardinal_demo)*
-
 !tag name=Cardinal Model of a 7-Pin Lead-cooled Fast Reactor Assembly
      description=High fidelity model of conjugate heat transfer in a reduced 7-pin lead fast reactor assembly
      image=https://mooseframework.inl.gov/virtual_test_bed/media/lfr/cardinal_7pin/mesh.png
@@ -22,6 +16,12 @@
                        institution:ANL
                        sponsor:NEAMS
 
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/lfr/7pin_cardinal_demo
+                   contributor_names=Yiqi Yu;Emily Shemon;Jun Fang
+                   contributor_emails=-;-;fangj@anl.gov
+                   contributor_roles=Model development;Model development;Documentation
+                   contact_names=Hansol Park
+                   contact_emails=hansol.park@anl.gov
 
 This tutorial documents the development of a Cardinal multiphysics model aimed at predicting "hot channel factors" (HCF) in fast reactor designs [!citep](Shemon2018). The model utilizes Griffin [!citep](Lee2021), MOOSE [!citep](Lindsay2022), and NekRS [!citep](NekRS). HCFs are computed values that consider the impact of uncertainties in material properties, reactor geometry, and modeling approximations on predicted peak fuel, cladding, and coolant temperatures in the as-built reactor. Simplified geometry or physics in modeling approximations may lead to an overestimation of hot channel factors, resulting in unnecessarily conservative thermal design margins. Advanced modeling techniques could potentially reduce computed HCF values by addressing sources of modeling uncertainty, offering economic benefits for reactor vendors.
 

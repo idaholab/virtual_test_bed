@@ -295,7 +295,7 @@ the computational run time.
 !listing sfr/vtr/griffin_only.i
          block=Outputs
 
-# How to run the model
+### Running the Model
 
 The model can be run with Griffin in serial or parallel.
 In serial, the solve takes approximately 1 min 40 sec on a
@@ -392,7 +392,7 @@ For example, the power density transfer from Griffin to BISON is specified with 
 [!style color=red](source_variable) and [!style color=red](variable) is the
 `power_density`.
 
-### How to run the model
+### Running the Model
 
 The model can be run by executing the BlueCrab app that consists of
 Griffin, BISON, and SAM.

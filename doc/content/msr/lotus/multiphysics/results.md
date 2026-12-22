@@ -1,9 +1,5 @@
 # Lotus Molten Chloride Reactor (LMCR) Results
 
-*Contact: Mauricio Tano, mauricio.tanoretamales\@inl.gov*
-
-*Model summarized, documented, and uploaded by Rodrigo de Oliveira and Samuel Walker*
-
 This section will cover the steady state results from the LMCR multiphysics model.
 
 ## Steady State Results

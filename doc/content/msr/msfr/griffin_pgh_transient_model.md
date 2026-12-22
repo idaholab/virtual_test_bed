@@ -1,9 +1,5 @@
 # MSFR Griffin-Pronghorn Transient Model
 
-*Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
-
-*Model link: [Griffin-Pronghorn Transient Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/transient)*
-
 !tag name=MSFR Griffin-Pronghorn Transient Model
      description=Multiphysics model of the Euratom EVOL MSFR core in 2DRZ geometry using Griffin and Pronghorn for core neutronics and fluid dynamics.
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/msfr/PH_Griffin_v_SS.png
@@ -19,6 +15,10 @@
                        fiscal_year:2021
                        sponsor:NRIC
                        institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/transient
+                   contributor_names=Mauricio Tano
+                   contributor_emails=mauricio.tanoretamales@inl.gov
 
 In addition to the steady-state MSFR model, the Virtual Test Bed also contains
 an example transient model. This model is intended to represent a partial

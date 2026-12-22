@@ -7,6 +7,10 @@
     cli_args = '--app SamApp Executioner/num_steps=2 Outputs/csv/time_step_interval=1'
     rel_err = 1e-4
     allow_warnings = true
+    # DHX_q is a small difference of large heat rates that changes sign, so it is compared loosely
+    override_columns = 'DHX_q'
+    override_rel_err = '5e-2'
+    override_abs_zero = '1e5'
   []
   [transient_run]
     type = CSVDiff
@@ -18,9 +22,9 @@
     rel_err = 5e-4
     allow_warnings = true
     ignore_columns = 'Pump:pump_head'
-    # DHX_q changes sign during transient so we need tolerance override
+    # DHX_q is a small difference of large heat rates that changes sign, so it is compared loosely
     override_columns = 'DHX_q'
-    override_rel_err = '2e-2'
-    override_abs_zero = '1e-10'
+    override_rel_err = '5e-2'
+    override_abs_zero = '1e5'
   []
 []

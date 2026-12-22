@@ -1,11 +1,5 @@
 # Molten Salt Reactor Experiment (MSRE) Multiphysics Model
 
-*Contact: Mauricio Tano, mauricio.tanoretamales\@inl.gov*
-
-*Model summarized and documented by Andres Fierro, Dr. Samuel Walker, and Dr. Mauricio Tano*
-
-*Model link: [Griffin-Pronghorn Steady-State Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/multiphysics_core_model/steady_state)*
-
 This model of the MSRE utilizes MOOSE to create a 2D, RZ (cylindrical coordinates) mesh of the MSRE.
 Griffin computes neutronics and resulting normalized power source [!citep](Javi23).
 Pronghorn performs medium-fidelity, coarse mesh thermal-hydraulics analysis of the core, upper plenum, pump, downcomer, and lower plenum [!citep](mau23).

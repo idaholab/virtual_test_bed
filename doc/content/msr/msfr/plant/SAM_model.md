@@ -1,9 +1,5 @@
 # Molten Salt Fast Reactor (MSFR) SAM Model
 
-*Contact: Jun Fang, fangj.at.anl.gov; Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
-
-*Model link: [Standalone SAM Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/plant/standalone_sam_model)*
-
 !tag name=Molten Salt Fast Reactor SAM Model
      description=Model of the Euratom EVOL MSFR using SAM with 1D thermal hydraulics and point kinetics
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/msfr/plant/MSFR_SAM_1D.png
@@ -19,6 +15,10 @@
                        fiscal_year:2021
                        institution:ANL
                        sponsor:NEAMS
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/plant/standalone_sam_model
+                   contributor_names=Jun Fang;Mauricio Tano
+                   contributor_emails=fangj@anl.gov;mauricio.tanoretamales@inl.gov
 
 ## MSFR Overview
 

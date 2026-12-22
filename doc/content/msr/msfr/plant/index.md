@@ -16,16 +16,14 @@
            institution:INL
            sponsor:NEAMS;NRIC
 
-[Description of the reactor](msfr/reactor_description.md)
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/msfr/plant
+                   contributor_names=Mauricio Tano;Jun Fang
+                   contributor_emails=mauricio.tanoretamales@inl.gov;fangj@anl.gov
 
-[Griffin-Pronghorn model](msfr/griffin_pgh_model.md)
+- [Description of the reactor](msfr/reactor_description.md)
+- [Griffin-Pronghorn steady-state model](msfr/griffin_pgh_model.md)
 
-[Steady State Coupling](msfr/plant/steady_state_coupling.md)
+!vtb_model_nav
+    [Griffin-Pronghorn-SAM steady-state model](msfr/plant/steady_state_coupling.md)
+    [Griffin-Pronghorn-SAM steady-state results](msfr/plant/griffin_pgh_SAM_steady_results.md)
 
-[Griffin-Pronghorn-SAM steady-state results](msfr/plant/griffin_pgh_SAM_steady_results.md)
-
-
-
-!alert note
-To request access to Griffin, please submit a request on the
-[INL modeling and software website](https://modsimcode.inl.gov/SitePages/Home.aspx).

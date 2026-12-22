@@ -1,9 +1,5 @@
 # LMCR Primary Loop nekRS LES Model
 
-*Contact: Jun Fang, fangj.at.anl.gov*
-
-*Model link: [LMCR nekRS LES Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/lotus/les)*
-
 !tag name=LMCR Primary Loop nekRS LES Model
      description=High-fidelity large-eddy simulation model of the LMCR primary loop using nekRS
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/lotus/les/mean_Umag.png
@@ -18,6 +14,10 @@
                        fiscal_year:2024
                        sponsor:NEAMS
                        institution:ANL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/lotus/les
+                   contributor_names=Jun Fang
+                   contributor_emails=fangj@anl.gov
 
 !alert note
 The CFD solver nekRS is not included in the VTB continuous integration test suite at this time. Users are encouraged to reach out to the nekRS developer team at Argonne by emailing the POC (Jun Fang at [fangj@anl.gov](mailto:fangj@anl.gov)). Additionally, a beta version of the nekRS tutorial is available at the [nekRS Documentation](https://nekrs.readthedocs.io/en/latest/index.html).

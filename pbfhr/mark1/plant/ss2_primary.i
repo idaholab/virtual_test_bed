@@ -24,6 +24,7 @@ area_inlet = 0.33911699112746213
 []
 
 [GlobalParams] # global parameters initialization
+  junction_variable_outputs_TH = 'none'
   global_init_P = 1.0e5
   global_init_V = 1.796
   global_init_T = 873.15
@@ -617,6 +618,7 @@ area_inlet = 0.33911699112746213
 
   [pool2] #Primary Loop Expansion Tank
     type = PBLiquidVolume
+    junction_variable_outputs_TH = 'all'
     center = '0 8.25 3.74'
     inputs = 'pipe2(out)'
     Steady = 1
@@ -666,6 +668,7 @@ area_inlet = 0.33911699112746213
 
   [pool1] #DRACS tank
     type = PBLiquidVolume
+    junction_variable_outputs_TH = 'all'
     center = '0 0 6.5'
     inputs = 'pipe1(out)'
     Steady = 1
@@ -846,6 +849,7 @@ area_inlet = 0.33911699112746213
 
   [Pump]
     type = PBPump
+    junction_variable_outputs_TH = 'all'
     inputs = 'pipe060(out)'
     outputs = 'pipe070(in)'
     eos = eos

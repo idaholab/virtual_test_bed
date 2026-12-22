@@ -14,6 +14,10 @@
            sponsor:ART
            institution:INL
 
-[Model](depletion/model.md)
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/generic_msr/depletion
+                   contributor_names=Olin Calvin
+                   contributor_emails=Olin.Calvin@inl.gov
 
-[Results](depletion/results.md)
+!vtb_model_nav
+    [Model](generic_msr/depletion/model.md)
+    [Results](generic_msr/depletion/results.md)

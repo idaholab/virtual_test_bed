@@ -1,9 +1,5 @@
 # Cardinal Model of Thermal Striping Phenomenon in MSR Piping System
 
-*Contact: Jun Fang, fangj.at.anl.gov*
-
-*Model link: [Thermal Striping Cardinal Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/pipe_cardinal)*
-
 !tag name=MSR Piping System Cardinal Model
      description=Cardinal multiphysics model of thermal striping phenomenon using nekRS and MOOSE Solid Mechanics Module
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/msre/pipe_cardinal/CFD_T.png
@@ -19,6 +15,10 @@
                        fiscal_year:2024
                        sponsor:NEAMS
                        institution:ANL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/pipe_cardinal
+                   contributor_names=Jun Fang
+                   contributor_emails=fangj@anl.gov
 
 ## Model Overview
 

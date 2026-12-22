@@ -1,4 +1,4 @@
-# Griffin steady state input
+# Griffin Steady-State Input
 
 We will first cover the input for the main application, Griffin, which tackles the neutronics
 problem. While the Griffin manual is ultimately the most complete reference on this input, we will

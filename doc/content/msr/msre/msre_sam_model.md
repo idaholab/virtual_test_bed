@@ -1,9 +1,5 @@
 # Molten Salt Reactor Experiment (MSRE) SAM Modeling
 
-*Contact: Jun Fang, fangj.at.anl.gov*
-
-*Model link: [Steady-State SAM Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/steady_state)*
-
 !tag name=Molten Salt Reactor Experiment SAM Model
      description=Steady state and reactivity insertion accident models of the MSRE primary loop
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/msre/SAM_MSRE_1D.png
@@ -18,6 +14,10 @@
                        fiscal_year:2022
                        sponsor:NEAMS
                        institution:ANL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/steady_state
+                   contributor_names=Jun Fang
+                   contributor_emails=fangj@anl.gov
 
 ## MSRE Description
 

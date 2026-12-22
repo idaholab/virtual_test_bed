@@ -16,17 +16,11 @@
            institution:INL
            sponsor:NEAMS;NRIC
 
-[Multiphysics RZ Steady State Model](msre_multiphysics_core_model.md)
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/multiphysics_core_model
+                   contributor_names=Mauricio Tano;Andres Fierro;Samuel Walker
+                   contributor_emails=mauricio.tanoretamales@inl.gov;-;-
+                   contributor_roles=-;Documentation;Documentation
 
-[Multiphysics RZ Model Results](msre_multiphysics_results.md)
-
-
-
-
-
-
-
-
-
-
-
+!vtb_model_nav
+    [Model](msre/multiphysics_rz_model/msre_multiphysics_core_model.md)
+    [Results](msre/multiphysics_rz_model/msre_multiphysics_results.md)
