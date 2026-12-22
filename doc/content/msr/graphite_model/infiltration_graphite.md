@@ -1,11 +1,5 @@
 # Infiltration effects on graphite behavior
 
-*Contact: V Prithivirajan, <veerappan.prithivirajan@inl.gov>*
-
-*Model was co-developed by V Prithivirajan and Ben Spencer*
-
-*Model link: [Models for Infiltration effects on graphite behavior](https://github.com/idaholab/virtual_test_bed/tree/main/msr/graphite_model/infiltration)*
-
 !tag name=Infiltration effects on graphite in MSRE
      description=Infiltration effects on graphite in MSRE
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/graphite_model/infiltration/1_geo.png
@@ -19,6 +13,17 @@
            fiscal_year:2025
            sponsor:NRC
            institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/graphite_model/infiltration
+                   contributor_names=V Prithivirajan;Ben Spencer
+                   contributor_emails=veerappan.prithivirajan@inl.gov;benjamin.spencer@inl.gov
+
+!vtb_model_nav
+    [Creation of infiltration profiles](graphite_model/infiltration_profile.md)
+    [Creation of a reference solution file](graphite_model/reference_solution_file.md)
+    [3D stress analysis](graphite_model/stress_analysis.md)
+    [Failure Analysis](graphite_model/failure_analysis.md)
+    [Hotspot analysis](graphite_model/hotspot.md)
 
 Molten salt infiltration into graphite occurs when the molten salt permeates the interconnected pore structure of the graphite. This phenomenon is driven by factors such as pressure differential, pore characteristics,
 and the physical properties of the salt, including viscosity and the interfacial energies between the graphite, salt, and the atmosphere within the graphite pore. A higher pressure differential is required for the molten salt
@@ -37,13 +42,3 @@ This study uses the graphite moderator geometry ([Geo]) from the Molten Salt Rea
       id=Geo
       style=width:80%
       caption= Schematic of the graphite stringer assembly in the Molten Salt Reactor Experiment (MSRE): (a) Full assembly, (b) Cross-section showing graphite moderator and coolant channels, and (c) Cross-section of the unit cell of the moderator, used as input for simulations.
-
-[Creation of infiltration profiles](infiltration_profile.md)
-
-[Creation of a reference solution file](reference_solution_file.md)
-
-[3D stress analysis](stress_analysis.md)
-
-[Failure Analysis](failure_analysis.md)
-
-[Hotspot analysis](hotspot.md)

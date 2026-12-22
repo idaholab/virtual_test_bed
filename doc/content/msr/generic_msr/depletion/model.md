@@ -1,9 +1,5 @@
 # MSR Depletion Model
 
-*Contact: Olin Calvin Olin.Calvin@inl.gov*
-
-*Model link: [MSR Depletion Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/generic_msr/depletion)*
-
 The MSR depletion model is an implementation and verification of Griffin's isotope removal capability for two multi-region MSR depletion cases.
 This model consists of two regions. The first is the primary loop, which includes the reactor core, primary heat exchanger, and pump all
 homogenized into a single region, and the second is the off-gas system.
@@ -27,16 +23,16 @@ type of insoluble material may be removed into the off gas during burnup [!citep
 | K$_{eff}$ | $1.23 - 1.21$ |
 | Spectrum | Fast |
 
-# Griffin Model
+## Griffin Model
 
 Griffin is used to model the depletion of the MSR which solves the Bateman equations with removal discussed in the
-Method and results section. This section will discuss how to run the model and describe the input files for the *depletion with no iodine removal* and *depletion with isotopic removal* models.
+Method and results section. This section will discuss how to run the model and describe the input files for the *Depletion with No Iodine Removal* and *Depletion with Isotopic Removal* models.
 
-## Obtaining and Running the Griffin Model
+### Obtaining and Running the Griffin Model
 
-## *Depletion with no iodine removal* Model
+### *Depletion with No Iodine Removal* Model
 
-The complete input file for the *Depletion with no iodine removal* model is
+The complete input file for the *Depletion with No Iodine Removal* model is
 shown below.
 
 !listing msr/generic_msr/depletion/0D_No_Iodine_Removal_1G.i
@@ -45,7 +41,7 @@ In the following sections, we will discuss each of
 the input blocks.
 
 
-### Mesh and Problem
+#### Mesh and Problem
 
 In this section, we will cover the mesh and problem inputs.
 The full input blocks can be found below.
@@ -61,7 +57,7 @@ which is not currently used explicitly for this problem. Additionally, a simple 
 is also specified. The reason for this is because the majority of this model is actually a
 [!style color=orange](VectorPostprocessor) which will be discussed shortly.
 
-### AuxVariables, AuxKernels, and Functions
+#### AuxVariables, AuxKernels, and Functions
 
 AuxVariables are variables that can be derived from the
 solution variables (i.e., scalar flux). An AuxKernel is a
@@ -92,7 +88,7 @@ Since we are using a [!style color=orange](FunctionAux) we will still need to de
 Here we set the depletion time steps (given in seconds) that we would like to use via a
 [!style color=orange](PiecewiseLinear) type of function.
 
-### Materials
+#### Materials
 
 Material cross sections are specified with the multi-group
 cross section library defined by [!style color=red](library_file)
@@ -109,7 +105,7 @@ defined here.
 !listing msr/generic_msr/depletion/0D_No_Iodine_Removal_1G.i
          block=Materials
 
-### Executioner and Outputs
+#### Executioner and Outputs
 
 The `[Executioner]` block tells the solver what type of problem
 it needs to solve.
@@ -123,7 +119,7 @@ of the system given the time steps laid out in the `[TimeStepper]`.
 The output of the nuclide concentrations is handled by the [!style color=orange](MSRDepletionNeutronicsMaterial).
 It is directly output to a comma-separated value (CSV) file.
 
-## *Depletion with Isotopic Removal* Model
+### *Depletion with Isotopic Removal* Model
 
 The complete input file for the *Depletion with Isotopic Removal* model is
 shown below.
@@ -131,6 +127,6 @@ shown below.
 !listing msr/generic_msr/depletion/0D_Iodine_Removal_1G.i
 
 The input file for the *Depletion with Isotopic Removal* model is exactly the same as the
-*Depletion with no iodine removal* model with one key exception. Here the
+*Depletion with No Iodine Removal* model with one key exception. Here the
 [!style color=red](multi_region_transfer_isotope_rates) in the [!style color=orange](BatemanVPP)
 are specified and non-zero for the isotopes in question.

@@ -13,6 +13,10 @@
                        institution:INL
                        sponsor:NEAMS;LWRS
 
-[3D Thermomechanical Model](rpv_thermomechanical_3d.md)
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/lwr/rpv_fracture
+                   contributor_names=Ben Spencer;Will Hoffman
+                   contributor_emails=benjamin.spencer@inl.gov;-
 
-[3D Probabilistic Fracture Model](rpv_pfm_3d.md)
+!vtb_model_nav
+    [3D Thermomechanical Model](rpv_fracture/rpv_thermomechanical_3d.md)
+    [3D Probabilistic Fracture Model](rpv_fracture/rpv_pfm_3d.md)

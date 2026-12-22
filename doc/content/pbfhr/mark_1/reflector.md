@@ -1,9 +1,5 @@
 # Bypass Flow Reflector Modeling
 
-*Contact: April Novak, anovak.at.anl.gov*
-
-*Model link: [FHR Bypass Flow Reflector Model](https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/reflector)*
-
 !tag name=FHR Bypass Flow Reflector Model
      description=High fidelity study of the reflector bypass flow in fluoride salt cooled reactor using computational fluid dynamics and thermo-mechanics
      image=https://mooseframework.inl.gov/virtual_test_bed/media/pbfhr/reflector/top_down.png
@@ -19,6 +15,11 @@
                        fiscal_year:2021
                        sponsor:NRIC
                        institution:ANL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/pbfhr/mark1/reflector
+                   contributor_names=April Novak
+                   contributor_emails=anovak@anl.gov
+                   acknowledgment=The Cardinal project is funded by the [!ac](NEAMS) program, while nekRS is primarily funded through the [!ac](ECP), with additional contributions from [!ac](NEAMS).
 
 !alert note
 The meshes for this model are hosted on LFS. Please refer to [LFS instructions](vtb_pages/getting_started.md#lfs)
@@ -1058,12 +1059,5 @@ porous media closures such as effective solid conductivities - parameterize the
 operating space and geometry that affects the physics of interest, run repeated
 high-resolution calculations, and correlate the data into a form that can then
 be inserted into Pronghorn using existing material property classes.
-
-## Acknowledgements
-
-The Cardinal project is funded by the [!ac](NEAMS) program, while nekRS is
-primarily funded through the [!ac](ECP), with additional contributions from
-[!ac](NEAMS).
-
 
 !bibtex bibliography

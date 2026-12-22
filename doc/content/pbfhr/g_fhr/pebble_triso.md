@@ -1,11 +1,5 @@
 # Pebble - Triso heat conduction for Equilibrium Core
 
-*Contact: Dr. Mustafa Jaradat, Mustafa.Jaradat\@inl.gov*
-
-*Sponsor: Dr. Steve Bajorek (NRC)*
-
-*Model summarized, documented, and uploaded by Dr. Mustafa Jaradat and Dr. Samuel Walker*
-
 The neutronics and thermal hydraulics simulation provide us with the power distribution and
 the fluid and solid phase temperature on the macroscale. They do not resolve the individual pebbles,
 and therefore cannot directly inform us on local effects such as temperature gradients within a pebble.

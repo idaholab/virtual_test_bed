@@ -1,9 +1,5 @@
 # Advanced Burner Test Reactor (ABTR) Cross Section Generation and Full-Core Eigenvalue Calculation
 
-*Contact: Shikhar Kumar, kumars.at.anl.gov*
-
-*Model link: [ABTR Cross Section Generation and Full-Core Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/abtr_xsgen_workflow)*
-
 !tag name=Advanced Burner Test Reactor Cross Section Generation and Full-Core Eigenvalue Calculation
      description=This model presents a workflow for generating group cross sections and performing homogenized neutronics core calculations of the Advanced Burner Test Reactor
      image=https://mooseframework.inl.gov/virtual_test_bed/sfr/abtr_xsgen_workflow/plots/eqv_fullhomcore.png
@@ -20,6 +16,10 @@
                        fiscal_year:2024
                        institution:ANL
                        sponsor:NEAMS
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/abtr_xsgen_workflow
+                   contributor_names=Shikhar Kumar
+                   contributor_emails=kumars@anl.gov
 
 ## Introduction
 

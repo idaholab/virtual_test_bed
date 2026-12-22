@@ -8,7 +8,7 @@
 
 [LOTUS Molten Chloride Reactor](lotus/index.md)
 
-[CNRS multiphysics Modeling](cnrs/index.md)
+[CNRS Multiphysics Modeling](cnrs/index.md)
 
 [Graphite Behavior in Molten Salt Environments](graphite_model/index.md)
 

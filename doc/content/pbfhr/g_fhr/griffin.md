@@ -1,11 +1,5 @@
 # Griffin steady state input
 
-*Contact: Dr. Mustafa Jaradat, Mustafa.Jaradat\@inl.gov*
-
-*Sponsor: Dr. Steve Bajorek (NRC)*
-
-*Model summarized, documented, and uploaded by Dr. Mustafa Jaradat and Dr. Samuel Walker*
-
 We will first cover the input for the main application, Griffin, which tackles the neutronics
 problem. While the Griffin manual is ultimately the most complete reference on this input, we will
 try to provide enough details here for a complete comprehension of this input.

@@ -15,10 +15,13 @@
                        institution:INL
                        sponsor:NEAMS;NRIC
 
-[Benchmark Description](cnrs/model_description.md)
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/cnrs
+                   contributor_names=Mustafa Jaradat;Namjae Choi;Abdalla Abou-Jaoude;Khaldoon Al-Dawood
+                   contributor_emails=Mustafa.Jaradat@inl.gov;namjae.choi@inl.gov;abdalla.aboujaoude@inl.gov;-
+                   contributor_roles=-;-;-;Documentation
 
-[Phase 0 model and results](cnrs/phase-0-model.md)
-
-[Phase 1 model and results](cnrs/phase-1-model.md)
-
-[Phase 2 model and results](cnrs/phase-2-model.md)
+!vtb_model_nav
+    [Benchmark Description](cnrs/model_description.md)
+    [Phase 0 model and results](cnrs/phase-0-model.md)
+    [Phase 1 model and results](cnrs/phase-1-model.md)
+    [Phase 2 model and results](cnrs/phase-2-model.md)

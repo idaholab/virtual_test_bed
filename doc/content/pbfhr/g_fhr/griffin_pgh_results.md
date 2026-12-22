@@ -1,11 +1,5 @@
 # gFHR Steady state simulation results
 
-*Contact: Dr. Mustafa Jaradat, Mustafa.Jaradat\@inl.gov*
-
-*Sponsor: Dr. Steve Bajorek (NRC)*
-
-*Model summarized, documented, and uploaded by Dr. Mustafa Jaradat and Dr. Samuel Walker*
-
 Here we report the steady state results of this coupled multiphysics simulation.
 
 The power multiphysics coupling methodology is shown in [multiphysics_coupling].

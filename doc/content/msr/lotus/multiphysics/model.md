@@ -1,28 +1,5 @@
 # Lotus Griffin-Pronghorn Model
 
-!tag name=Lotus Griffin-Pronghorn Steady State Model
-     description=Multiphysics, neutronics and computational fluid dynamics, model of the primary molten fuel loop of a generic molten chloride reactor in the LOTUS test bed
-     image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/lotus/MCR_geometry.jpg
-     pairs=reactor_type:MSR
-           reactor:generic_MSR
-           geometry:core
-           simulation_type:multiphysics
-           input_features:multiapps
-           transient:steady_state
-           V_and_V:demonstration
-           codes_used:BlueCrab;Griffin;Pronghorn;MOOSE_NavierStokes
-           open_source:partially
-           computing_needs:HPC
-           fiscal_year:2024
-           institution:INL
-           sponsor:NEAMS
-
-*Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
-
-*Model summarized, documented, and uploaded by Rodrigo de Oliveira and Samuel Walker*
-
-*Model link: [Griffin-Pronghorn Steady-State Lotus Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/lotus/steady_state)*
-
 This multiphysics problem is solved using the MultiApp system to separate the neutronics, thermal hydraulics, and delayed neutron precursors group problems. The corresponding computational domains for the neutronics and thermal hydraulics with delayed neutron precursor group distributions can be seen in [LMCR_pgh_geometry] and [LMCR_pgh_thermal_hydraulics] respectively. Notice, this is a multiphysics problem, but not a multiscale problem since we are solving the problems at the same geometrical and time resolution. The only difference between the meshes, is that the thermal-hydraulic domain has an extra mixing plate to distribute the flow within the core.
 
 !row!
@@ -364,7 +341,3 @@ Next, no-slip boundary conditions for the superficial velocities `u`, `v`, and `
 Here, porosity and mixing length are incorporated as `Materials` into the model to correctly modify the DNP conservation equations depending on the fluid blocks porosity and turbulent mixing length.
 
 !listing msr/lotus/steady_state/run_prec_transport.i block=Materials
-
-## Multiphysics steady-state results
-
-See [Steady State Results](lotus_multiphysics_results.md).

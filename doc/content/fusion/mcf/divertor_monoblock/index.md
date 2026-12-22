@@ -1,9 +1,5 @@
 # Divertor Monoblock During Pulsed Operation
 
-*Contact: Pierre-Clement Simon (pierreclement.simon.at.inl.gov), Masashi Shimada (masashi.shimada.at.inl.gov)*
-
-*Model link: [Divertor Monoblock](https://github.com/idaholab/virtual_test_bed/tree/main/fusion/mcf/divertor_monoblock)*
-
 !tag name=Divertor Monoblock
      image=https://mooseframework.inl.gov/virtual_test_bed/media/fusion/mcf/divertor_monoblock/divertor_monoblock_mesh.png
      description=Simulation of the Tritium migration in a divertor monoblock coupled with thermal transport
@@ -18,6 +14,10 @@
                        fiscal_year:2024
                        sponsor:DOE_FES
                        institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/fusion/mcf/divertor_monoblock
+                   contributor_names=Pierre-Clement Simon;Masashi Shimada
+                   contributor_emails=pierreclement.simon@inl.gov;masashi.shimada@inl.gov
 
 TMAP8 is used to model tritium transport in a divertor monoblock to elucidate the effects of pulsed operation (up to fifty 1600-second plasma discharge and cool-down cycles) on the tritium in-vessel inventory source term and ex-vessel release term (i.e., tritium retention and permeation) for safety analysis. This example reproduces the results presented in [!cite](Shimada2024114438).
 

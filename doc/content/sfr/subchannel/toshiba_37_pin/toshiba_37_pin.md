@@ -1,9 +1,5 @@
 # Subchannel Model for the Toshiba 37-Pin Benchmark
 
-*Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
-
-*Model link: [Toshiba 37-Pin Subchannel Model](https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/toshiba_37_pin)*
-
 !tag name=Subchannel Model for the Toshiba 37-Pin Benchmark
      description=Subchannel Model for the Toshiba 37-Pin Benchmark
      image=https://mooseframework.inl.gov/virtual_test_bed/media/subchannel/toshiba/toshiba_37_config.png
@@ -17,6 +13,10 @@
                        fiscal_year:2023
                        sponsor:NEAMS
                        institution:INL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/sfr/subchannel/toshiba_37_pin
+                   contributor_names=Mauricio Tano
+                   contributor_emails=mauricio.tanoretamales@inl.gov
 
 ## Benchmark Description
 

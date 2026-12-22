@@ -1,11 +1,5 @@
 # LOTUS Molten Chloride Reactor (LMCR) Description
 
-*Contact: Mauricio Tano, mauricio.tanoretamales.at.inl.gov*
-
-*Model summarized, documented, and uploaded by Rodrigo de Oliveira and Samuel Walker*
-
-!!! Edits by Samuel Walker !!!
-
 The LOTUS Molten Chloride Reactor (LMCR) is an open-source generic chloride fuel salt reactor [!citep](MCRreport2022). Although this open-source model is similar to the Molten Chloride Reactor Experiment (MCRE) scheduled to be built at Idaho National Laboratory, readers should note that these two reactors are not the same. The schematic design of LOTUS MCR is shown in [MCR_geometry_ref].
 
 !media msr/lotus/MCR_geometry.jpg

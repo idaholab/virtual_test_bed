@@ -1,9 +1,5 @@
 # High Fidelity Neutronics Model for Lead-cooled Fast Reactor (LFR)
 
-*Contact: Hansol Park, hansol.park@anl.gov*
-
-*Model link: [LFR Single Assembly Griffin Model](https://github.com/idaholab/virtual_test_bed/tree/main/lfr/heterogeneous_single_assembly_3D)*
-
 !tag name=High Fidelity Neutronics Model for Lead-cooled Fast Reactor
      description=High fidelity neutronics model for a representative example of a lead-cooled fast reactor with an annular MOX fuel
      image=https://mooseframework.inl.gov/virtual_test_bed/media/lfr/Mesh.jpg
@@ -18,6 +14,10 @@
                        fiscal_year:2023
                        institution:ANL
                        sponsor:NEAMS
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/lfr/heterogeneous_single_assembly_3D
+                   contributor_names=Hansol Park
+                   contributor_emails=hansol.park@anl.gov
 
 This VTB model provides a high fidelity neutronics model for a representative example of a lead-cooled fast reactor with an annular MOX (UPuO) fuel. Its design is based on an early iteration of an LFR-prototype assembly provided by Westinghouse Electric Company, LLC [!citep](WECLFR). The original purpose of this model is to characterize the impact of various sources of uncertainties, such as theoretical and experimental uncertainties, instrumentation uncertainties, manufacturing tolerances, correlation uncertainties, and the method and simulation uncertainties, on peak cladding, fuel and coolant temperatures in the system. For this purpose, high fidelity neutronics (fine mesh heterogeneous transport - Griffin) and thermalhydraulics (computational fluid dynamics - NekRS) calculations were performed to compute hot channel factors (HCFs) [!citep](HCFReport). A 3D heterogeneous single assembly steady-state problem was used since a full core model is seldom used for the HCF evaluation. In this VTB model, only the neutronics standalone model is explained.
 

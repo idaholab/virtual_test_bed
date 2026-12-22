@@ -47,7 +47,7 @@ The pressure, temperature, mass flow variations are defined in the ```Functions`
 
 !listing htgr/htr-pm/core-multiphysics/updated_equilibrium_core/htr-pm-flow-fv-tr-dlofc.i block=Functions
 
-# Results
+## Results
 
 The fluid temperature distribution at different time steps of the transient are
 in [fluid-temperature-dist].
@@ -65,7 +65,7 @@ The pebble surface temperature distribution as a function of time is shown in
   caption=Pebble surface temperature distribution as a function of time in DLOFC accident condition
 
 
-# Input Execution
+## Input Execution
 
 The execution lines for the equilibrium core calculations, null transient, and DLOFC transient
 

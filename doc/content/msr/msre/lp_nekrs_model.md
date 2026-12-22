@@ -1,9 +1,5 @@
 # Molten Salt Reactor Experiment (MSRE) Lower Plenum CFD Investigation
 
-*Contact: Jun Fang, fangj.at.anl.gov*
-
-*Model link: [MSRE Lower Plenum CFD Model](https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/lp_cfd)*
-
 !tag name=Molten Salt Reactor Experiment nekRS Model
      description=High fidelity computational fluid dynamics model of the MSRE lower plenum using NekRS using LES
      image=https://mooseframework.inl.gov/virtual_test_bed/media/msr/msre/lp_cfd/lp_cad.png
@@ -16,6 +12,10 @@
                        fiscal_year:2023
                        sponsor:NEAMS
                        institution:ANL
+
+!vtb_model_summary github_url=https://github.com/idaholab/virtual_test_bed/tree/main/msr/msre/lp_cfd
+                   contributor_names=Jun Fang
+                   contributor_emails=fangj@anl.gov
 
 ## Model Overview
 
@@ -140,4 +140,3 @@ Additional nekRS simulations were conducted to gather time-averaged flow data wi
        style=width:60%
        id=lp_vels
        caption=Group averaged velocities into the MSRE core region.
-
