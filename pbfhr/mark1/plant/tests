@@ -130,6 +130,10 @@
     capabilities = 'samapp | bluecrabapp'
     prereq = 'syntax_plant_flow'
     rel_err = 5e-4
+    # DHX_q is a small difference of large heat rates that changes sign, so it is compared loosely
+    override_columns = 'DHX_q'
+    override_rel_err = '5e-2'
+    override_abs_zero = '1e5'
     cli_args = "--app SamApp Functions/dts/x='0 400' Functions/dts/y='0.5 1' "
                "Executioner/num_steps=20"
   []
