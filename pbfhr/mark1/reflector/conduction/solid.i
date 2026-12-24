@@ -145,7 +145,13 @@ core_heat_flux = 5e3
     source_variable = flux
     to_multi_app = nek
     variable = avg_flux
-    source_boundary = 'fluid_solid_interface'
+    # 'source_boundary' is a MultiAppNearestNodeTransfer parameter; the
+    # general-field transfers spell it 'from_boundaries'. Under the old name it
+    # was silently ignored (CardinalApp sets allow_unused). Results are unchanged
+    # either way here, since NekRSMesh mirrors only the coupling boundary and so
+    # every target point already lies on the interface - but the restriction is
+    # now actually applied instead of relying on that coincidence.
+    from_boundaries = 'fluid_solid_interface'
   []
   [flux_integral_to_nek]
     type = MultiAppPostprocessorTransfer
