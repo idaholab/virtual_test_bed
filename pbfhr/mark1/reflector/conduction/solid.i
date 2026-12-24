@@ -169,6 +169,15 @@ core_heat_flux = 5e3
   nl_abs_tol = 1e-6
   num_steps = 2000
 
+  # This solid problem is linear (constant thermal conductivity, linear BCs), so
+  # assemble the true Jacobian rather than using the default PJFNK. The
+  # Jacobian-free differencing was breaking down (DIVERGED_BREAKDOWN) on the
+  # later Newton iterations once the residual got small. BoomerAMG is the
+  # natural preconditioner for this diffusion operator at a few hundred ranks.
+  solve_type = NEWTON
+  petsc_options_iname = '-pc_type -pc_hypre_type'
+  petsc_options_value = 'hypre boomeramg'
+
   steady_state_detection = true
   steady_state_tolerance = 5e-4
 []
