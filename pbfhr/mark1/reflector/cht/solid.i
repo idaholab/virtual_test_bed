@@ -175,6 +175,14 @@ core_heat_flux = 5e3
   nl_abs_tol = 1e-5
   l_max_its = 100
   num_steps = 400
+
+  # As in the sibling conduction case, this solid problem is linear (constant
+  # thermal conductivity, linear BCs), so assemble the true Jacobian instead of
+  # using the default PJFNK, whose Jacobian-free differencing breaks down
+  # (DIVERGED_BREAKDOWN, and a DIVERGED_ITS) once the residual gets small.
+  solve_type = NEWTON
+  petsc_options_iname = '-pc_type'
+  petsc_options_value = 'gamg'
 []
 
 [Outputs]
