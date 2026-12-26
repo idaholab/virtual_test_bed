@@ -178,11 +178,14 @@ core_heat_flux = 5e3
   # This solid problem is linear (constant thermal conductivity, linear BCs), so
   # assemble the true Jacobian rather than using the default PJFNK. The
   # Jacobian-free differencing was breaking down (DIVERGED_BREAKDOWN) on the
-  # later Newton iterations once the residual got small. BoomerAMG is the
-  # natural preconditioner for this diffusion operator at a few hundred ranks.
+  # later Newton iterations once the residual got small. Algebraic multigrid is
+  # the natural preconditioner for this diffusion operator at a few hundred
+  # ranks; GAMG is used in preference to hypre/BoomerAMG because the latter
+  # aborted in roughly half of the runs on Sawtooth inside hypre's MPI_Isend,
+  # and GAMG is also slightly faster here (15m vs 20m on 192 ranks).
   solve_type = NEWTON
-  petsc_options_iname = '-pc_type -pc_hypre_type'
-  petsc_options_value = 'hypre boomeramg'
+  petsc_options_iname = '-pc_type'
+  petsc_options_value = 'gamg'
 
   steady_state_detection = true
   steady_state_tolerance = 5e-4
