@@ -151,7 +151,7 @@ core_heat_flux = 5e3
     source_variable = flux
     to_multi_app = nek
     variable = avg_flux
-    source_boundary = 'fluid_solid_interface'
+    from_boundaries = 'fluid_solid_interface'
   []
   [flux_integral]
     type = MultiAppPostprocessorTransfer
