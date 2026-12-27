@@ -145,7 +145,13 @@ core_heat_flux = 5e3
     source_variable = flux
     to_multi_app = nek
     variable = avg_flux
-    source_boundary = 'fluid_solid_interface'
+    # 'source_boundary' is a MultiAppNearestNodeTransfer parameter; the
+    # general-field transfers spell it 'from_boundaries'. Under the old name it
+    # was silently ignored (CardinalApp sets allow_unused). Results are unchanged
+    # either way here, since NekRSMesh mirrors only the coupling boundary and so
+    # every target point already lies on the interface - but the restriction is
+    # now actually applied instead of relying on that coincidence.
+    from_boundaries = 'fluid_solid_interface'
   []
   [flux_integral_to_nek]
     type = MultiAppPostprocessorTransfer
@@ -168,6 +174,18 @@ core_heat_flux = 5e3
   dt = 0.005
   nl_abs_tol = 1e-6
   num_steps = 2000
+
+  # This solid problem is linear (constant thermal conductivity, linear BCs), so
+  # assemble the true Jacobian rather than using the default PJFNK. The
+  # Jacobian-free differencing was breaking down (DIVERGED_BREAKDOWN) on the
+  # later Newton iterations once the residual got small. Algebraic multigrid is
+  # the natural preconditioner for this diffusion operator at a few hundred
+  # ranks; GAMG is used in preference to hypre/BoomerAMG because the latter
+  # aborted in roughly half of the runs on Sawtooth inside hypre's MPI_Isend,
+  # and GAMG is also slightly faster here (15m vs 20m on 192 ranks).
+  solve_type = NEWTON
+  petsc_options_iname = '-pc_type'
+  petsc_options_value = 'gamg'
 
   steady_state_detection = true
   steady_state_tolerance = 5e-4
